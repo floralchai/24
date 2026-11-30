@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/gif" href="../assets/graphics/star_s_19.gif">
     <link rel="stylesheet" href="../assets/general_styles/root.css">
-    <link rel="stylesheet" href="../assets/scripts/cmtbox.css">
+    <!-- The old shared comment stylesheet is intentionally omitted on this page. -->
     <title>Memoir</title>
   </head>
   <body>
@@ -48,6 +48,13 @@
           .base {
             background-attachment: scroll !important;
           }
+          @media only screen and (max-width: 1300px) {
+            .base {
+              width: min(43rem, 100%) !important;
+              max-width: 100% !important;
+              background-image: none !important;
+            }
+          }
 
           /* The decorative mobile background is large; load it after the page is usable. */
           @media only screen and (max-width: 1100px) {
@@ -63,7 +70,15 @@
             font-family: Georgia, "Times New Roman", Times, serif !important;
           }
 
-          /* Keep the existing cmtbox.css dimensions, typography and monochrome buttons. */
+          /* Keep the memoir panel styling locally; do not download the legacy
+             comment stylesheet, which forces a 900px layout on mobile. */
+          .box {
+            border-left: 5px solid #000;
+            background: #fffafa;
+            padding-left: 1rem;
+            width: 100%;
+            max-width: 800px;
+          }
           .memoir-waline-box {
             max-width: 800px;
             width: 100%;
