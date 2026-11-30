@@ -266,7 +266,7 @@
           const mount = document.querySelector("#waline-memoir");
 
           // Add friendly placeholders after Waline creates its form fields.
-          const addFieldPlaceholders = () => {
+          const placeholderObserver = new MutationObserver(() => {
             const inputs = mount?.querySelectorAll(".wl-header-item input");
             if (inputs) {
               const placeholders = ["Your nickname", "emailexample@gmail.com", "https://yoursite-url.com"];
@@ -278,9 +278,10 @@
             if (textarea && !textarea.placeholder) {
               textarea.placeholder = "Leave a kind little message…";
             }
-          };
-
-          const placeholderObserver = new MutationObserver(addFieldPlaceholders);
+            // Stop observing as soon as the form is ready; do not watch every
+            // later comment insertion.
+            if (inputs?.length && textarea) placeholderObserver.disconnect();
+          });
           if (mount) placeholderObserver.observe(mount, { childList: true, subtree: true });
 
           init({
