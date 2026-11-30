@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/gif" href="../assets/graphics/star_s_19.gif">
     <link rel="stylesheet" href="../assets/general_styles/root.css">
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://waline-comment-floralchai.vercel.app" crossorigin>
+    <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" data-waline-styles="true">
+    <link rel="modulepreload" href="https://unpkg.com/@waline/client@v3/dist/waline.js" crossorigin>
     <!-- The old shared comment stylesheet is intentionally omitted on this page. -->
     <title>Memoir</title>
   </head>
@@ -601,7 +605,8 @@ function enhanceWalinePagination(target) {
           const startLoadingWatchdog = () => {
             clearTimeout(loadingWatchdog);
             loadingErrorShown = false;
-            setCommentStatus("Loading comments…");
+            // Keep the comments area clean while Waline loads in the background.
+            setCommentStatus("");
             loadingWatchdog = window.setTimeout(() => {
               if (checkWalineResult()) return;
               if (loadingErrorShown) return;
@@ -676,19 +681,10 @@ function enhanceWalinePagination(target) {
           const paginationObserver = new MutationObserver(() => enhanceWalinePagination(mount));
           if (mount) paginationObserver.observe(mount, { childList: true, subtree: true });
 
-          // Fetch Waline only when the comment area is close to the viewport.
-          // This keeps the external comment service off the page's critical loading path.
-          if (mount && "IntersectionObserver" in window) {
-            const walineLoadObserver = new IntersectionObserver((entries) => {
-              if (entries.some((entry) => entry.isIntersecting)) {
-                walineLoadObserver.disconnect();
-                startWaline();
-              }
-            }, { rootMargin: "500px 0px" });
-            walineLoadObserver.observe(mount);
-          } else {
-            startWaline();
-          }
+          // Start Waline immediately instead of waiting for the comment box
+          // to approach the viewport. Its CSS and module are preconnected/preloaded
+          // in the document head so the request can begin alongside page rendering.
+          startWaline();
         </script>
         <p class="paragraph"> Let me know in <a class="link">this page</a> if you've any suggestions or inquiries, <span class="purple">this is optional</span>
         </p>
