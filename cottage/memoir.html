@@ -34,6 +34,14 @@
         </section>
 
         <style>
+          /* The SourceSerif4.ttf file in the repository is empty (0 bytes).
+             Use a system serif on this page so the browser does not wait for
+             an invalid custom font request; retain the page's serif styling. */
+          body,
+          body * {
+            font-family: Georgia, "Times New Roman", Times, serif !important;
+          }
+
           /* Keep the existing cmtbox.css dimensions, typography and monochrome buttons. */
           .memoir-waline-box {
             max-width: 800px;
