@@ -27,9 +27,10 @@
           <li>When sent, I will read it then reply. If not replied, that might be I'm on hiatus or busy</li>
         </ol>
         <section class="box paragraph memoir-waline-box">
-          <div id="waline-memoir" aria-label="Memoir comments">
-            <p>Loading comments…</p>
-          </div>
+          <div id="waline-memoir" aria-label="Memoir comments"></div>
+          <p id="waline-memoir-status" class="waline-memoir-status" role="status" aria-live="polite">
+            Loading comments…
+          </p>
         </section>
 
         <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
@@ -40,6 +41,30 @@
             width: 100%;
             padding: 1rem;
             overflow: hidden;
+          }
+          .waline-memoir-status {
+            margin: .75rem 0 0 !important;
+            padding: .65rem .8rem;
+            border: 1px dashed #c4c4c4;
+            background: #fffefc;
+            color: #555;
+            font-size: .8rem;
+          }
+          .waline-memoir-status[hidden] {
+            display: none !important;
+          }
+          .waline-memoir-status button {
+            margin-left: .6rem;
+            padding: .3rem .6rem;
+            border: 1px solid #000;
+            background: #000;
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+          }
+          .waline-memoir-status button:hover {
+            background: #fff;
+            color: #000;
           }
           #waline-memoir {
             width: 100%;
@@ -456,6 +481,104 @@ function enhanceWalinePagination(target) {
 
           const mount = document.querySelector("#waline-memoir");
 
+          const statusMessage = document.querySelector("#waline-memoir-status");
+          let walineInstance = null;
+          let loadingWatchdog = null;
+          let loadingErrorShown = false;
+
+          const setCommentStatus = (message, showRetry = false) => {
+            if (!statusMessage) return;
+            statusMessage.replaceChildren(document.createTextNode(message));
+            statusMessage.hidden = !message;
+            if (showRetry) {
+              const retry = document.createElement("button");
+              retry.type = "button";
+              retry.textContent = "Try again";
+              retry.addEventListener("click", () => startWaline());
+              statusMessage.append(retry);
+            }
+          };
+
+          const checkWalineResult = () => {
+            const root = mount?.querySelector("[data-waline]");
+            if (!root) return false;
+
+            const hasResult = root.querySelector(".wl-cards .wl-card-item, .wl-empty");
+            const refreshButton = Array.from(root.querySelectorAll(".wl-operation > .wl-btn"))
+              .find((button) => /refresh/i.test(button.textContent || ""));
+
+            if (hasResult) {
+              clearTimeout(loadingWatchdog);
+              loadingErrorShown = false;
+              setCommentStatus("");
+              return true;
+            }
+
+            if (refreshButton) {
+              clearTimeout(loadingWatchdog);
+              loadingErrorShown = true;
+              setCommentStatus("Comments could not be loaded. Please try again.", true);
+              return true;
+            }
+
+            return false;
+          };
+
+          const commentResultObserver = new MutationObserver(() => {
+            checkWalineResult();
+          });
+          if (mount) commentResultObserver.observe(mount, { childList: true, subtree: true });
+
+          const startLoadingWatchdog = () => {
+            clearTimeout(loadingWatchdog);
+            loadingErrorShown = false;
+            setCommentStatus("Loading comments…");
+            loadingWatchdog = window.setTimeout(() => {
+              if (checkWalineResult()) return;
+              if (loadingErrorShown) return;
+              loadingErrorShown = true;
+              mount?.querySelector(".wl-loading")?.remove();
+              setCommentStatus("Comments are taking longer than expected to load.", true);
+            }, 12000);
+          };
+
+          const startWaline = () => {
+            if (!mount) return;
+            clearTimeout(loadingWatchdog);
+            try {
+              walineInstance?.destroy();
+              mount.replaceChildren();
+              startLoadingWatchdog();
+              walineInstance = init({
+                el: mount,
+                serverURL: "https://waline-comment-floralchai.vercel.app",
+                path: window.location.pathname,
+                lang: "en",
+                login: "disable",
+                meta: ["nick", "mail", "link"],
+                requiredMeta: ["nick"],
+                commentSorting: "latest",
+                pageSize: 10,
+                placeholder: "Leave a kind little message…",
+                locale: {
+                  nick: "Nickname ",
+                  mail: "Email ",
+                  link: "Website ",
+                  placeholder: "Leave a kind little message…",
+                  submit: "Submit",
+                  sofa: "No comments yet. Be the first to leave a note!",
+                  refresh: "Retry",
+                },
+              });
+              enhanceWalinePagination(mount);
+            } catch (error) {
+              console.error("[Memoir Waline] Initialization failed.", error);
+              loadingErrorShown = true;
+              setCommentStatus("Comments could not be started. Please try again.", true);
+            }
+          };
+
+
           const addFieldPlaceholders = () => {
             const inputs = mount?.querySelectorAll(".wl-header-item input");
             if (inputs) {
@@ -476,27 +599,7 @@ function enhanceWalinePagination(target) {
           const paginationObserver = new MutationObserver(() => enhanceWalinePagination(mount));
           if (mount) paginationObserver.observe(mount, { childList: true, subtree: true });
 
-          init({
-            el: "#waline-memoir",
-            serverURL: "https://waline-comment-floralchai.vercel.app",
-            path: window.location.pathname,
-            lang: "en",
-            login: "disable",
-            meta: ["nick", "mail", "link"],
-            requiredMeta: ["nick"],
-            commentSorting: "latest",
-            pageSize: 10,
-            placeholder: "Leave a kind little message…",
-            locale: {
-              nick: "Nickname ",
-              mail: "Email ",
-              link: "Website ",
-              placeholder: "Leave a kind little message…",
-              submit: "Submit",
-              sofa: "No comments yet. Be the first to leave a note!",
-            },
-          });
-          enhanceWalinePagination(mount);
+          startWaline();
         </script>
         <p class="paragraph"> Let me know in <a class="link">this page</a> if you've any suggestions or inquiries, <span class="purple">this is optional</span>
         </p>
