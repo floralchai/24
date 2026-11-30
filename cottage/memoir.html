@@ -38,7 +38,7 @@
           .memoir-waline-box {
             max-width: 800px;
             width: 100%;
-            padding: .75rem;
+            padding: 1rem;
             overflow: hidden;
           }
           #waline-memoir {
@@ -68,7 +68,48 @@
             background: #fffefc !important;
           }
           #waline-memoir .wl-panel {
-            padding: 1rem !important;
+            padding: 1.25rem !important;
+          }
+          #waline-memoir .wl-card {
+            padding: .75rem !important;
+          }
+          #waline-memoir .wl-nick[href] {
+            text-decoration-line: underline !important;
+            text-decoration-style: solid !important;
+            text-decoration-thickness: 1px !important;
+            text-underline-offset: 3px !important;
+          }
+          #waline-memoir .waline-page-navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: .4rem;
+            padding: 1rem .25rem .25rem;
+          }
+          #waline-memoir .waline-page-navigation[hidden] {
+            display: none !important;
+          }
+          #waline-memoir .waline-page-button {
+            min-width: 2.1rem;
+            padding: .35rem .65rem !important;
+            border: 1px solid #c4c4c4 !important;
+            border-radius: .35rem !important;
+            background: #fffefc !important;
+            color: #222 !important;
+            cursor: pointer;
+          }
+          #waline-memoir .waline-page-button[aria-current="page"] {
+            background: #000 !important;
+            color: #fff !important;
+          }
+          #waline-memoir .waline-page-button:disabled {
+            cursor: default;
+            opacity: .45;
+          }
+          #waline-memoir .waline-page-ellipsis {
+            padding: 0 .2rem;
+            color: #777;
           }
           /* Stack every metadata field on the same left edge and give it
              the exact same available width as the message editor. */
@@ -221,15 +262,199 @@
           }
           @media (max-width: 480px) {
             .memoir-waline-box {
-              padding: .75rem;
+              padding: .85rem;
             }
             #waline-memoir .wl-panel {
-              padding: .65rem !important;
+              padding: .9rem !important;
             }
           }
         </style>
         <script type="module">
           import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+
+
+function enhanceWalinePagination(target) {
+  if (!target) return;
+  const root = target.querySelector("[data-waline]");
+  if (!root) return;
+
+  let pager = target.__walinePagination;
+  if (!pager) {
+    pager = { page: 1, lastCardCount: 0, navigating: false, root: null, observer: null };
+    target.__walinePagination = pager;
+  }
+
+  const getCards = () => Array.from(root.querySelectorAll(".wl-cards > .wl-card-item"));
+  const getTotalCount = () => {
+    const countNode = root.querySelector(".wl-count .wl-num");
+    if (!countNode) return null;
+    const parsed = Number.parseInt(countNode.textContent || "", 10);
+    return Number.isFinite(parsed) ? parsed : null;
+  };
+  const getMoreButton = () => Array.from(root.querySelectorAll(".wl-operation > .wl-btn"))
+    .find((button) => !/refresh/i.test(button.textContent || ""));
+
+  if (pager.root !== root) {
+    pager.observer?.disconnect();
+    pager.root = root;
+    pager.lastCardCount = 0;
+    pager.page = 1;
+    pager.observer = new MutationObserver(sync);
+    pager.observer.observe(root, { childList: true, subtree: true });
+  }
+
+  let navigation = root.querySelector(".waline-page-navigation");
+  if (!navigation) {
+    navigation = document.createElement("nav");
+    navigation.className = "waline-page-navigation";
+    navigation.setAttribute("aria-label", "Comment pages");
+    navigation.addEventListener("click", (event) => {
+      const button = event.target instanceof Element
+        ? event.target.closest("button[data-page]")
+        : null;
+      if (!button || pager.navigating || button.disabled) return;
+      const value = button.getAttribute("data-page");
+      const total = Math.max(1, Math.ceil((getTotalCount() ?? getCards().length) / 10));
+      const nextPage = value === "previous"
+        ? pager.page - 1
+        : value === "next"
+          ? pager.page + 1
+          : Number.parseInt(value || "", 10);
+      if (Number.isFinite(nextPage) && nextPage >= 1 && nextPage <= total) {
+        void goToPage(nextPage);
+      }
+    });
+    const cardsList = root.querySelector(".wl-cards");
+    if (cardsList) cardsList.insertAdjacentElement("afterend", navigation);
+  }
+
+  function updateNavigation(totalPages) {
+    const pages = [];
+    if (totalPages <= 5) {
+      for (let page = 1; page <= totalPages; page++) pages.push(page);
+    } else if (pager.page <= 3) {
+      pages.push(1, 2, 3, 4, 5, totalPages);
+    } else if (pager.page >= totalPages - 2) {
+      pages.push(1, totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
+    } else {
+      pages.push(1, pager.page - 1, pager.page, pager.page + 1, totalPages);
+    }
+
+    const signature = pages.join(",") + "|" + totalPages;
+    if (navigation.dataset.signature !== signature) {
+      navigation.replaceChildren();
+      const addButton = (label, value, className) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "waline-page-button" + (className ? " " + className : "");
+        button.setAttribute("data-page", String(value));
+        button.textContent = label;
+        navigation.append(button);
+      };
+      addButton("Previous", "previous", "waline-page-direction");
+      let previous = 0;
+      pages.forEach((page) => {
+        if (previous && page - previous > 1) {
+          const dots = document.createElement("span");
+          dots.className = "waline-page-ellipsis";
+          dots.setAttribute("aria-hidden", "true");
+          dots.textContent = "…";
+          navigation.append(dots);
+        }
+        addButton(String(page), page, "waline-page-number");
+        previous = page;
+      });
+      addButton("Next", "next", "waline-page-direction");
+      navigation.dataset.signature = signature;
+    }
+
+    navigation.hidden = totalPages <= 1;
+    navigation.querySelectorAll("button[data-page]").forEach((button) => {
+      const value = button.getAttribute("data-page");
+      const page = Number.parseInt(value || "", 10);
+      button.disabled = pager.navigating
+        || (value === "previous" && pager.page <= 1)
+        || (value === "next" && pager.page >= totalPages);
+      if (Number.isFinite(page) && page === pager.page) {
+        button.setAttribute("aria-current", "page");
+      } else {
+        button.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function renderCurrentPage(cards, totalPages) {
+    pager.page = Math.max(1, Math.min(pager.page, totalPages));
+    const start = (pager.page - 1) * 10;
+    cards.forEach((card, index) => {
+      const visible = index >= start && index < start + 10;
+      card.hidden = !visible;
+      card.style.display = visible ? "" : "none";
+    });
+    updateNavigation(totalPages);
+  }
+
+  function sync() {
+    const cards = getCards();
+    if (cards.length < pager.lastCardCount) pager.page = 1;
+    pager.lastCardCount = cards.length;
+
+    const count = getTotalCount();
+    const totalPages = Math.max(1, Math.ceil(Math.max(count ?? cards.length, cards.length) / 10));
+    const moreButton = getMoreButton();
+    const moreOperation = moreButton?.closest(".wl-operation");
+    if (moreOperation) moreOperation.hidden = true;
+
+    renderCurrentPage(cards, totalPages);
+  }
+
+  async function goToPage(pageNumber) {
+    const cards = getCards();
+    const totalCount = getTotalCount();
+    const totalPages = Math.max(1, Math.ceil(Math.max(totalCount ?? cards.length, cards.length) / 10));
+    if (pageNumber === pager.page || pageNumber < 1 || pageNumber > totalPages) return;
+
+    pager.navigating = true;
+    updateNavigation(totalPages);
+
+    const requiredCards = totalCount === null
+      ? pageNumber * 10
+      : Math.min(pageNumber * 10, totalCount);
+
+    while (getCards().length < requiredCards) {
+      const moreButton = getMoreButton();
+      if (!moreButton) break;
+      const before = getCards().length;
+      const list = root.querySelector(".wl-cards");
+      if (!list) break;
+
+      const loaded = await new Promise((resolve) => {
+        let finished = false;
+        const finish = (value) => {
+          if (finished) return;
+          finished = true;
+          observer.disconnect();
+          window.clearTimeout(timeout);
+          resolve(value);
+        };
+        const observer = new MutationObserver(() => {
+          if (getCards().length > before) finish(true);
+        });
+        observer.observe(list, { childList: true });
+        const timeout = window.setTimeout(() => finish(getCards().length > before), 12000);
+        moreButton.click();
+      });
+
+      if (!loaded) break;
+    }
+
+    if (getCards().length > (pageNumber - 1) * 10) pager.page = pageNumber;
+    pager.navigating = false;
+    sync();
+  }
+  
+  sync();
+}
 
           const mount = document.querySelector("#waline-memoir");
 
@@ -249,6 +474,9 @@
 
           const placeholderObserver = new MutationObserver(addFieldPlaceholders);
           if (mount) placeholderObserver.observe(mount, { childList: true, subtree: true });
+
+          const paginationObserver = new MutationObserver(() => enhanceWalinePagination(mount));
+          if (mount) paginationObserver.observe(mount, { childList: true, subtree: true });
 
           init({
             el: "#waline-memoir",
@@ -270,6 +498,7 @@
               sofa: "No comments yet. Be the first to leave a note!",
             },
           });
+          enhanceWalinePagination(mount);
         </script>
         <p class="paragraph"> Let me know in <a class="link">this page</a> if you've any suggestions or inquiries, <span class="purple">this is optional</span>
         </p>
