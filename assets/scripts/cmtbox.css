@@ -56,10 +56,12 @@
 @font-face {
     font-family: "SourceSerif4";
     src: url("../fonts/SourceSerif4.ttf") format('truetype');
+    font-display: swap;
 }
 @font-face {
     font-family: "Nunito";
     src: url("../fonts/Nunito.ttf") format('truetype');
+    font-display: swap;
 }
 
 * {
