@@ -413,68 +413,89 @@
           const PAGE_SIZE = 10;
           const MORE_LABEL = "Load more comments";
           const SERVER_URL = "https://waline-comment-floralchai.vercel.app";
+          const PAGE_PATH = window.location.pathname;
 
-          // Waline's displayed count includes replies, while totalPages counts
-          // top-level comments only. Capture the real pagination metadata from
-          // Waline's existing request instead of making a second API request.
-          let serverTotalPages = null;
+          let walineInstance = null;
+          let currentPage = 1;
+          let totalPages = 1;
+          let activeSort = "latest";
+          let requestedPage = 1;
           let updatePager = null;
-          const nativeFetch = window.fetch.bind(window);
-          window.fetch = async (...args) => {
-            const response = await nativeFetch(...args);
-            try {
-              const request = args[0] instanceof Request ? args[0] : null;
-              const requestUrl = request ? request.url : String(args[0]);
-              const method = String(args[1]?.method || request?.method || "GET").toUpperCase();
-              const url = new URL(requestUrl, window.location.href);
+          let mountObserver = null;
 
-              if (
-                method === "GET" &&
-                url.origin === new URL(SERVER_URL).origin &&
-                url.pathname.endsWith("/comment") &&
-                url.searchParams.has("path")
-              ) {
-                response.clone().json().then((payload) => {
-                  const pages = Number(payload?.data?.totalPages);
-                  if (Number.isFinite(pages) && pages >= 0) {
-                    serverTotalPages = Math.max(1, pages);
-                    updatePager?.();
-                  }
-                }).catch(() => {});
-              }
-            } catch {
-              // The original Waline response must remain unaffected.
+          // Waline's public API uses pageSize and page on its comment-list
+          // endpoint. Override only the next initial list request when a visitor
+          // changes page; all requests and responses otherwise remain untouched.
+          const nativeFetch = window.fetch.bind(window);
+          window.fetch = async (input, options) => {
+            const request = input instanceof Request ? input : null;
+            const requestUrl = request ? request.url : String(input);
+            const method = String(options?.method || request?.method || "GET").toUpperCase();
+            const url = new URL(requestUrl, window.location.href);
+            const isCommentList =
+              method === "GET" &&
+              url.origin === new URL(SERVER_URL).origin &&
+              url.pathname.endsWith("/comment") &&
+              url.searchParams.has("path");
+
+            let fetchInput = input;
+            if (isCommentList && requestedPage !== null) {
+              url.searchParams.set("page", String(requestedPage));
+              url.searchParams.set("pageSize", String(PAGE_SIZE));
+              fetchInput = request ? new Request(url.toString(), request) : url.toString();
+              requestedPage = null;
             }
+
+            const response = await nativeFetch(fetchInput, options);
+
+            if (isCommentList) {
+              response.clone().json().then((payload) => {
+                const pages = Number(payload?.data?.totalPages);
+                if (Number.isFinite(pages) && pages >= 0) {
+                  totalPages = Math.max(1, pages);
+                  currentPage = Math.min(currentPage, totalPages);
+                  updatePager?.();
+                }
+              }).catch(() => {
+                // Leave the original Waline response and its error handling intact.
+              });
+            }
+
             return response;
           };
 
-          // Set placeholders once, then disconnect so later comment updates
-          // do not keep a page-wide MutationObserver running.
-          const placeholderObserver = new MutationObserver(() => {
-            const inputs = mount?.querySelectorAll(".wl-header-item input");
-            const textarea = mount?.querySelector("textarea");
-            if (inputs?.length) {
-              const placeholders = ["Your nickname", "emailexample@gmail.com", "https://yoursite-url.com"];
+          const startPlaceholderObserver = () => {
+            if (!mount) return;
+            const observer = new MutationObserver(() => {
+              const inputs = mount.querySelectorAll(".wl-header-item input");
+              const textarea = mount.querySelector("textarea");
+              const placeholders = [
+                "Your nickname",
+                "emailexample@gmail.com",
+                "https://yoursite-url.com",
+              ];
+
               inputs.forEach((input, index) => {
                 if (!input.placeholder) input.placeholder = placeholders[index] || "Type here…";
               });
-            }
-            if (textarea && !textarea.placeholder) {
-              textarea.placeholder = "Leave a kind little message…";
-            }
-            if (inputs?.length && textarea) placeholderObserver.disconnect();
-          });
-          if (mount) placeholderObserver.observe(mount, { childList: true, subtree: true });
+              if (textarea && !textarea.placeholder) {
+                textarea.placeholder = "Leave a kind little message…";
+              }
 
-          init({
+              if (inputs.length && textarea) observer.disconnect();
+            });
+            observer.observe(mount, { childList: true, subtree: true });
+          };
+
+          const getWalineOptions = () => ({
             el: "#waline-memoir",
             serverURL: SERVER_URL,
-            path: window.location.pathname,
+            path: PAGE_PATH,
             lang: "en",
             login: "disable",
             meta: ["nick", "mail", "link"],
             requiredMeta: ["nick"],
-            commentSorting: "latest",
+            commentSorting: activeSort,
             pageSize: PAGE_SIZE,
             placeholder: "Leave a kind little message…",
             locale: {
@@ -489,172 +510,158 @@
             },
           });
 
-          // Waline already fetches only PAGE_SIZE records from its API.
-          // These controls expose that paged request as first/previous/next/last
-          // navigation. No comments are fetched until the visitor asks for them.
-          const findWalineRoot = () => mount?.querySelector("[data-waline]");
+          const captureDraft = () => ({
+            fields: Array.from(mount?.querySelectorAll(".wl-header-item input") || [])
+              .map((input) => input.value),
+            comment: mount?.querySelector("textarea")?.value || "",
+          });
+
+          const restoreDraft = (draft) => {
+            if (!mount || (!draft.comment && !draft.fields.some(Boolean))) return;
+
+            const restore = () => {
+              const fields = Array.from(mount.querySelectorAll(".wl-header-item input"));
+              const textarea = mount.querySelector("textarea");
+              if (!fields.length && !textarea) return false;
+
+              fields.forEach((input, index) => {
+                if (draft.fields[index]) {
+                  input.value = draft.fields[index];
+                  input.dispatchEvent(new Event("input", { bubbles: true }));
+                }
+              });
+              if (textarea && draft.comment) {
+                textarea.value = draft.comment;
+                textarea.dispatchEvent(new Event("input", { bubbles: true }));
+              }
+              return true;
+            };
+
+            const observer = new MutationObserver(() => {
+              if (restore()) observer.disconnect();
+            });
+            observer.observe(mount, { childList: true, subtree: true });
+            if (restore()) observer.disconnect();
+          };
+
           const setupPager = () => {
-            const root = findWalineRoot();
+            const root = mount?.querySelector("[data-waline]");
             const list = root?.querySelector(".wl-cards");
             if (!root || !list || root.querySelector(".memoir-page-navigation")) return false;
-
-            const pager = { page: 1, navigating: false };
-            const getCards = () => Array.from(list.querySelectorAll(":scope > .wl-card-item"));
-            const getCount = () => {
-              const text = root.querySelector(".wl-count .wl-num")?.textContent || "";
-              const value = Number.parseInt(text, 10);
-              return Number.isFinite(value) ? value : getCards().length;
-            };
-            const getTotalPages = () => Number.isFinite(serverTotalPages)
-              ? Math.max(1, serverTotalPages)
-              : Math.max(1, Math.ceil(getCount() / PAGE_SIZE));
-            const getMoreButton = () => Array.from(root.querySelectorAll(".wl-operation > .wl-btn"))
-              .find((button) => (button.textContent || "").trim() === MORE_LABEL);
 
             const nav = document.createElement("nav");
             nav.className = "memoir-page-navigation";
             nav.setAttribute("aria-label", "Comment pages");
-            nav.innerHTML = '<button type="button" class="memoir-page-button" data-page="first" aria-label="First comment page" title="First page">⇤</button><button type="button" class="memoir-page-button" data-page="previous" aria-label="Previous comment page" title="Previous page">←</button><span class="memoir-page-indicator" aria-live="polite">Page 1</span><button type="button" class="memoir-page-button" data-page="next" aria-label="Next comment page" title="Next page">→</button><button type="button" class="memoir-page-button" data-page="last" aria-label="Last comment page" title="Last page">⇥</button>';
+            nav.innerHTML =
+              '<button type="button" class="memoir-page-button" data-page="first" aria-label="First comment page" title="First page">⇤</button>' +
+              '<button type="button" class="memoir-page-button" data-page="previous" aria-label="Previous comment page" title="Previous page">←</button>' +
+              '<span class="memoir-page-indicator" aria-live="polite">Page 1 of 1</span>' +
+              '<button type="button" class="memoir-page-button" data-page="next" aria-label="Next comment page" title="Next page">→</button>' +
+              '<button type="button" class="memoir-page-button" data-page="last" aria-label="Last comment page" title="Last page">⇥</button>';
             list.insertAdjacentElement("afterend", nav);
 
+            const getMoreOperation = () =>
+              Array.from(root.querySelectorAll(".wl-operation > .wl-btn"))
+                .find((button) => (button.textContent || "").trim() === MORE_LABEL)
+                ?.closest(".wl-operation");
+
             const update = () => {
-              const cards = getCards();
-              const totalPages = getTotalPages();
-              const loadedPages = getLoadedPages();
-              pager.page = Math.max(1, Math.min(pager.page, totalPages));
-              const firstIndex = (pager.page - 1) * PAGE_SIZE;
+              totalPages = Math.max(1, totalPages);
+              currentPage = Math.max(1, Math.min(currentPage, totalPages));
 
-              cards.forEach((card, index) => {
-                const visible = index >= firstIndex && index < firstIndex + PAGE_SIZE;
-                card.hidden = !visible;
-                card.style.display = visible ? "" : "none";
-              });
-
-              nav.hidden = totalPages <= 1;
               const indicator = nav.querySelector(".memoir-page-indicator");
-              if (indicator) {
-                indicator.textContent = pager.navigating
-                  ? "Loading page " + pager.page + " of " + totalPages
-                  : "Page " + pager.page + " of " + totalPages;
-              }
+              if (indicator) indicator.textContent = "Page " + currentPage + " of " + totalPages;
+              nav.hidden = totalPages <= 1;
 
               nav.querySelectorAll("button[data-page]").forEach((button) => {
                 const action = button.getAttribute("data-page");
-                button.disabled = pager.navigating
-                  || ((action === "first" || action === "previous") && pager.page <= 1)
-                  || ((action === "next" || action === "last") && pager.page >= totalPages);
+                button.disabled =
+                  (action === "first" || action === "previous") && currentPage === 1 ||
+                  (action === "next" || action === "last") && currentPage === totalPages;
               });
 
-              // Keep Waline's own request button in the DOM for the pager to
-              // click, but hide it from visitors so they use the arrows.
-              const moreOperation = getMoreButton()?.closest(".wl-operation");
+              // The arrows are the only pagination controls shown to visitors.
+              const moreOperation = getMoreOperation();
               if (moreOperation) moreOperation.hidden = true;
             };
+
             updatePager = update;
 
-            const fetchNextPage = async () => {
-              const before = getCards().length;
-              const moreButton = getMoreButton();
-              if (!moreButton) return false;
-
-              const loaded = await new Promise((resolve) => {
-                let finished = false;
-                const observer = new MutationObserver(() => {
-                  if (getCards().length > before) finish(true);
-                });
-                const timeout = window.setTimeout(() => finish(false), 15000);
-                const finish = (result) => {
-                  if (finished) return;
-                  finished = true;
-                  observer.disconnect();
-                  window.clearTimeout(timeout);
-                  resolve(result);
-                };
-                observer.observe(list, { childList: true });
-                moreButton.click();
-              });
-
-              return Boolean(loaded);
-            };
-
-            let navigationRun = 0;
-            const goToPage = async (targetPage) => {
-              const totalPages = getTotalPages();
-              if (pager.navigating || targetPage < 1 || targetPage > totalPages || targetPage === pager.page) return;
-
-              const run = ++navigationRun;
-              pager.navigating = true;
+            // Sorting remains Waline-native, but selecting a sort order always
+            // returns to page 1 because each page is fetched independently.
+            root.querySelector(".wl-sort")?.addEventListener("click", (event) => {
+              const item = event.target instanceof Element
+                ? event.target.closest("li")
+                : null;
+              const nextSort = item?.textContent?.trim().toLowerCase();
+              if (["latest", "oldest", "hottest"].includes(nextSort)) activeSort = nextSort;
+              currentPage = 1;
               update();
-
-              // A page is available as soon as its first top-level comment is
-              // loaded. Do not use the total comment count here: it includes replies.
-              const firstCardOnPage = (targetPage - 1) * PAGE_SIZE + 1;
-              while (getCards().length < firstCardOnPage) {
-                const loaded = await fetchNextPage();
-                if (run !== navigationRun) return;
-                if (!loaded) break;
-              }
-
-              if (run === navigationRun && getCards().length >= firstCardOnPage) {
-                pager.page = targetPage;
-              }
-              if (run === navigationRun) {
-                pager.navigating = false;
-                update();
-              }
-            };
+            }, true);
 
             nav.addEventListener("click", (event) => {
               const button = event.target instanceof Element
                 ? event.target.closest("button[data-page]")
                 : null;
-              if (!button || button.disabled || pager.navigating) return;
+              if (!button || button.disabled) return;
 
-              const totalPages = getTotalPages();
               const action = button.getAttribute("data-page");
               const target = action === "first" ? 1
-                : action === "previous" ? pager.page - 1
-                : action === "next" ? pager.page + 1
+                : action === "previous" ? currentPage - 1
+                : action === "next" ? currentPage + 1
                 : totalPages;
-              void goToPage(target);
+
+              if (target !== currentPage) showPage(target);
             });
 
-            // Sorting changes replace the visible page-one list. Reset the
-            // indicator immediately, then keep the small comment-list observer
-            // in sync with the comments returned by Waline.
-            root.querySelector(".wl-sort")?.addEventListener("click", () => {
-              navigationRun += 1;
-              pager.page = 1;
-              pager.navigating = false;
-              update();
-            });
+            // The comment list is replaced on each mount; watch only the list
+            // and the root's direct children so the native load-more control
+            // stays hidden after every response.
+            const listObserver = new MutationObserver(update);
+            listObserver.observe(list, { childList: true });
+            const rootObserver = new MutationObserver(update);
+            rootObserver.observe(root, { childList: true });
 
-            const cardsObserver = new MutationObserver(() => update());
-            cardsObserver.observe(list, { childList: true });
-
-            // Wait only for the initial API result before the first update.
-            const initialResultObserver = new MutationObserver(() => {
-              if (root.querySelector(".wl-card-item, .wl-empty")) {
-                initialResultObserver.disconnect();
-                update();
-              }
-            });
-            initialResultObserver.observe(root, { childList: true, subtree: true });
-            if (root.querySelector(".wl-card-item, .wl-empty")) {
-              initialResultObserver.disconnect();
-              update();
-            }
+            update();
             return true;
           };
 
-          // The Vue component mounts synchronously in normal browsers. A single
-          // short observer fallback handles slower devices without polling.
-          if (!setupPager()) {
-            const mountObserver = new MutationObserver(() => {
+          const attachPager = () => {
+            mountObserver?.disconnect();
+            if (setupPager()) return;
+
+            mountObserver = new MutationObserver(() => {
               if (setupPager()) mountObserver.disconnect();
             });
             if (mount) mountObserver.observe(mount, { childList: true, subtree: true });
-          }
+          };
+
+          const mountWaline = (page, draft) => {
+            requestedPage = page;
+            startPlaceholderObserver();
+            walineInstance = init(getWalineOptions());
+            attachPager();
+            restoreDraft(draft);
+          };
+
+          const showPage = (targetPage) => {
+            if (!Number.isInteger(targetPage) || targetPage < 1 || targetPage > totalPages) return;
+
+            const draft = captureDraft();
+            currentPage = targetPage;
+            updatePager?.();
+
+            // Destroying and remounting resets Waline's internal comment array.
+            // The next API request is rewritten to the requested server page,
+            // so the DOM contains only that page's 10 top-level comments.
+            mountObserver?.disconnect();
+            updatePager = null;
+            walineInstance?.destroy();
+            mount?.replaceChildren();
+            mountWaline(targetPage, draft);
+          };
+
+          mountWaline(1, { fields: [], comment: "" });
         </script>
         <p class="paragraph"> Let me know in <a class="link">this page</a> if you've any suggestions or inquiries, <span class="purple">this is optional</span>
         </p>
