@@ -412,6 +412,41 @@
           const mount = document.querySelector("#waline-memoir");
           const PAGE_SIZE = 10;
           const MORE_LABEL = "Load more comments";
+          const SERVER_URL = "https://waline-comment-floralchai.vercel.app";
+
+          // Waline's displayed count includes replies, while totalPages counts
+          // top-level comments only. Capture the real pagination metadata from
+          // Waline's existing request instead of making a second API request.
+          let serverTotalPages = null;
+          let updatePager = null;
+          const nativeFetch = window.fetch.bind(window);
+          window.fetch = async (...args) => {
+            const response = await nativeFetch(...args);
+            try {
+              const request = args[0] instanceof Request ? args[0] : null;
+              const requestUrl = request ? request.url : String(args[0]);
+              const method = String(args[1]?.method || request?.method || "GET").toUpperCase();
+              const url = new URL(requestUrl, window.location.href);
+
+              if (
+                method === "GET" &&
+                url.origin === new URL(SERVER_URL).origin &&
+                url.pathname.endsWith("/comment") &&
+                url.searchParams.has("path")
+              ) {
+                response.clone().json().then((payload) => {
+                  const pages = Number(payload?.data?.totalPages);
+                  if (Number.isFinite(pages) && pages >= 0) {
+                    serverTotalPages = Math.max(1, pages);
+                    updatePager?.();
+                  }
+                }).catch(() => {});
+              }
+            } catch {
+              // The original Waline response must remain unaffected.
+            }
+            return response;
+          };
 
           // Set placeholders once, then disconnect so later comment updates
           // do not keep a page-wide MutationObserver running.
@@ -433,7 +468,7 @@
 
           init({
             el: "#waline-memoir",
-            serverURL: "https://waline-comment-floralchai.vercel.app",
+            serverURL: SERVER_URL,
             path: window.location.pathname,
             lang: "en",
             login: "disable",
@@ -470,8 +505,9 @@
               const value = Number.parseInt(text, 10);
               return Number.isFinite(value) ? value : getCards().length;
             };
-            const getTotalPages = () => Math.max(1, Math.ceil(getCount() / PAGE_SIZE));
-            const getLoadedPages = () => Math.max(1, Math.ceil(getCards().length / PAGE_SIZE));
+            const getTotalPages = () => Number.isFinite(serverTotalPages)
+              ? Math.max(1, serverTotalPages)
+              : Math.max(1, Math.ceil(getCount() / PAGE_SIZE));
             const getMoreButton = () => Array.from(root.querySelectorAll(".wl-operation > .wl-btn"))
               .find((button) => (button.textContent || "").trim() === MORE_LABEL);
 
@@ -514,11 +550,12 @@
               const moreOperation = getMoreButton()?.closest(".wl-operation");
               if (moreOperation) moreOperation.hidden = true;
             };
+            updatePager = update;
 
             const fetchNextPage = async () => {
               const before = getCards().length;
               const moreButton = getMoreButton();
-              if (!moreButton || before >= getCount()) return false;
+              if (!moreButton) return false;
 
               const loaded = await new Promise((resolve) => {
                 let finished = false;
@@ -540,24 +577,31 @@
               return Boolean(loaded);
             };
 
+            let navigationRun = 0;
             const goToPage = async (targetPage) => {
               const totalPages = getTotalPages();
               if (pager.navigating || targetPage < 1 || targetPage > totalPages || targetPage === pager.page) return;
 
+              const run = ++navigationRun;
               pager.navigating = true;
               update();
 
-              const needed = Math.min(targetPage * PAGE_SIZE, getCount());
-              while (getCards().length < needed) {
+              // A page is available as soon as its first top-level comment is
+              // loaded. Do not use the total comment count here: it includes replies.
+              const firstCardOnPage = (targetPage - 1) * PAGE_SIZE + 1;
+              while (getCards().length < firstCardOnPage) {
                 const loaded = await fetchNextPage();
+                if (run !== navigationRun) return;
                 if (!loaded) break;
               }
 
-              if (getCards().length >= (targetPage - 1) * PAGE_SIZE + 1) {
+              if (run === navigationRun && getCards().length >= firstCardOnPage) {
                 pager.page = targetPage;
               }
-              pager.navigating = false;
-              update();
+              if (run === navigationRun) {
+                pager.navigating = false;
+                update();
+              }
             };
 
             nav.addEventListener("click", (event) => {
@@ -575,8 +619,22 @@
               void goToPage(target);
             });
 
-            // Wait only for the initial API result, then disconnect. No
-            // permanent observer watches every edit or comment insertion.
+            // Sorting changes replace the visible page-one list. Reset the
+            // indicator immediately, then keep the small comment-list observer
+            // in sync with the comments returned by Waline.
+            root.querySelector(".wl-sort")?.addEventListener("click", () => {
+              navigationRun += 1;
+              pager.page = 1;
+              pager.navigating = false;
+              update();
+            });
+
+            const cardsObserver = new MutationObserver(() => {
+              if (!pager.navigating) update();
+            });
+            cardsObserver.observe(list, { childList: true });
+
+            // Wait only for the initial API result before the first update.
             const initialResultObserver = new MutationObserver(() => {
               if (root.querySelector(".wl-card-item, .wl-empty")) {
                 initialResultObserver.disconnect();
