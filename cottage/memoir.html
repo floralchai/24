@@ -48,6 +48,17 @@
           .base {
             background-attachment: scroll !important;
           }
+
+          /* The decorative mobile background is large; load it after the page is usable. */
+          @media only screen and (max-width: 1100px) {
+            body {
+              background-image: none !important;
+            }
+            body.memoir-background-ready {
+              background-image: url("../assets/graphics/kobato-clamp.jpg") !important;
+            }
+          }
+
           .btn-nav {
             font-family: Georgia, "Times New Roman", Times, serif !important;
           }
@@ -674,6 +685,22 @@ function enhanceWalinePagination(target) {
       </footer>
     </main>
 <script>
+  // Defer the decorative 279 KB mobile background until after the first page load.
+  (() => {
+    const applyDecorativeBackground = () => {
+      if (window.matchMedia("(max-width: 1100px)").matches) {
+        document.body.classList.add("memoir-background-ready");
+      }
+    };
+    window.addEventListener("load", () => {
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(applyDecorativeBackground, { timeout: 2500 });
+      } else {
+        window.setTimeout(applyDecorativeBackground, 1200);
+      }
+    }, { once: true });
+  })();
+
   document.querySelectorAll('img').forEach(img => {
   // Check if the alt attribute contains your keyword
   if (img.alt.includes('rss')) {
