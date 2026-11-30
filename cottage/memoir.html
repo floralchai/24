@@ -31,15 +31,39 @@
         </section>
 
         <style>
+          /* Keep the site's original colours, fonts and decorative CSS, but
+             prevent the legacy 900px mobile width from breaking this page. */
+          body {
+            width: auto !important;
+            max-width: 100% !important;
+            overflow-x: hidden;
+          }
+          .base {
+            width: min(43rem, 100%) !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+          }
+
+          .memoir-waline-box {
+            box-sizing: border-box !important;
+            width: 100% !important;
+            max-width: 800px !important;
+            margin: 1.25rem 0 1.5rem !important;
+            padding: 1rem !important;
+            background: snow !important;
+            border-left: 5px solid var(--color-black, #000) !important;
+            overflow: hidden;
+          }
+
           #waline-memoir {
+            box-sizing: border-box;
             width: 100%;
             max-width: 100%;
-            font-family: "SourceSerif4", "Times New Roman", Times, serif;
-            font-size: .8rem;
             color: var(--color-black, #000);
-            --waline-theme-color: #000;
-            --waline-active-color: #555;
-            --waline-color: #000;
+            font-size: .8rem;
+            --waline-theme-color: var(--color-green, #add548);
+            --waline-active-color: var(--color-brown, #604e43);
+            --waline-color: var(--color-black, #000);
             --waline-bg-color: #fffefc;
             --waline-bg-color-light: #fffefc;
             --waline-bg-color-hover: #f7f7f7;
@@ -49,70 +73,59 @@
             --waline-bq-color: #f5f5f5;
             --waline-box-shadow: none;
           }
+
+          /* Flat surfaces only: no shadows, lifted cards or animation. */
+          #waline-memoir *,
+          #waline-memoir *::before,
+          #waline-memoir *::after {
+            box-shadow: none !important;
+            text-shadow: none !important;
+            filter: none !important;
+            transition: none !important;
+            animation: none !important;
+          }
           #waline-memoir .wl-panel,
           #waline-memoir .wl-card {
+            box-sizing: border-box !important;
+            width: 100%;
             max-width: 100%;
-            border: 2px solid #c4c4c4 !important;
+            border: 1px solid #c4c4c4 !important;
             border-radius: 0 !important;
-            box-shadow: none !important;
             background: #fffefc !important;
           }
           #waline-memoir .wl-panel {
-            padding: 1.25rem !important;
+            padding: 1rem !important;
+            margin: 0 0 1rem !important;
           }
           #waline-memoir .wl-card {
-            padding: .75rem !important;
+            padding: .8rem !important;
+            margin: 0 0 .75rem !important;
           }
+          #waline-memoir .wl-card-item {
+            display: flex;
+            align-items: flex-start;
+            gap: .65rem;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 0 .75rem;
+          }
+
+          /* Make the name clickable and underlined only when a website exists. */
           #waline-memoir .wl-nick[href] {
-            text-decoration-line: underline !important;
-            text-decoration-style: solid !important;
+            text-decoration: underline !important;
             text-decoration-thickness: 1px !important;
             text-underline-offset: 3px !important;
           }
-          #waline-memoir .waline-page-navigation {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: .4rem;
-            padding: 1rem .25rem .25rem;
-          }
-          #waline-memoir .waline-page-navigation[hidden] {
-            display: none !important;
-          }
-          #waline-memoir .waline-page-button {
-            min-width: 2.25rem;
-            padding: .4rem .55rem !important;
-            border: 1px solid #c4c4c4 !important;
-            border-radius: .35rem !important;
-            background: #fffefc !important;
-            color: #222 !important;
-            cursor: pointer;
-            font-family: monospace !important;
-            font-size: .9rem !important;
-            font-weight: 700;
-          }
-          #waline-memoir .waline-page-indicator {
-            padding: 0 .35rem;
-            color: #555;
-            white-space: nowrap;
-            font-size: .75rem;
-          }
-          #waline-memoir .waline-page-button:disabled {
-            cursor: default;
-            opacity: .4;
-          }
-          /* Stack every metadata field on the same left edge and give it
-             the exact same available width as the message editor. */
+
+          /* Put nickname, email and website fields on one shared left edge. */
           #waline-memoir .wl-header {
             display: flex !important;
             flex-direction: column !important;
-            flex-wrap: nowrap !important;
             align-items: stretch !important;
+            gap: .35rem !important;
             width: 100% !important;
-            gap: 0 !important;
-            padding: 0 0 1rem !important;
             margin: 0 0 1rem !important;
+            padding: 0 0 1rem !important;
             border: 0 !important;
             border-bottom: 1px solid #c4c4c4 !important;
           }
@@ -126,8 +139,6 @@
             min-width: 0 !important;
             margin: 0 !important;
           }
-
-          /* Keep field labels consistently aligned to the left edge. */
           #waline-memoir .wl-header-item label,
           #waline-memoir .wl-header-item .wl-label {
             display: block !important;
@@ -135,9 +146,101 @@
             text-align: left !important;
             align-self: flex-start !important;
           }
+          #waline-memoir .wl-header-item input,
+          #waline-memoir .wl-input,
+          #waline-memoir textarea,
+          #waline-memoir .wl-textarea {
+            display: block !important;
+            box-sizing: border-box !important;
+            float: none !important;
+            flex: 0 0 100% !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            margin: .35rem 0 .6rem !important;
+            padding: .6rem !important;
+            border: 1px solid #c4c4c4 !important;
+            border-radius: 0 !important;
+            background: #fffefc !important;
+            color: #222 !important;
+            font: inherit !important;
+          }
+          #waline-memoir .wl-editor,
+          #waline-memoir .wl-textarea-wrapper {
+            box-sizing: border-box !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+          }
+          #waline-memoir textarea {
+            min-height: 145px;
+            resize: vertical;
+          }
+          #waline-memoir input::placeholder,
+          #waline-memoir textarea::placeholder {
+            color: #888 !important;
+            opacity: 1 !important;
+          }
+          #waline-memoir .wl-btn,
+          #waline-memoir .wl-btn.primary {
+            padding: .45rem .8rem !important;
+            border: 1px solid #604e43 !important;
+            border-radius: 0 !important;
+            background: #604e43 !important;
+            color: #fffefc !important;
+            cursor: pointer;
+          }
+          #waline-memoir .wl-btn:hover,
+          #waline-memoir .wl-btn.primary:hover {
+            background: #fffefc !important;
+            color: #604e43 !important;
+            border: 1px dotted #604e43 !important;
+          }
 
-          /* Replace Waline's default Libravatar image with a local CSS
-             silhouette, so no external avatar service is displayed. */
+          /* Native "load more" is driven by the arrows below, one API page
+             (10 comments) per click. Keep errors visible. */
+          #waline-memoir .memoir-page-navigation {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: .45rem;
+            width: 100%;
+            padding: .85rem .2rem .2rem;
+            border-top: 1px dashed #c4c4c4;
+          }
+          #waline-memoir .memoir-page-navigation[hidden],
+          #waline-memoir .wl-operation[hidden] {
+            display: none !important;
+          }
+          #waline-memoir .memoir-page-button {
+            min-width: 2.35rem;
+            min-height: 2.2rem;
+            padding: .35rem .55rem !important;
+            border: 1px solid #c4c4c4 !important;
+            border-radius: 0 !important;
+            background: #fffefc !important;
+            color: #604e43 !important;
+            font: bold 1rem monospace !important;
+            cursor: pointer;
+          }
+          #waline-memoir .memoir-page-button:hover:not(:disabled) {
+            border: 1px dotted #604e43 !important;
+            background: #f7f2ee !important;
+          }
+          #waline-memoir .memoir-page-button:disabled {
+            opacity: .35;
+            cursor: default;
+          }
+          #waline-memoir .memoir-page-indicator {
+            min-width: 6.5rem;
+            color: #604e43;
+            text-align: center;
+            font-size: .75rem;
+          }
+
+          /* Pastel anonymous avatars; do not request a remote Libravatar image. */
           #waline-memoir .wl-card-item {
             --memoir-avatar-bg: #f8dce5;
             --memoir-avatar-fg: #a94f70;
@@ -149,9 +252,9 @@
           #waline-memoir .wl-card-item:nth-child(6n) { --memoir-avatar-bg: #f4dfd2; --memoir-avatar-fg: #a66b4b; }
           #waline-memoir .wl-card-item .wl-user {
             display: flex !important;
-            flex: 0 0 2.5rem !important;
-            width: 2.5rem !important;
-            height: 2.5rem !important;
+            flex: 0 0 2.4rem !important;
+            width: 2.4rem !important;
+            height: 2.4rem !important;
             align-items: center !important;
             justify-content: center !important;
             overflow: hidden;
@@ -159,104 +262,42 @@
             background: var(--memoir-avatar-bg) !important;
             color: var(--memoir-avatar-fg) !important;
           }
-          /* Waline supplies a Libravatar URL even for blank email addresses.
-             Hide that remote image and draw a simple anonymous-user silhouette. */
-          #waline-memoir .wl-card-item .wl-user-avatar {
-            display: none !important;
-          }
+          #waline-memoir .wl-card-item .wl-user-avatar { display: none !important; }
           #waline-memoir .wl-card-item .wl-user::before {
             content: "";
             display: block;
-            width: 1.35rem;
-            height: 1.35rem;
+            width: 1.25rem;
+            height: 1.25rem;
             background:
               radial-gradient(circle at 50% 29%, var(--memoir-avatar-fg) 0 23%, transparent 25%),
               radial-gradient(ellipse at 50% 105%, var(--memoir-avatar-fg) 0 43%, transparent 45%);
           }
-          #waline-memoir .wl-header-item input,
-          #waline-memoir .wl-input,
-          #waline-memoir textarea,
-          #waline-memoir .wl-textarea {
-            float: none !important;
-            flex: 0 0 100% !important;
-          }
-          #waline-memoir .wl-editor,
-          #waline-memoir .wl-textarea-wrapper {
-            box-sizing: border-box !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            min-width: 0 !important;
-            margin: 0 !important;
-          }
-          #waline-memoir .wl-header-item input,
-          #waline-memoir .wl-input,
-          #waline-memoir textarea,
-          #waline-memoir .wl-textarea {
-            display: block;
-            box-sizing: border-box !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            min-width: 0 !important;
-            margin: .5rem 0 !important;
-            padding: .5rem !important;
-            border: 2px solid #c4c4c4 !important;
-            border-radius: 0 !important;
-            background: #fffefc !important;
-            color: #222 !important;
-            font: normal .8rem "SourceSerif4", "Times New Roman", Times, serif !important;
-            box-shadow: none !important;
-          }
-          #waline-memoir .wl-header-item input::placeholder,
-          #waline-memoir textarea::placeholder,
-          #waline-memoir .wl-input::placeholder,
-          #waline-memoir .wl-textarea::placeholder {
-            color: #888 !important;
-            opacity: 1 !important;
-          }
-          #waline-memoir textarea {
-            min-height: 150px;
-            resize: vertical;
-          }
-          #waline-memoir .wl-btn,
-          #waline-memoir .wl-btn.primary {
-            padding: 5px !important;
-            border: 1px solid #000 !important;
-            border-radius: 0 !important;
-            background: #000 !important;
-            color: #fff !important;
-            font-family: "SourceSerif4", "Times New Roman", Times, serif !important;
-            box-shadow: none !important;
-          }
-          #waline-memoir .wl-btn:hover,
-          #waline-memoir .wl-btn.primary:hover {
-            border: 2px dotted #000 !important;
-            background: #fff !important;
-            color: #000 !important;
-            transition: none !important;
-            animation: none !important;
-          }
-          #waline-memoir .wl-nick,
-          #waline-memoir .wl-meta,
-          #waline-memoir .wl-content {
-            font-family: "SourceSerif4", "Times New Roman", Times, serif !important;
-          }
+
           #waline-memoir .wl-content {
             font-size: .8rem;
+            overflow-wrap: anywhere;
           }
-          #waline-memoir .wl-card {
-            margin-bottom: .75rem;
+          #waline-memoir .wl-meta,
+          #waline-memoir .wl-time {
+            color: #777 !important;
           }
-          a:hover {
-            color: grey;
-            background-color: aliceblue;
-            text-decoration: 3px underline skyblue;
-          }
-          @media (max-width: 480px) {
+
+          @media (max-width: 600px) {
+            .base {
+              padding-left: .75rem !important;
+              padding-right: .75rem !important;
+            }
             .memoir-waline-box {
-              padding: .85rem;
+              padding: .75rem !important;
             }
             #waline-memoir .wl-panel {
-              padding: .9rem !important;
+              padding: .75rem !important;
+            }
+            #waline-memoir .wl-card-item {
+              gap: .45rem;
+            }
+            #waline-memoir .wl-card {
+              padding: .65rem !important;
             }
           }
         </style>
@@ -264,22 +305,23 @@
           import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
 
           const mount = document.querySelector("#waline-memoir");
+          const PAGE_SIZE = 10;
+          const MORE_LABEL = "Load more comments";
 
-          // Add friendly placeholders after Waline creates its form fields.
+          // Set placeholders once, then disconnect so later comment updates
+          // do not keep a page-wide MutationObserver running.
           const placeholderObserver = new MutationObserver(() => {
             const inputs = mount?.querySelectorAll(".wl-header-item input");
-            if (inputs) {
+            const textarea = mount?.querySelector("textarea");
+            if (inputs?.length) {
               const placeholders = ["Your nickname", "emailexample@gmail.com", "https://yoursite-url.com"];
               inputs.forEach((input, index) => {
                 if (!input.placeholder) input.placeholder = placeholders[index] || "Type here…";
               });
             }
-            const textarea = mount?.querySelector("textarea");
             if (textarea && !textarea.placeholder) {
               textarea.placeholder = "Leave a kind little message…";
             }
-            // Stop observing as soon as the form is ready; do not watch every
-            // later comment insertion.
             if (inputs?.length && textarea) placeholderObserver.disconnect();
           });
           if (mount) placeholderObserver.observe(mount, { childList: true, subtree: true });
@@ -293,7 +335,7 @@
             meta: ["nick", "mail", "link"],
             requiredMeta: ["nick"],
             commentSorting: "latest",
-            pageSize: 10,
+            pageSize: PAGE_SIZE,
             placeholder: "Leave a kind little message…",
             locale: {
               nick: "Nickname ",
@@ -302,9 +344,156 @@
               placeholder: "Leave a kind little message…",
               submit: "Submit",
               sofa: "No comments yet. Be the first to leave a note!",
+              more: MORE_LABEL,
               refresh: "Retry",
             },
           });
+
+          // Waline already fetches only PAGE_SIZE records from its API.
+          // These controls expose that paged request as first/previous/next/last
+          // navigation. No comments are fetched until the visitor asks for them.
+          const findWalineRoot = () => mount?.querySelector("[data-waline]");
+          const setupPager = () => {
+            const root = findWalineRoot();
+            const list = root?.querySelector(".wl-cards");
+            if (!root || !list || root.querySelector(".memoir-page-navigation")) return false;
+
+            const pager = { page: 1, navigating: false };
+            const getCards = () => Array.from(list.querySelectorAll(":scope > .wl-card-item"));
+            const getCount = () => {
+              const text = root.querySelector(".wl-count .wl-num")?.textContent || "";
+              const value = Number.parseInt(text, 10);
+              return Number.isFinite(value) ? value : getCards().length;
+            };
+            const getTotalPages = () => Math.max(1, Math.ceil(getCount() / PAGE_SIZE));
+            const getLoadedPages = () => Math.max(1, Math.ceil(getCards().length / PAGE_SIZE));
+            const getMoreButton = () => Array.from(root.querySelectorAll(".wl-operation > .wl-btn"))
+              .find((button) => (button.textContent || "").trim() === MORE_LABEL);
+
+            const nav = document.createElement("nav");
+            nav.className = "memoir-page-navigation";
+            nav.setAttribute("aria-label", "Comment pages");
+            nav.innerHTML = '<button type="button" class="memoir-page-button" data-page="first" aria-label="First comment page" title="First page">⇤</button><button type="button" class="memoir-page-button" data-page="previous" aria-label="Previous comment page" title="Previous page">←</button><span class="memoir-page-indicator" aria-live="polite">Page 1</span><button type="button" class="memoir-page-button" data-page="next" aria-label="Next comment page" title="Next page">→</button><button type="button" class="memoir-page-button" data-page="last" aria-label="Last comment page" title="Last page">⇥</button>';
+            list.insertAdjacentElement("afterend", nav);
+
+            const update = () => {
+              const cards = getCards();
+              const totalPages = getTotalPages();
+              const loadedPages = getLoadedPages();
+              pager.page = Math.max(1, Math.min(pager.page, totalPages));
+              const firstIndex = (pager.page - 1) * PAGE_SIZE;
+
+              cards.forEach((card, index) => {
+                const visible = index >= firstIndex && index < firstIndex + PAGE_SIZE;
+                card.hidden = !visible;
+                card.style.display = visible ? "" : "none";
+              });
+
+              nav.hidden = totalPages <= 1;
+              const indicator = nav.querySelector(".memoir-page-indicator");
+              if (indicator) {
+                indicator.textContent = pager.navigating
+                  ? "Loading page " + pager.page + " of " + totalPages
+                  : "Page " + pager.page + " of " + totalPages;
+              }
+
+              nav.querySelectorAll("button[data-page]").forEach((button) => {
+                const action = button.getAttribute("data-page");
+                button.disabled = pager.navigating
+                  || ((action === "first" || action === "previous") && pager.page <= 1)
+                  || ((action === "next" || action === "last") && pager.page >= totalPages);
+              });
+
+              // Keep Waline's own request button in the DOM for the pager to
+              // click, but hide it from visitors so they use the arrows.
+              const moreOperation = getMoreButton()?.closest(".wl-operation");
+              if (moreOperation) moreOperation.hidden = true;
+            };
+
+            const fetchNextPage = async () => {
+              const before = getCards().length;
+              const moreButton = getMoreButton();
+              if (!moreButton || before >= getCount()) return false;
+
+              const loaded = await new Promise((resolve) => {
+                let finished = false;
+                const observer = new MutationObserver(() => {
+                  if (getCards().length > before) finish(true);
+                });
+                const timeout = window.setTimeout(() => finish(false), 15000);
+                const finish = (result) => {
+                  if (finished) return;
+                  finished = true;
+                  observer.disconnect();
+                  window.clearTimeout(timeout);
+                  resolve(result);
+                };
+                observer.observe(list, { childList: true });
+                moreButton.click();
+              });
+
+              return Boolean(loaded);
+            };
+
+            const goToPage = async (targetPage) => {
+              const totalPages = getTotalPages();
+              if (pager.navigating || targetPage < 1 || targetPage > totalPages || targetPage === pager.page) return;
+
+              pager.navigating = true;
+              update();
+
+              const needed = Math.min(targetPage * PAGE_SIZE, getCount());
+              while (getCards().length < needed) {
+                const loaded = await fetchNextPage();
+                if (!loaded) break;
+              }
+
+              if (getCards().length >= (targetPage - 1) * PAGE_SIZE + 1) {
+                pager.page = targetPage;
+              }
+              pager.navigating = false;
+              update();
+            };
+
+            nav.addEventListener("click", (event) => {
+              const button = event.target instanceof Element
+                ? event.target.closest("button[data-page]")
+                : null;
+              if (!button || button.disabled || pager.navigating) return;
+
+              const totalPages = getTotalPages();
+              const action = button.getAttribute("data-page");
+              const target = action === "first" ? 1
+                : action === "previous" ? pager.page - 1
+                : action === "next" ? pager.page + 1
+                : totalPages;
+              void goToPage(target);
+            });
+
+            // Wait only for the initial API result, then disconnect. No
+            // permanent observer watches every edit or comment insertion.
+            const initialResultObserver = new MutationObserver(() => {
+              if (root.querySelector(".wl-card-item, .wl-empty")) {
+                initialResultObserver.disconnect();
+                update();
+              }
+            });
+            initialResultObserver.observe(root, { childList: true, subtree: true });
+            if (root.querySelector(".wl-card-item, .wl-empty")) {
+              initialResultObserver.disconnect();
+              update();
+            }
+            return true;
+          };
+
+          // The Vue component mounts synchronously in normal browsers. A single
+          // short observer fallback handles slower devices without polling.
+          if (!setupPager()) {
+            const mountObserver = new MutationObserver(() => {
+              if (setupPager()) mountObserver.disconnect();
+            });
+            if (mount) mountObserver.observe(mount, { childList: true, subtree: true });
+          }
         </script>
         <p class="paragraph"> Let me know in <a class="link">this page</a> if you've any suggestions or inquiries, <span class="purple">this is optional</span>
         </p>
