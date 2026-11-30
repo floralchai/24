@@ -28,12 +28,11 @@
         </ol>
         <section class="box paragraph memoir-waline-box">
           <div id="waline-memoir" aria-label="Memoir comments"></div>
-          <p id="waline-memoir-status" class="waline-memoir-status" role="status" aria-live="polite">
+          <p id="waline-memoir-status" class="waline-memoir-status" role="status" aria-live="polite" hidden>
             Loading comments…
           </p>
         </section>
 
-        <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
         <style>
           /* Keep the existing cmtbox.css dimensions, typography and monochrome buttons. */
           .memoir-waline-box {
@@ -296,7 +295,33 @@
           }
         </style>
         <script type="module">
-          import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+          const WALINE_SCRIPT_URL = "https://unpkg.com/@waline/client@v3/dist/waline.js";
+          const WALINE_STYLE_URL = "https://unpkg.com/@waline/client@v3/dist/waline.css";
+          let walineModulePromise = null;
+          let walineStylePromise = null;
+
+          const loadWalineAssets = () => {
+            if (!walineStylePromise) {
+              walineStylePromise = new Promise((resolve, reject) => {
+                let stylesheet = document.querySelector("link[data-waline-styles]");
+                if (stylesheet?.sheet) {
+                  resolve();
+                  return;
+                }
+                if (!stylesheet) {
+                  stylesheet = document.createElement("link");
+                  stylesheet.rel = "stylesheet";
+                  stylesheet.href = WALINE_STYLE_URL;
+                  stylesheet.dataset.walineStyles = "true";
+                }
+                stylesheet.addEventListener("load", resolve, { once: true });
+                stylesheet.addEventListener("error", () => reject(new Error("Waline stylesheet failed to load.")), { once: true });
+                if (!stylesheet.isConnected) document.head.append(stylesheet);
+              });
+            }
+            if (!walineModulePromise) walineModulePromise = import(WALINE_SCRIPT_URL);
+            return Promise.all([walineStylePromise, walineModulePromise]).then(([, module]) => module.init);
+          };
 
 
 function enhanceWalinePagination(target) {
@@ -542,13 +567,18 @@ function enhanceWalinePagination(target) {
             }, 12000);
           };
 
-          const startWaline = () => {
+          let walineStartAttempt = 0;
+
+          const startWaline = async () => {
             if (!mount) return;
+            const attempt = ++walineStartAttempt;
             clearTimeout(loadingWatchdog);
             try {
               walineInstance?.destroy();
               mount.replaceChildren();
               startLoadingWatchdog();
+              const init = await loadWalineAssets();
+              if (attempt !== walineStartAttempt || !mount.isConnected) return;
               walineInstance = init({
                 el: mount,
                 serverURL: "https://waline-comment-floralchai.vercel.app",
@@ -573,6 +603,9 @@ function enhanceWalinePagination(target) {
               enhanceWalinePagination(mount);
             } catch (error) {
               console.error("[Memoir Waline] Initialization failed.", error);
+              if (attempt !== walineStartAttempt) return;
+              walineModulePromise = null;
+              walineStylePromise = null;
               loadingErrorShown = true;
               setCommentStatus("Comments could not be started. Please try again.", true);
             }
@@ -599,7 +632,19 @@ function enhanceWalinePagination(target) {
           const paginationObserver = new MutationObserver(() => enhanceWalinePagination(mount));
           if (mount) paginationObserver.observe(mount, { childList: true, subtree: true });
 
-          startWaline();
+          // Fetch Waline only when the comment area is close to the viewport.
+          // This keeps the external comment service off the page's critical loading path.
+          if (mount && "IntersectionObserver" in window) {
+            const walineLoadObserver = new IntersectionObserver((entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) {
+                walineLoadObserver.disconnect();
+                startWaline();
+              }
+            }, { rootMargin: "500px 0px" });
+            walineLoadObserver.observe(mount);
+          } else {
+            startWaline();
+          }
         </script>
         <p class="paragraph"> Let me know in <a class="link">this page</a> if you've any suggestions or inquiries, <span class="purple">this is optional</span>
         </p>
