@@ -3,9 +3,11 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/gif" href="../assets/graphics/star_s_19.gif">
+    <link rel="icon" type="image/png" href="../assets/graphics/stamp-sunflower.png">
     <link rel="stylesheet" href="../assets/general_styles/root.css">
     <link rel="stylesheet" href="../assets/scripts/cmtbox.css">
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
     <title>Memoir</title>
   </head>
   <body>
@@ -83,6 +85,93 @@
             filter: none !important;
             transition: none !important;
             animation: none !important;
+          }
+
+          /* Isolate Waline controls from the site's global button:hover rule.
+             That rule enlarges buttons and adds a blue dotted border. */
+          #waline-memoir button {
+            box-sizing: border-box !important;
+            transform: none !important;
+            scale: none !important;
+            box-shadow: none !important;
+            font-family: inherit !important;
+          }
+          #waline-memoir button:hover,
+          #waline-memoir button:active {
+            transform: none !important;
+            scale: none !important;
+          }
+          #waline-memoir button:focus-visible {
+            outline: 2px dotted #604e43 !important;
+            outline-offset: 2px !important;
+          }
+
+          /* Icon actions remain small, flat icons instead of black blocks. */
+          #waline-memoir .wl-action,
+          #waline-memoir .wl-action:hover,
+          #waline-memoir .wl-action:active {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 2rem !important;
+            height: 2rem !important;
+            min-width: 2rem !important;
+            margin: 2px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            color: #604e43 !important;
+          }
+          #waline-memoir .wl-action:hover {
+            background: #f7f2ee !important;
+            color: #477c50 !important;
+          }
+
+          /* Waline's native sort controls are keyboard-accessible buttons.
+             Present them as compact, underlined links rather than a bulleted list. */
+          #waline-memoir .wl-meta-head {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: .45rem .8rem !important;
+            width: 100% !important;
+            margin: 0 0 .9rem !important;
+          }
+          #waline-memoir .wl-sort {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+            gap: .25rem .9rem !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            list-style: none !important;
+          }
+          #waline-memoir .wl-sort li {
+            display: inline-block !important;
+            margin: 0 !important;
+            padding: .2rem 0 !important;
+            color: #477c50 !important;
+            font-size: .8rem !important;
+            line-height: 1.5 !important;
+            text-decoration: underline !important;
+            text-decoration-thickness: 1px !important;
+            text-underline-offset: 3px !important;
+            cursor: pointer !important;
+          }
+          #waline-memoir .wl-sort li:hover {
+            color: #604e43 !important;
+            background: #f7f2ee !important;
+          }
+          #waline-memoir .wl-sort li.active {
+            color: #604e43 !important;
+            font-weight: 700 !important;
+            text-decoration-thickness: 2px !important;
+          }
+          #waline-memoir .wl-sort li:focus-visible {
+            outline: 2px dotted #604e43 !important;
+            outline-offset: 3px !important;
           }
           #waline-memoir .wl-panel,
           #waline-memoir .wl-card {
@@ -184,18 +273,31 @@
           }
           #waline-memoir .wl-btn,
           #waline-memoir .wl-btn.primary {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-height: 2.2rem !important;
             padding: .45rem .8rem !important;
             border: 1px solid #604e43 !important;
             border-radius: 0 !important;
             background: #604e43 !important;
             color: #fffefc !important;
+            font: inherit !important;
             cursor: pointer;
+            transform: none !important;
+            scale: none !important;
           }
-          #waline-memoir .wl-btn:hover,
-          #waline-memoir .wl-btn.primary:hover {
+          #waline-memoir .wl-btn:hover:not(:disabled),
+          #waline-memoir .wl-btn.primary:hover:not(:disabled) {
             background: #fffefc !important;
             color: #604e43 !important;
-            border: 1px dotted #604e43 !important;
+            border: 1px solid #604e43 !important;
+            transform: none !important;
+            scale: none !important;
+          }
+          #waline-memoir .wl-btn:disabled {
+            opacity: .5 !important;
+            cursor: not-allowed !important;
           }
 
           /* Native "load more" is driven by the arrows below, one API page
