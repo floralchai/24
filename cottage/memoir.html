@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="../assets/graphics/sunflower.png">
+    <link rel="icon" type="image/gif" href="../assets/graphics/star_s_19.gif">
     <link rel="stylesheet" href="../assets/general_styles/root.css">
     <link rel="stylesheet" href="../assets/scripts/cmtbox.css">
     <title>Memoir</title>
@@ -39,6 +39,16 @@
              an invalid custom font request; retain the page's serif styling. */
           body,
           body * {
+            font-family: Georgia, "Times New Roman", Times, serif !important;
+          }
+
+          /* Avoid fixed-background repaint costs on mobile and use a system font
+             for the navigation link so this page does not download web fonts. */
+          body,
+          .base {
+            background-attachment: scroll !important;
+          }
+          .btn-nav {
             font-family: Georgia, "Times New Roman", Times, serif !important;
           }
 
