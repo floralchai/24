@@ -629,9 +629,7 @@
               update();
             });
 
-            const cardsObserver = new MutationObserver(() => {
-              if (!pager.navigating) update();
-            });
+            const cardsObserver = new MutationObserver(() => update());
             cardsObserver.observe(list, { childList: true });
 
             // Wait only for the initial API result before the first update.
