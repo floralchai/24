@@ -374,6 +374,17 @@
               radial-gradient(circle at 50% 29%, var(--memoir-avatar-fg) 0 23%, transparent 25%),
               radial-gradient(ellipse at 50% 105%, var(--memoir-avatar-fg) 0 43%, transparent 45%);
           }
+
+          /* Keep Waline's administrator badge above the pastel avatar.
+             The badge sits partly outside the avatar, so do not clip it. */
+          #waline-memoir .wl-card-item .wl-user {
+            overflow: visible !important;
+            z-index: 2 !important;
+          }
+          #waline-memoir .wl-card-item .wl-user .administrator-icon {
+            position: absolute !important;
+            z-index: 3 !important;
+          }
           a:hover {
             text-decoration: 3px solid underline skyblue;
             background-color: aliceblue;
