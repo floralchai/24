@@ -386,7 +386,79 @@
           #waline-memoir .wl-time {
             color: #777 !important;
           }
+          /* Logged-in bar – avatar + name + logout in one clean horizontal row */
+          #waline-memoir .wl-login-info {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: 0.55rem !important;
+            margin: 0 0 0.85rem !important;
+            max-width: 100% !important;
+            text-align: left !important;
+          }
+          /* Flatten the avatar wrapper so its children join the flex row */
+          #waline-memoir .wl-login-info .wl-avatar {
+            display: contents !important;
+          }
+          /* Avatar image */
+          #waline-memoir .wl-login-info .wl-avatar img {
+            display: block !important;
+            width: 2rem !important;
+            height: 2rem !important;
+            border-radius: 50% !important;
+            object-fit: cover !important;
+            order: 1;
+          }
 
+          /* Name (the text link that sits next to the avatar) */
+          #waline-memoir .wl-login-info > .wl-login-nick {
+            order: 2;
+            display: inline-block !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            color: #477c50 !important;
+            font-weight: 700 !important;
+            font-size: 0.85rem !important;
+            line-height: 1.2 !important;
+            white-space: nowrap !important;   /* stops “Flo ra” wrapping */
+            vertical-align: middle;
+          }
+
+          /* Hide the empty nick link that only wraps the image */
+          #waline-memoir .wl-login-info .wl-avatar > .wl-login-nick {
+            display: contents !important;     /* or order: 1 if you prefer */
+          }
+
+          /* Logout button */
+          #waline-memoir .wl-login-info .wl-logout-btn {
+            order: 3;
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 1.45rem !important;
+  height: 1.45rem !important;
+  min-width: 1.45rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1.5px solid #c4c4c4 !important;
+  border-radius: 4px !important;
+  background: #fffefc !important;
+  color: #604e43 !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  line-height: 0 !important;
+}
+
+#waline-memoir .wl-login-info .wl-logout-btn:hover {
+  border-color: #604e43 !important;
+  background: #f7f2ee !important;
+}
+
+#waline-memoir .wl-login-info .wl-logout-btn svg {
+  width: 12px !important;
+  height: 12px !important;
+}
           @media (max-width: 600px) {
             .base {
               padding-left: .75rem !important;
