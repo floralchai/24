@@ -378,8 +378,17 @@
           #waline-memoir .wl-card-item .wl-user .wl-verified,
           #waline-memoir .wl-card-item .wl-user .administrator-icon {
             position: absolute !important;
+            /* Waline places this badge with top/left offsets based on its own
+               larger avatar size. Reset every side so it is anchored to this
+               page's 2.4rem circle on main comments and replies alike. */
+            inset: auto -3px -3px auto !important;
+            top: auto !important;
+            left: auto !important;
             right: -3px !important;
             bottom: -3px !important;
+            inset-inline-start: auto !important;
+            inset-inline-end: -3px !important;
+            transform: none !important;
             z-index: 2 !important;
             display: block !important;
             width: 16px !important;
