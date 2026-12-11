@@ -375,15 +375,26 @@
               radial-gradient(ellipse at 50% 105%, var(--memoir-avatar-fg) 0 43%, transparent 45%);
           }
 
-          /* Keep Waline's administrator badge above the pastel avatar.
-             The badge sits partly outside the avatar, so do not clip it. */
-          #waline-memoir .wl-card-item .wl-user {
+          /* Keep Waline's original administrator SVG above the avatar art
+             and the adjacent comment card. Do not recolour or replace the SVG. */
+          #waline-memoir .wl-cards .wl-card-item .wl-user {
+            position: relative !important;
             overflow: visible !important;
-            z-index: 2 !important;
+            z-index: 20 !important;
           }
-          #waline-memoir .wl-card-item .wl-user .administrator-icon {
+          #waline-memoir .wl-cards .wl-card-item .wl-user::before {
+            position: relative !important;
+            z-index: 0 !important;
+          }
+          #waline-memoir .wl-cards .wl-card-item .wl-user > .administrator-icon {
             position: absolute !important;
-            z-index: 3 !important;
+            z-index: 9999 !important;
+            display: block !important;
+            pointer-events: none !important;
+          }
+          #waline-memoir .wl-cards .wl-card-item > .wl-card {
+            position: relative !important;
+            z-index: 0 !important;
           }
           a:hover {
             text-decoration: 3px solid underline skyblue;
