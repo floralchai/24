@@ -449,7 +449,7 @@ a:hover {
 /* Make the whole login info a horizontal flex row like .wl-card-item */
 #waline-memoir .wl-login-info {
     display: flex !important;
-    flex-direction: row !important;
+    flex-direction: column !important;
     align-items: center !important;
     gap: 0.65rem !important;
     max-width: none !important; /* kill the 80px limit */
@@ -530,6 +530,11 @@ a:hover {
     width: 12px !important;
     height: 12px !important;
 }
+.memoir-login-note {
+    font-size: 0.85rem;
+    color: gray;
+}
+
 @media (max-width: 600px) {
     .base {
         padding-left: 0.75rem !important;
