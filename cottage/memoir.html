@@ -30,6 +30,11 @@
         </ol>
         <section class="box paragraph memoir-waline-box">
           <div id="waline-memoir" aria-label="Memoir comments"></div>
+          <p class="memoir-login-note">
+            <strong>About logging in:</strong> the Login button is only for Flora, the site owner.
+            When I'm logged in, my replies show an orange star badge so you know they're really from me.
+            You don't need an account. Just write a nickname and your message and press Submit.
+          </p>
         </section>
 
         <style>
@@ -406,6 +411,78 @@
             width: 14px;
             height: 14px;
             flex: 0 0 14px;
+          }
+
+          /* Logged-in bar: avatar, name and log-out button in one tidy row. */
+          #waline-memoir .wl-login-info {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: .5rem !important;
+            max-width: 100% !important;
+            margin: 0 0 .75rem !important;
+            text-align: left !important;
+          }
+          /* Let the avatar's children join the row so the order is
+             avatar, name, then the log-out button. */
+          #waline-memoir .wl-login-info .wl-avatar {
+            display: contents !important;
+          }
+          #waline-memoir .wl-login-info .wl-avatar > .wl-login-nick {
+            order: 1;
+            display: block;
+            line-height: 0;
+          }
+          #waline-memoir .wl-login-info .wl-avatar img {
+            display: block;
+            width: 2rem !important;
+            height: 2rem !important;
+            border-radius: 50% !important;
+            object-fit: cover;
+          }
+          #waline-memoir .wl-login-info .wl-logout-btn {
+            position: static !important;
+            order: 3;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 1.5rem !important;
+            height: 1.5rem !important;
+            min-width: 1.5rem !important;
+            margin: 0 0 0 .15rem !important;
+            padding: 0 !important;
+            border: 2px solid #c4c4c4 !important;
+            border-radius: 0 !important;
+            background: #fffefc !important;
+            color: #604e43 !important;
+            cursor: pointer;
+          }
+          #waline-memoir .wl-login-info .wl-logout-btn:hover {
+            border-style: dotted !important;
+            border-color: #604e43 !important;
+            background: #f7f2ee !important;
+          }
+          #waline-memoir .wl-login-info .wl-logout-btn svg {
+            width: 12px;
+            height: 12px;
+          }
+          #waline-memoir .wl-login-info > .wl-login-nick {
+            order: 2;
+            color: #477c50 !important;
+            font-weight: 700;
+            font-size: .8rem;
+          }
+
+          /* Small explanation of the login button under the comment box. */
+          .memoir-login-note {
+            margin: .75rem 0 0 !important;
+            padding: 0 !important;
+            color: #777;
+            font-size: .68rem !important;
+            line-height: 1.5 !important;
+          }
+          .memoir-login-note strong {
+            color: #604e43;
           }
 
           @media (max-width: 600px) {
