@@ -594,9 +594,26 @@
                 ? event.target.closest("li")
                 : null;
               const nextSort = item?.textContent?.trim().toLowerCase();
-              if (["latest", "oldest", "hottest"].includes(nextSort)) activeSort = nextSort;
+
+              if (!["latest", "oldest", "hottest"].includes(nextSort)) return;
+
+              // Handle sorting ourselves so the selected Waline sort is passed
+              // into a fresh instance and the first page is fetched again.
+              // This keeps sorting consistent with the custom 10-comment pager.
+              event.preventDefault();
+              event.stopPropagation();
+              event.stopImmediatePropagation();
+
+              if (nextSort === activeSort && currentPage === 1) return;
+              activeSort = nextSort;
               currentPage = 1;
-              update();
+
+              const draft = captureDraft();
+              mountObserver?.disconnect();
+              updatePager = null;
+              walineInstance?.destroy();
+              mount?.replaceChildren();
+              mountWaline(1, draft);
             }, true);
 
             nav.addEventListener("click", (event) => {
