@@ -38,407 +38,516 @@
         </section>
 
         <style>
-          /* Keep the site's original colours, fonts and decorative CSS, but
+/* Keep the site's original colours, fonts and decorative CSS, but
              prevent the legacy 900px mobile width from breaking this page. */
-          body {
-            width: auto !important;
-            max-width: 100% !important;
-            overflow-x: hidden;
-          }
-          .base {
-            width: min(43rem, 100%) !important;
-            max-width: 100% !important;
-            box-sizing: border-box !important;
-          }
+body {
+    width: auto !important;
+    max-width: 100% !important;
+    overflow-x: hidden;
+}
+.base {
+    width: min(43rem, 100%) !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
 
-          .memoir-waline-box {
-            box-sizing: border-box !important;
-            width: 100% !important;
-            max-width: 800px !important;
-            margin: 1.25rem 0 1.5rem !important;
-            padding: 1rem !important;
-            background: snow !important;
-            border-left: 5px solid var(--color-black, #000) !important;
-            overflow: hidden;
-          }
+.memoir-waline-box {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 800px !important;
+    margin: 1.25rem 0 1.5rem !important;
+    padding: 1rem !important;
+    background: snow !important;
+    border-left: 5px solid var(--color-black, #000) !important;
+    overflow: hidden;
+}
 
-          #waline-memoir {
-            box-sizing: border-box;
-            width: 100%;
-            max-width: 100%;
-            color: var(--color-black, #000);
-            font-size: .8rem;
-            --waline-theme-color: var(--color-green, #add548);
-            --waline-active-color: var(--color-brown, #604e43);
-            --waline-color: var(--color-black, #000);
-            --waline-bg-color: #fffefc;
-            --waline-bg-color-light: #fffefc;
-            --waline-bg-color-hover: #f7f7f7;
-            --waline-border-color: #c4c4c4;
-            --waline-disable-bg-color: #f5f5f5;
-            --waline-disable-color: #777;
-            --waline-bq-color: #f5f5f5;
-            --waline-box-shadow: none;
-          }
+#waline-memoir {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    color: var(--color-black, #000);
+    font-size: 0.8rem;
+    --waline-theme-color: var(--color-green, #add548);
+    --waline-active-color: var(--color-brown, #604e43);
+    --waline-color: var(--color-black, #000);
+    --waline-bg-color: #fffefc;
+    --waline-bg-color-light: #fffefc;
+    --waline-bg-color-hover: #f7f7f7;
+    --waline-border-color: #c4c4c4;
+    --waline-disable-bg-color: #f5f5f5;
+    --waline-disable-color: #777;
+    --waline-bq-color: #f5f5f5;
+    --waline-box-shadow: none;
+}
 
-          /* Flat surfaces only: no shadows, lifted cards or animation. */
-          #waline-memoir *,
-          #waline-memoir *::before,
-          #waline-memoir *::after {
-            box-shadow: none !important;
-            text-shadow: none !important;
-            filter: none !important;
-            transition: none !important;
-            animation: none !important;
-          }
+/* Flat surfaces only: no shadows, lifted cards or animation. */
+#waline-memoir *,
+#waline-memoir *::before,
+#waline-memoir *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    transition: none !important;
+    animation: none !important;
+}
 
-          /* Isolate Waline controls from the site's global button:hover rule.
+/* Isolate Waline controls from the site's global button:hover rule.
              That rule enlarges buttons and adds a blue dotted border. */
-          #waline-memoir button {
-            box-sizing: border-box !important;
-            transform: none !important;
-            scale: none !important;
-            box-shadow: none !important;
-            font-family: inherit !important;
-          }
-          #waline-memoir button:hover,
-          #waline-memoir button:active {
-            transform: none !important;
-            scale: none !important;
-          }
-          #waline-memoir button:focus-visible {
-            outline: 2px dotted #604e43 !important;
-            outline-offset: 2px !important;
-          }
+#waline-memoir button {
+    box-sizing: border-box !important;
+    transform: none !important;
+    scale: none !important;
+    box-shadow: none !important;
+    font-family: inherit !important;
+}
+#waline-memoir button:hover,
+#waline-memoir button:active {
+    transform: none !important;
+    scale: none !important;
+}
+#waline-memoir button:focus-visible {
+    outline: 2px dotted #604e43 !important;
+    outline-offset: 2px !important;
+}
 
-          /* Icon actions remain small, flat icons instead of black blocks. */
-          #waline-memoir .wl-action,
-          #waline-memoir .wl-action:hover,
-          #waline-memoir .wl-action:active {
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            width: 2rem !important;
-            height: 2rem !important;
-            min-width: 2rem !important;
-            margin: 2px !important;
-            padding: 0 !important;
-            border: 0 !important;
-            border-radius: 0 !important;
-            background: transparent !important;
-            color: #604e43 !important;
-          }
-          #waline-memoir .wl-action:hover {
-            background: #f7f2ee !important;
-            color: #477c50 !important;
-          }
+/* Icon actions remain small, flat icons instead of black blocks. */
+#waline-memoir .wl-action,
+#waline-memoir .wl-action:hover,
+#waline-memoir .wl-action:active {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 2rem !important;
+    height: 2rem !important;
+    min-width: 2rem !important;
+    margin: 2px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #604e43 !important;
+}
+#waline-memoir .wl-action:hover {
+    background: #f7f2ee !important;
+    color: #477c50 !important;
+}
 
-          /* Waline's native sort controls are keyboard-accessible buttons.
+/* Waline's native sort controls are keyboard-accessible buttons.
              Present them as compact, underlined links rather than a bulleted list. */
-          #waline-memoir .wl-meta-head {
-            display: flex !important;
-            flex-wrap: wrap !important;
-            align-items: center !important;
-            justify-content: space-between !important;
-            gap: .45rem .8rem !important;
-            width: 100% !important;
-            margin: 0 0 .9rem !important;
-          }
-          #waline-memoir .wl-sort {
-            display: flex !important;
-            flex-wrap: wrap !important;
-            align-items: center !important;
-            gap: .25rem .9rem !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            list-style: none !important;
-          }
-          #waline-memoir .wl-sort li {
-            display: inline-block !important;
-            margin: 0 !important;
-            padding: .2rem 0 !important;
-            color: #477c50 !important;
-            font-size: .8rem !important;
-            line-height: 1.5 !important;
-            text-decoration: underline !important;
-            text-decoration-thickness: 1px !important;
-            text-underline-offset: 3px !important;
-            cursor: pointer !important;
-          }
-          #waline-memoir .wl-sort li:hover {
-            color: #604e43 !important;
-            background: #f7f2ee !important;
-          }
-          #waline-memoir .wl-sort li.active {
-            color: #604e43 !important;
-            font-weight: 700 !important;
-            text-decoration-thickness: 2px !important;
-          }
-          #waline-memoir .wl-sort li:focus-visible {
-            outline: 2px dotted #604e43 !important;
-            outline-offset: 3px !important;
-          }
-          #waline-memoir .wl-panel,
-          #waline-memoir .wl-card {
-            box-sizing: border-box !important;
-            width: 100%;
-            max-width: 100%;
-            border: 2px solid #c4c4c4 !important;
-            border-radius: 0 !important;
-            background: #fffefc !important;
-          }
-          #waline-memoir .wl-panel {
-            padding: 1rem !important;
-            margin: 0 0 1rem !important;
-          }
-          #waline-memoir .wl-card {
-            padding: .8rem !important;
-            margin: 0 0 .75rem !important;
-          }
-          #waline-memoir .wl-card-item {
-            display: flex;
-            align-items: flex-start;
-            gap: .65rem;
-            width: 100%;
-            max-width: 100%;
-            margin: 0 0 .75rem;
-          }
+#waline-memoir .wl-meta-head {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.45rem 0.8rem !important;
+    width: 100% !important;
+    margin: 0 0 0.9rem !important;
+}
+#waline-memoir .wl-sort {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 0.25rem 0.9rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+#waline-memoir .wl-sort li {
+    display: inline-block !important;
+    margin: 0 !important;
+    padding: 0.2rem 0 !important;
+    color: #477c50 !important;
+    font-size: 0.8rem !important;
+    line-height: 1.5 !important;
+    text-decoration: underline !important;
+    text-decoration-thickness: 1px !important;
+    text-underline-offset: 3px !important;
+    cursor: pointer !important;
+}
+#waline-memoir .wl-sort li:hover {
+    color: #604e43 !important;
+    background: #f7f2ee !important;
+}
+#waline-memoir .wl-sort li.active {
+    color: #604e43 !important;
+    font-weight: 700 !important;
+    text-decoration-thickness: 2px !important;
+}
+#waline-memoir .wl-sort li:focus-visible {
+    outline: 2px dotted #604e43 !important;
+    outline-offset: 3px !important;
+}
+#waline-memoir .wl-panel,
+#waline-memoir .wl-card {
+    box-sizing: border-box !important;
+    width: 100%;
+    max-width: 100%;
+    border: 2px solid #c4c4c4 !important;
+    border-radius: 0 !important;
+    background: #fffefc !important;
+}
+#waline-memoir .wl-panel {
+    padding: 1rem !important;
+    margin: 0 0 1rem !important;
+}
+#waline-memoir .wl-card {
+    padding: 0.8rem !important;
+    margin: 0 0 0.75rem !important;
+}
+#waline-memoir .wl-card-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 0.75rem;
+}
 
-          /* Make the name clickable and underlined only when a website exists. */
-          #waline-memoir .wl-nick[href] {
-            text-decoration: underline !important;
-            text-decoration-thickness: 1px !important;
-            text-underline-offset: 3px !important;
-          }
+/* Make the name clickable and underlined only when a website exists. */
+#waline-memoir .wl-nick[href] {
+    text-decoration: underline !important;
+    text-decoration-thickness: 1px !important;
+    text-underline-offset: 3px !important;
+}
 
-          /* Put nickname, email and website fields on one shared left edge. */
-          #waline-memoir .wl-header {
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: stretch !important;
-            gap: .35rem !important;
-            width: 100% !important;
-            margin: 0 0 1rem !important;
-            padding: 0 0 1rem !important;
-            border: 0 !important;
-            border-bottom: 2px solid #c4c4c4 !important;
-          }
-          #waline-memoir .wl-header-item {
-            display: flex !important;
-            flex: 0 0 100% !important;
-            flex-direction: column !important;
-            align-items: stretch !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            min-width: 0 !important;
-            margin: 0 !important;
-          }
-          #waline-memoir .wl-header-item label,
-          #waline-memoir .wl-header-item .wl-label {
-            display: block !important;
-            width: 100% !important;
-            text-align: left !important;
-            align-self: flex-start !important;
-          }
-          #waline-memoir .wl-header-item input,
-          #waline-memoir .wl-input,
-          #waline-memoir textarea,
-          #waline-memoir .wl-textarea {
-            display: block !important;
-            box-sizing: border-box !important;
-            float: none !important;
-            flex: 0 0 100% !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            min-width: 0 !important;
-            margin: .35rem 0 .6rem !important;
-            padding: .6rem !important;
-            border: 2px solid #c4c4c4 !important;
-            border-radius: 0 !important;
-            background: #fffefc !important;
-            color: #222 !important;
-            font: inherit !important;
-          }
-          #waline-memoir .wl-editor,
-          #waline-memoir .wl-textarea-wrapper {
-            box-sizing: border-box !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            min-width: 0 !important;
-            margin: 0 !important;
-          }
-          #waline-memoir textarea {
-            min-height: 145px;
-            resize: vertical;
-          }
-          #waline-memoir input::placeholder,
-          #waline-memoir textarea::placeholder {
-            color: #888 !important;
-            opacity: 1 !important;
-          }
-          #waline-memoir .wl-btn,
-          #waline-memoir .wl-btn.primary {
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            min-height: 2.2rem !important;
-            padding: .45rem .8rem !important;
-            border: 2px solid #604e43 !important;
-            border-radius: 0 !important;
-            background: #604e43 !important;
-            color: #fffefc !important;
-            font: inherit !important;
-            cursor: pointer;
-            transform: none !important;
-            scale: none !important;
-          }
-          #waline-memoir .wl-btn:hover:not(:disabled),
-          #waline-memoir .wl-btn.primary:hover:not(:disabled) {
-            background: #fffefc !important;
-            color: #604e43 !important;
-            border: 2px solid #604e43 !important;
-            transform: none !important;
-            scale: none !important;
-          }
-          #waline-memoir .wl-btn:disabled {
-            opacity: .5 !important;
-            cursor: not-allowed !important;
-          }
+/* Put nickname, email and website fields on one shared left edge. */
+#waline-memoir .wl-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.35rem !important;
+    width: 100% !important;
+    margin: 0 0 1rem !important;
+    padding: 0 0 1rem !important;
+    border: 0 !important;
+    border-bottom: 2px solid #c4c4c4 !important;
+}
+#waline-memoir .wl-header-item {
+    display: flex !important;
+    flex: 0 0 100% !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+#waline-memoir .wl-header-item label,
+#waline-memoir .wl-header-item .wl-label {
+    display: block !important;
+    width: 100% !important;
+    text-align: left !important;
+    align-self: flex-start !important;
+}
+#waline-memoir .wl-header-item input,
+#waline-memoir .wl-input,
+#waline-memoir textarea,
+#waline-memoir .wl-textarea {
+    display: block !important;
+    box-sizing: border-box !important;
+    float: none !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0.35rem 0 0.6rem !important;
+    padding: 0.6rem !important;
+    border: 2px solid #c4c4c4 !important;
+    border-radius: 0 !important;
+    background: #fffefc !important;
+    color: #222 !important;
+    font: inherit !important;
+}
+#waline-memoir .wl-editor,
+#waline-memoir .wl-textarea-wrapper {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+#waline-memoir textarea {
+    min-height: 145px;
+    resize: vertical;
+}
+#waline-memoir input::placeholder,
+#waline-memoir textarea::placeholder {
+    color: #888 !important;
+    opacity: 1 !important;
+}
+#waline-memoir .wl-btn,
+#waline-memoir .wl-btn.primary {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 2.2rem !important;
+    padding: 0.45rem 0.8rem !important;
+    border: 2px solid #604e43 !important;
+    border-radius: 0 !important;
+    background: #604e43 !important;
+    color: #fffefc !important;
+    font: inherit !important;
+    cursor: pointer;
+    transform: none !important;
+    scale: none !important;
+}
+#waline-memoir .wl-btn:hover:not(:disabled),
+#waline-memoir .wl-btn.primary:hover:not(:disabled) {
+    background: #fffefc !important;
+    color: #604e43 !important;
+    border: 2px solid #604e43 !important;
+    transform: none !important;
+    scale: none !important;
+}
+#waline-memoir .wl-btn:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+}
 
-          /* Native "load more" is driven by the arrows below, one API page
+/* Native "load more" is driven by the arrows below, one API page
              (10 comments) per click. Keep errors visible. */
-          #waline-memoir .memoir-page-navigation {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: .45rem;
-            width: 100%;
-            padding: .85rem .2rem .2rem;
-            border-top: 1px dashed #c4c4c4;
-          }
-          #waline-memoir .memoir-page-navigation[hidden],
-          #waline-memoir .wl-operation[hidden] {
-            display: none !important;
-          }
-          #waline-memoir .memoir-page-button {
-            min-width: 2.35rem;
-            min-height: 2.2rem;
-            padding: .35rem .55rem !important;
-            border: 2px solid #c4c4c4 !important;
-            border-radius: 0 !important;
-            background: #fffefc !important;
-            color: #604e43 !important;
-            font: bold 1rem monospace !important;
-            cursor: pointer;
-          }
-          #waline-memoir .memoir-page-button:hover:not(:disabled) {
-            border: 2px dotted #604e43 !important;
-            background: #f7f2ee !important;
-          }
-          #waline-memoir .memoir-page-button:disabled {
-            opacity: .35;
-            cursor: default;
-          }
-          #waline-memoir .memoir-page-indicator {
-            min-width: 6.5rem;
-            color: #604e43;
-            text-align: center;
-            font-size: .75rem;
-          }
+#waline-memoir .memoir-page-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    width: 100%;
+    padding: 0.85rem 0.2rem 0.2rem;
+    border-top: 1px dashed #c4c4c4;
+}
+#waline-memoir .memoir-page-navigation[hidden],
+#waline-memoir .wl-operation[hidden] {
+    display: none !important;
+}
+#waline-memoir .memoir-page-button {
+    min-width: 2.35rem;
+    min-height: 2.2rem;
+    padding: 0.35rem 0.55rem !important;
+    border: 2px solid #c4c4c4 !important;
+    border-radius: 0 !important;
+    background: #fffefc !important;
+    color: #604e43 !important;
+    font: bold 1rem monospace !important;
+    cursor: pointer;
+}
+#waline-memoir .memoir-page-button:hover:not(:disabled) {
+    border: 2px dotted #604e43 !important;
+    background: #f7f2ee !important;
+}
+#waline-memoir .memoir-page-button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+#waline-memoir .memoir-page-indicator {
+    min-width: 6.5rem;
+    color: #604e43;
+    text-align: center;
+    font-size: 0.75rem;
+}
 
-          /* Pastel anonymous avatars; do not request a remote Libravatar image. */
-          #waline-memoir .wl-card-item {
-            --memoir-avatar-bg: #f8dce5;
-            --memoir-avatar-fg: #a94f70;
-          }
-          #waline-memoir .wl-card-item:nth-child(6n + 2) { --memoir-avatar-bg: #f7e8c9; --memoir-avatar-fg: #98702d; }
-          #waline-memoir .wl-card-item:nth-child(6n + 3) { --memoir-avatar-bg: #dcefdc; --memoir-avatar-fg: #477c50; }
-          #waline-memoir .wl-card-item:nth-child(6n + 4) { --memoir-avatar-bg: #dceafa; --memoir-avatar-fg: #4776a5; }
-          #waline-memoir .wl-card-item:nth-child(6n + 5) { --memoir-avatar-bg: #e9def7; --memoir-avatar-fg: #7956a5; }
-          #waline-memoir .wl-card-item:nth-child(6n) { --memoir-avatar-bg: #f4dfd2; --memoir-avatar-fg: #a66b4b; }
-          #waline-memoir .wl-card-item .wl-user {
-            display: flex !important;
-            flex: 0 0 2.4rem !important;
-            width: 2.4rem !important;
-            height: 2.4rem !important;
-            align-items: center !important;
-            justify-content: center !important;
-            position: relative !important;
-            overflow: visible !important;
-            border-radius: 50% !important;
-            background: var(--memoir-avatar-bg) !important;
-            color: var(--memoir-avatar-fg) !important;
-          }
-          #waline-memoir .wl-card-item .wl-user-avatar { display: none !important; }
+/* Pastel anonymous avatars; do not request a remote Libravatar image. */
+#waline-memoir .wl-card-item {
+    --memoir-avatar-bg: #f8dce5;
+    --memoir-avatar-fg: #a94f70;
+}
+#waline-memoir .wl-card-item:nth-child(6n + 2) {
+    --memoir-avatar-bg: #f7e8c9;
+    --memoir-avatar-fg: #98702d;
+}
+#waline-memoir .wl-card-item:nth-child(6n + 3) {
+    --memoir-avatar-bg: #dcefdc;
+    --memoir-avatar-fg: #477c50;
+}
+#waline-memoir .wl-card-item:nth-child(6n + 4) {
+    --memoir-avatar-bg: #dceafa;
+    --memoir-avatar-fg: #4776a5;
+}
+#waline-memoir .wl-card-item:nth-child(6n + 5) {
+    --memoir-avatar-bg: #e9def7;
+    --memoir-avatar-fg: #7956a5;
+}
+#waline-memoir .wl-card-item:nth-child(6n) {
+    --memoir-avatar-bg: #f4dfd2;
+    --memoir-avatar-fg: #a66b4b;
+}
+#waline-memoir .wl-card-item .wl-user {
+    display: flex !important;
+    flex: 0 0 2.4rem !important;
+    width: 2.4rem !important;
+    height: 2.4rem !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    overflow: visible !important;
+    border-radius: 50% !important;
+    background: var(--memoir-avatar-bg) !important;
+    color: var(--memoir-avatar-fg) !important;
+}
+#waline-memoir .wl-card-item .wl-user-avatar {
+    display: none !important;
+}
 
-          /* Admin badge on the avatar: sit fully in front, at the bottom-right
+/* Admin badge on the avatar: sit fully in front, at the bottom-right
              corner, instead of being clipped behind the circle. */
-          #waline-memoir .wl-card-item .wl-user > svg,
-          #waline-memoir .wl-card-item .wl-user .wl-verified,
-          #waline-memoir .wl-card-item .wl-user .administrator-icon {
-            position: absolute !important;
-            /* Waline places this badge with top/left offsets based on its own
+#waline-memoir .wl-card-item .wl-user > svg,
+#waline-memoir .wl-card-item .wl-user .wl-verified,
+#waline-memoir .wl-card-item .wl-user .administrator-icon {
+    position: absolute !important;
+    /* Waline places this badge with top/left offsets based on its own
                larger avatar size. Reset every side so it is anchored to this
                page's 2.4rem circle on main comments and replies alike. */
-            inset: auto -3px -3px auto !important;
-            top: auto !important;
-            left: auto !important;
-            right: -3px !important;
-            bottom: -3px !important;
-            inset-inline-start: auto !important;
-            inset-inline-end: -3px !important;
-            transform: none !important;
-            z-index: 2 !important;
-            display: block !important;
-            width: 16px !important;
-            height: 16px !important;
-            margin: 0 !important;
-            padding: 1px !important;
-            box-sizing: content-box !important;
-            border-radius: 50% !important;
-            background: #fffefc !important;
-          }
-          #waline-memoir .wl-card-item .wl-user::before {
-            content: "";
-            display: block;
-            width: 1.25rem;
-            height: 1.25rem;
-            background:
-              radial-gradient(circle at 50% 29%, var(--memoir-avatar-fg) 0 23%, transparent 25%),
-              radial-gradient(ellipse at 50% 105%, var(--memoir-avatar-fg) 0 43%, transparent 45%);
-          }
-          a:hover {
-            text-decoration: 3px solid underline skyblue;
-            background-color: aliceblue;
-          }
-          #waline-memoir .wl-content {
-            font-size: .8rem;
-            overflow-wrap: anywhere;
-          }
-          #waline-memoir .wl-meta,
-          #waline-memoir .wl-time {
-            color: #777 !important;
-          }
+    inset: auto -3px -3px auto !important;
+    top: auto !important;
+    left: auto !important;
+    right: -3px !important;
+    bottom: -3px !important;
+    inset-inline-start: auto !important;
+    inset-inline-end: -3px !important;
+    transform: none !important;
+    z-index: 2 !important;
+    display: block !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+    padding: 1px !important;
+    box-sizing: content-box !important;
+    border-radius: 50% !important;
+    background: #fffefc !important;
+}
+#waline-memoir .wl-card-item .wl-user::before {
+    content: "";
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: radial-gradient(
+            circle at 50% 29%,
+            var(--memoir-avatar-fg) 0 23%,
+            transparent 25%
+        ),
+        radial-gradient(
+            ellipse at 50% 105%,
+            var(--memoir-avatar-fg) 0 43%,
+            transparent 45%
+        );
+}
+a:hover {
+    text-decoration: 3px solid underline skyblue;
+    background-color: aliceblue;
+}
+#waline-memoir .wl-content {
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+}
+#waline-memoir .wl-meta,
+#waline-memoir .wl-time {
+    color: #777 !important;
+}
+/* ===== Logged-in user bar – match comment-card alignment ===== */
 
-          @media (max-width: 600px) {
-            .base {
-              padding-left: .75rem !important;
-              padding-right: .75rem !important;
-            }
-            .memoir-waline-box {
-              padding: .75rem !important;
-            }
-            #waline-memoir .wl-panel {
-              padding: .75rem !important;
-            }
-            #waline-memoir .wl-card-item {
-              gap: .45rem;
-            }
-            #waline-memoir .wl-card {
-              padding: .65rem !important;
-            }
-          }
+/* Make the whole login info a horizontal flex row like .wl-card-item */
+#waline-memoir .wl-login-info {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.65rem !important;
+    max-width: none !important; /* kill the 80px limit */
+    width: auto !important;
+    margin: 0 0 0.85rem !important;
+    text-align: left !important;
+    position: relative !important;
+}
+
+/* Flatten the avatar wrapper so its children participate in the flex row */
+#waline-memoir .wl-login-info .wl-avatar {
+    display: contents !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    border: none !important;
+}
+
+/* The actual avatar image */
+#waline-memoir .wl-login-info .wl-avatar img {
+    display: block !important;
+    width: 2.4rem !important;
+    height: 2.4rem !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    order: 1;
+    flex-shrink: 0;
+}
+
+/* Name text (the sibling .wl-login-nick) */
+#waline-memoir .wl-login-info > .wl-login-nick {
+    order: 2;
+    display: inline-block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #477c50 !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+}
+
+/* Hide the empty nick link that only wraps the image */
+#waline-memoir .wl-login-info .wl-avatar > .wl-login-nick {
+    display: contents !important;
+}
+
+/* Logout button – keep it visible and aligned */
+#waline-memoir .wl-login-info .wl-logout-btn {
+    order: 3;
+    position: static !important; /* remove absolute positioning */
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+    min-width: 1.5rem !important;
+    margin: 0 0 0 0.15rem !important;
+    padding: 0 !important;
+    border: 1.5px solid #c4c4c4 !important;
+    border-radius: 4px !important;
+    background: #fffefc !important;
+    color: #604e43 !important;
+    cursor: pointer;
+    flex-shrink: 0;
+    line-height: 0 !important;
+    inset: auto !important; /* clear any leftover absolute offsets */
+}
+
+#waline-memoir .wl-login-info .wl-logout-btn:hover {
+    border-color: #604e43 !important;
+    background: #f7f2ee !important;
+}
+
+#waline-memoir .wl-login-info .wl-logout-btn svg {
+    width: 12px !important;
+    height: 12px !important;
+}
+@media (max-width: 600px) {
+    .base {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+    }
+    .memoir-waline-box {
+        padding: 0.75rem !important;
+    }
+    #waline-memoir .wl-panel {
+        padding: 0.75rem !important;
+    }
+    #waline-memoir .wl-card-item {
+        gap: 0.45rem;
+    }
+    #waline-memoir .wl-card {
+        padding: 0.65rem !important;
+    }
+}
         </style>
         <script type="module">
           import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
