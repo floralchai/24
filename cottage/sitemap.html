@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="../assets/graphics/charm-ladybug.png">
+<link rel="stylesheet" href="../assets/general_styles/scrollbar.css">
+<link rel="stylesheet" href="../assets/general_styles/root.css">
+<title>SITEMAP</title>
+<style>
+  :root {
+    --bg: url("../assets/graphics/bg_note.webp");
+    --paper: #fffdfb;
+    --ink: #5a4048;
+    --accent: #d9738f;
+    --accent-soft: #fbdde5;
+    --line: #e9c9d2;
+  }
+  html, body {
+    height: 100%;
+    margin: 0;
+    scroll-behavior: smooth;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "SourceSerif4", 'Times New Roman', Times, serif;
+    line-height: 1.6;
+  }
+  .base-sidebg {
+            background-color: var(--color-white);
+            background-clip: padding-box;
+            border-right: 0;
+            border-image: none;
+        }
+        .base-sidebg {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: -60px; /* move it outside */
+            width: 60px;  /* width of your border strip */
+            height: 100%;
+            background-image: url("../assets/graphics/p-lace.png");
+            background-repeat: repeat-y;
+            background-size: 50px 60px;
+        }
+        
+
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 2px dashed var(--line);
+    border-radius: 5px;
+    padding: 24px 28px 28px;
+  }
+  a {
+    text-decoration: none;
+  }
+  a:hover {
+    background-color: aliceblue !important;
+    text-decoration: underline solid 3px skyblue;
+    color: gray !important;
+  }
+
+  h1 { font-size: 1.7rem; margin: 18px 0 6px; }
+  h1 small { font-size: 1rem; font-weight: normal; color: var(--color-blue); }
+  hr { border: 0; border-top: 2px dotted var(--line); margin: 20px 0; }
+  .lead { margin: 0 0 14px; }
+
+  .tools { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tools button {
+    font: inherit;
+    font-size: .85rem;
+    color: var(--ink);
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 3px 14px;
+    cursor: pointer;
+  }
+  button:hover {
+    scale: unset;
+  }
+  .tools button:hover { background: var(--line); }
+
+  /* ---------- tree ---------- */
+  .tree, .tree ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .tree ul {
+    margin-left: 11px;
+    padding-left: 18px;
+    border-left: 1px dotted var(--accent);
+  }
+  .tree li { margin: 2px 0;font-family: "Nunito", 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif; }
+
+  .tree summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 2px 0;
+    font-weight: bold;
+    user-select: none;
+  }
+  .tree summary::-webkit-details-marker { display: none; }
+  .tree summary:hover { color: var(--accent); }
+
+  /* the plus / minus box */
+  .tree summary::before {
+    content: "+";
+    flex: none;
+    width: 17px;
+    height: 17px;
+    line-height: 14px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--accent);
+    background: #fff;
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+  }
+  .tree details[open] > summary::before { content: "\2212"; }
+
+  /* folder icon */
+  .tree summary::after {
+    content: "\1F4C1";
+    order: 1;
+  }
+  .tree details[open] > summary::after { content: "\1F4C2"; }
+  .tree summary .name { order: 2; }
+
+  /* file rows */
+  .tree .file {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 2px 0 2px 24px;
+  }
+  .tree .file::before { content: "\1F4C4"; }
+  .tree .file .path {
+    color: #b59aa2;
+    font-size: .8rem;
+  }
+  .tree .file.ext::before { content: "\1F517"; }
+
+  .note { font-size: .85rem; color: #9b8088; margin-top: 18px; }
+  footer { text-align: center; font-size: .9rem; }
+</style>
+</head>
+<body>
+<div class="base-sidebg"></div>
+    <!-----------MAIN CONTENT----------->
+    <main class="base">
+    <a href="../index.html">⟵ back to cottage</a>
+
+  <h1>Sitemap &mdash; <small>&#9835; Every page, in one tree.</small></h1>
+
+  <hr>
+
+  <p class="lead">Click a folder's <b>+</b> to open it and <b>&minus;</b> to close it. Every page on the site is linked below.</p>
+
+  <div class="tools">
+    <button type="button" id="expand">+ Expand all</button>
+    <button type="button" id="collapse">&minus; Collapse all</button>
+  </div>
+
+  <ul class="tree">
+    <li>
+      <details open>
+        <summary><span class="name">24 <span style="font-weight:normal;color:#b59aa2">(root)</span></span></summary>
+        <ul>
+          <li class="file"><a href="../index.html">index.html</a> <span class="path">&mdash; Home / Cottage</span></li>
+          <li class="file"><a href="../rings-n-badges.html">rings-n-badges.html</a> <span class="path">&mdash; Webrings and badges</span></li>
+          <li class="file"><a href="../sitemap.html">sitemap.html</a> <span class="path">&mdash; You are here</span></li>
+
+          <li>
+            <details>
+              <summary><span class="name">cottage</span></summary>
+              <ul>
+                <li class="file"><a href="../cottage/more-about.html">more-about.html</a> <span class="path">&mdash; More about the webmaster</span></li>
+                <li class="file"><a href="../cottage/memoir.html">memoir.html</a> <span class="path">&mdash; Guestbook</span></li>
+                <li class="file"><a href="../cottage/buttons-links.html">buttons-links.html</a> <span class="path">&mdash; Buttons and links</span></li>
+              </ul>
+            </details>
+          </li>
+
+          <li>
+            <details>
+              <summary><span class="name">flora</span></summary>
+              <ul>
+                <li class="file"><a href="../flora/index.html">index.html</a> <span class="path">&mdash; Flora section</span></li>
+
+                <li>
+                  <details>
+                    <summary><span class="name">media</span></summary>
+                    <ul>
+                      <li class="file"><a href="../flora/media/legallyblonde.html">legallyblonde.html</a></li>
+                      <li class="file"><a href="../flora/media/fruitsbasket.html">fruitsbasket.html</a></li>
+                      <li class="file"><a href="../flora/media/meangirls.html">meangirls.html</a></li>
+                    </ul>
+                  </details>
+                </li>
+
+                <li>
+                  <details>
+                    <summary><span class="name">shrines</span></summary>
+                    <ul>
+                      <li class="file"><a href="../flora/shrines/lovenikki.html">lovenikki.html</a></li>
+                      <li>
+                        <details>
+                          <summary><span class="name">kobatoclamp</span></summary>
+                          <ul>
+                            <li class="file"><a href="../flora/shrines/kobatoclamp/secretshrineta.html">secretshrineta.html</a></li>
+                          </ul>
+                        </details>
+                      </li>
+                    </ul>
+                  </details>
+                </li>
+
+                <li>
+                  <details>
+                    <summary><span class="name">other</span></summary>
+                    <ul>
+                      <li class="file"><a href="../flora/other/index.html">index.html</a> <span class="path">&mdash; Expanded (full log)</span></li>
+                    </ul>
+                  </details>
+                </li>
+              </ul>
+            </details>
+          </li>
+
+          <li>
+            <details>
+              <summary><span class="name">reservoir</span></summary>
+              <ul>
+                <li class="file"><a href="../reservoir/index.html">index.html</a> <span class="path">&mdash; Photos &amp; images</span></li>
+              </ul>
+            </details>
+          </li>
+
+          <li>
+            <details>
+              <summary><span class="name">chiikawas</span></summary>
+              <ul>
+                <li class="file"><a href="../chiikawas/index.html">index.html</a> <span class="path">&mdash; Chiikawa clique</span></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+
+    <li style="margin-top:6px">
+      <details>
+        <summary><span class="name">elsewhere</span></summary>
+        <ul>
+          <li class="file ext"><a href="https://tawnyflor.neocities.org/">tawnyflor.neocities.org</a> <span class="path">&mdash; Sunshine (blog)</span></li>
+          <li class="file ext"><a href="https://floralchai.nekoweb.org/not_found.html">floralchai.nekoweb.org</a> <span class="path">&mdash; Main site</span></li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+
+  <p class="note">Edited: 17 December 2026</p>
+
+  <hr>
+      <footer class="align-right">
+        <span class="orange">✷</span> 2022-2026 <span class="green">★</span> Flora, <a href="https://copyheart.org/" target="_blank">credentials</a>
+        <br>
+        <span class="blue">♡</span> Copying is an act of love. Love is not subject to law.
+  <hr>
+      </footer>
+<button onclick="topFunction()" id="scrollbtn" title="Go to top">Scroll to top ⤴</button>
+</main>
+
+<script>
+  var all = function () { return document.querySelectorAll('.tree details'); };
+  document.getElementById('expand').onclick = function () {
+    all().forEach(function (d) { d.open = true; });
+  };
+  document.getElementById('collapse').onclick = function () {
+    all().forEach(function (d) { d.open = false; });
+    // keep the root folder open so the tree is never empty
+    var root = document.querySelector('.tree > li > details');
+    if (root) root.open = true;
+  };
+</script>
+<!-- Scroll to top fixed button -->
+<script src="../assets/scripts/scrolltotop.js"></script>
+</body>
+</html>
