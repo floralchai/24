@@ -51,6 +51,14 @@ h1, h2 {
     background-color: aliceblue;
     text-decoration: underline solid 3px skyblue;
 }
+a {
+    text-decoration: none;
+    text-decoration-thickness: 3px;
+}
+a:hover {
+    background-color: aliceblue !important;
+    text-decoration: underline solid 3px skyblue !important;
+}
 .star {
     vertical-align: middle;
 }
@@ -187,9 +195,6 @@ label {
   height: auto;
   margin: 0 4px;
   vertical-align: bottom;
-}
-a {
-    text-decoration-thickness: 3px;
 }
 @media only screen and (max-width: 1300px) {
     body {
