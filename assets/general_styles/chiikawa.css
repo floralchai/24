@@ -53,12 +53,16 @@ h1, h2 {
 }
 a {
     text-decoration: none;
-    text-decoration-thickness: 3px;
+    text-decoration-thickness: 3px !important;
 }
 a:hover {
     color: gray !important;
     background-color: aliceblue !important;
     text-decoration: underline solid 3px skyblue !important;
+}
+.btn-nav:hover {
+    color: var(--color-white) !important;
+    background-color: var(--color-green) !important;
 }
 .star {
     vertical-align: middle;
