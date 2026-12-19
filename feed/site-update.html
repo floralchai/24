@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Updates</title>
+<link rel="icon" type="image/x-icon" href="../assets/graphics/sunflower.png">
+<link rel="stylesheet" href="../assets/general_styles/scrollbar.css">
+<link rel="alternate" type="application/rss+xml" title="Floralchai updates" href="update.xml">
+
+<style>
+@font-face {
+    font-family: "SourceSerif4";
+    src: url("../assets/fonts/SourceSerif4.ttf") format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: "Nunito";
+    src: url("../assets/fonts/Nunito.ttf") format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("../assets/fonts/Inter.ttf") format('truetype');
+    font-display: swap;
+}
+  :root {
+    --pink: #fbdde5;         /* pastel pink header */
+    --pink-deep: #f4c3d1;
+    --bg: #ffffff;
+    --ink: #14171a;          /* near-black text */
+    --gray: #657786;         /* gray text */
+    --line: #e6e9ec;
+    --hover: #fafafa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f3f4f6;
+    color: var(--ink);
+    font-family: "SourceSerif4", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.45;
+  }
+  a { color: var(--ink); }
+
+  /* Lucide icons (https://lucide.dev) */
+  .ic {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .wrap {
+    max-width: 600px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--bg);
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+
+  /* ---------- sticky top bar ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px;
+    background: var(--pink);
+    border-bottom: 1px solid var(--pink-deep);
+  }
+  .topbar a.back {
+    display: flex;
+    text-decoration: none;
+    padding: 6px;
+    border-radius: 999px;
+  }
+  .topbar a.back .ic { width: 20px; height: 20px; }
+  .topbar a.back:hover { background: rgba(255, 255, 255, .6); }
+  .topbar .t { font-weight: 800; font-size: 1.1rem; }
+  .topbar .s { font-size: .8rem; color: var(--gray); }
+
+  /* ---------- profile header ---------- */
+  .banner {
+    height: 120px;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--pink-deep) 100%);
+  }
+  .profile { padding: 0 16px 14px; border-bottom: 1px solid var(--line); }
+  .profile .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .avatar {
+    width: 84px;
+    height: 84px;
+    margin-top: -42px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    background: var(--pink) center / cover no-repeat;
+    object-fit: cover;
+  }
+  .follow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    padding: 7px 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff !important;
+    font-weight: 700;
+    font-size: .9rem;
+    text-decoration: none;
+  }
+  .follow:hover { background: #333; }
+  .name { font-size: 1.25rem; font-weight: 800; margin-top: 8px; }
+  .handle { color: var(--gray); font-size: .92rem; }
+  .bio { margin: 8px 0 0; }
+
+  /* ---------- feed ---------- */
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs div {
+    flex: 1;
+    text-align: center;
+    padding: 12px 0;
+    font-weight: 700;
+    border-bottom: 3px solid var(--pink-deep);
+  }
+
+  .post {
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .post:hover { background: var(--hover); }
+  .post .pic {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--pink) center / cover no-repeat;
+  }
+  .post .body { min-width: 0; flex: 1; }
+  .post .meta { display: flex; flex-wrap: wrap; gap: 4px; align-items: baseline; }
+  .post .meta b { font-weight: 800; }
+  .post .meta span { color: var(--gray); font-size: .92rem; }
+  .post h3 { margin: 2px 0 4px; font-size: 1rem; font-weight: 700; }
+  .post .text { word-wrap: break-word; overflow-wrap: anywhere; }
+  .post .text p { margin: 0 0 8px; }
+  .post .text img { max-width: 100%; border-radius: 14px; border: 1px solid var(--line); margin: 6px 0; }
+  .post .text a { color: #c0557a; }
+  .post .actions {
+    display: flex;
+    justify-content: space-between;
+    max-width: 380px;
+    margin-top: 8px;
+    color: var(--gray);
+    font-size: .88rem;
+  }
+  .post .actions span { display: flex; align-items: center; cursor: default; padding: 4px; border-radius: 999px; }
+  .post .actions span:hover { color: #c0557a; background: var(--pink); }
+  .post .actions .ic { width: 18px; height: 18px; }
+  .post .permalink {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--gray) !important;
+    font-size: .85rem;
+  }
+  .post .permalink .ic { width: 14px; height: 14px; }
+
+  .state { padding: 28px 16px; text-align: center; color: var(--gray); }
+  .notice {
+    margin: 12px 16px 0;
+    padding: 10px 12px;
+    border: 1px dashed var(--pink-deep);
+    background: #fff8fa;
+    border-radius: 10px;
+    color: var(--gray);
+    font-size: .88rem;
+  }
+  footer { padding: 22px 16px 40px; text-align: center; color: var(--gray); font-size: .85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="back" href="../index.html" title="back to cottage">
+      <!-- Lucide: arrow-left -->
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+    </a>
+    <div>
+      <div class="t" id="top-title">Updates</div>
+      <div class="s" id="top-count">loading...</div>
+    </div>
+  </div>
+
+  <div class="banner"></div>
+  <div class="profile">
+    <div class="row">
+      <img class="avatar" id="avatar" src="../assets/graphics/meeeeeeee-2.png" alt="">
+      <a class="follow" href="update.xml">
+        <!-- Lucide: rss -->
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+        RSS feed
+      </a>
+    </div>
+    <div class="name" id="p-name">Floralchai</div>
+    <div class="handle" id="p-handle">@floralchai</div>
+    <p class="bio" id="p-bio">A scented flower of life.</p>
+  </div>
+
+  <div class="tabs"><div>Posts</div></div>
+
+  <div id="notice-slot"></div>
+  <div id="feed"><div class="state">Loading updates&hellip;</div></div>
+
+  <footer>
+    &#10039; 2022-2026 &#9733; Flora, <a href="https://copyheart.org/">credentials</a><br>
+    &#9825; Copying is an act of love. Love is not subject to law.
+  </footer>
+</div>
+
+<script>
+  /* ============ SETTINGS ============ */
+  var FEED_URL   = "./update.xml";                       // same folder as this page
+  var AUTHOR     = "Flora";
+  var HANDLE     = "@floralchai";
+  var AVATAR_URL = "../assets/graphics/meeeeeeee-2.png";
+  /* ================================== */
+
+  var feedEl = document.getElementById("feed");
+
+  // Lucide icon paths (https://lucide.dev, ISC license)
+  var ICONS = {
+    "message-circle": '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+    "repeat-2": '<path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/>',
+    "heart": '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+    "share": '<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>',
+    "external-link": '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
+  };
+  function icon(name) {
+    return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[name] + '</svg>';
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // Remove anything risky from the feed's HTML but keep text, links, images.
+  function clean(html) {
+    var doc = new DOMParser().parseFromString("<div>" + html + "</div>", "text/html");
+    var root = doc.body.firstChild;
+    root.querySelectorAll("script,style,iframe,object,embed,link,meta,form").forEach(function (n) { n.remove(); });
+    root.querySelectorAll("*").forEach(function (n) {
+      Array.prototype.slice.call(n.attributes).forEach(function (a) {
+        var name = a.name.toLowerCase();
+        var val = (a.value || "").trim().toLowerCase();
+        if (name.indexOf("on") === 0 || val.indexOf("javascript:") === 0) n.removeAttribute(a.name);
+      });
+      if (n.tagName === "A") { n.target = "_blank"; n.rel = "noopener"; }
+    });
+    return root.innerHTML;
+  }
+
+  function when(dateStr) {
+    var d = new Date(dateStr);
+    if (isNaN(d)) return dateStr || "";
+    var diff = (Date.now() - d.getTime()) / 1000;
+    if (diff > 0 && diff < 60) return "now";
+    if (diff > 0 && diff < 3600) return Math.floor(diff / 60) + "m";
+    if (diff > 0 && diff < 86400) return Math.floor(diff / 3600) + "h";
+    if (diff > 0 && diff < 86400 * 7) return Math.floor(diff / 86400) + "d";
+    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  }
+
+  function txt(node, sel) {
+    var n = node.querySelector(sel);
+    return n ? n.textContent.trim() : "";
+  }
+
+  // Works for both RSS 2.0 (<item>) and Atom (<entry>)
+  function parse(xmlText) {
+    var xml = new DOMParser().parseFromString(xmlText, "application/xml");
+    if (xml.querySelector("parsererror")) throw new Error("XML parse error");
+
+    var meta = {
+      title: txt(xml, "channel > title") || txt(xml, "feed > title"),
+      desc:  txt(xml, "channel > description") || txt(xml, "feed > subtitle")
+    };
+
+    var nodes = Array.prototype.slice.call(xml.querySelectorAll("item, entry"));
+    var items = nodes.map(function (n) {
+      var linkEl = n.querySelector("link");
+      var link = linkEl ? (linkEl.getAttribute("href") || linkEl.textContent.trim()) : "";
+      var body = txt(n, "encoded") || txt(n, "content") || txt(n, "description") || txt(n, "summary");
+      return {
+        title: txt(n, "title"),
+        link: link,
+        date: txt(n, "pubDate") || txt(n, "published") || txt(n, "updated") || txt(n, "date"),
+        html: body
+      };
+    });
+    return { meta: meta, items: items };
+  }
+
+  function render(data, isDemo) {
+    feedEl.innerHTML = "";
+    document.getElementById("top-count").textContent = data.items.length + " posts";
+
+    if (data.meta && data.meta.title) {
+      document.getElementById("p-name").textContent = data.meta.title;
+      document.getElementById("top-title").textContent = data.meta.title;
+      document.title = data.meta.title;
+    }
+    if (data.meta && data.meta.desc) document.getElementById("p-bio").textContent = data.meta.desc;
+
+    if (!data.items.length) {
+      feedEl.appendChild(el("div", "state", "No updates yet."));
+      return;
+    }
+
+    data.items.forEach(function (it) {
+      var post = el("article", "post");
+      var pic = el("div", "pic");
+      pic.style.backgroundImage = "url('" + AVATAR_URL + "')";
+      post.appendChild(pic);
+
+      var body = el("div", "body");
+      var meta = el("div", "meta");
+      meta.appendChild(el("b", null, AUTHOR));
+      meta.appendChild(el("span", null, HANDLE));
+      meta.appendChild(el("span", null, "\u00B7 " + when(it.date)));
+      body.appendChild(meta);
+
+      if (it.title) body.appendChild(el("h3", null, it.title));
+
+      var text = el("div", "text");
+      text.innerHTML = clean(it.html || "");
+      body.appendChild(text);
+
+      if (it.link) {
+        var a = el("a", "permalink");
+        a.innerHTML = "view original " + icon("external-link");
+        a.href = it.link;
+        body.appendChild(a);
+      }
+
+      var acts = el("div", "actions");
+      ["message-circle", "repeat-2", "heart", "share"].forEach(function (name) {
+        var s = el("span");
+        s.innerHTML = icon(name);
+        acts.appendChild(s);
+      });
+      body.appendChild(acts);
+
+      post.appendChild(body);
+      feedEl.appendChild(post);
+    });
+  }
+
+  function demo(reason) {
+    var slot = document.getElementById("notice-slot");
+    slot.appendChild(el("div", "notice",
+      "Couldn't load " + FEED_URL + " (" + reason + "). Showing sample posts so you can preview the layout. " +
+      "Upload this page into the same folder as update.xml and open it over https (not as a local file)."));
+    render({
+      meta: {},
+      items: [
+        { title: "Site update", date: new Date().toISOString(), link: "",
+          html: "<p>This is where the text of each item in <b>update.xml</b> shows up, one post per item.</p>" },
+        { title: "Another entry", date: "2026-11-09T10:00:00+07:00", link: "",
+          html: "<p>Links, images and line breaks from your feed are kept. \u2740</p>" }
+      ]
+    }, true);
+  }
+
+  fetch(FEED_URL, { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+    .then(function (t) { render(parse(t), false); })
+    .catch(function (e) { demo(e.message); });
+</script>
+</body>
+</html>
