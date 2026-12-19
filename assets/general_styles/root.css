@@ -290,20 +290,23 @@ hr.dashed {
     font-size: 0.8rem;
 }
 .vert_scroll {
-    margin-top: 10px;
-    margin-right: 10px;
-    display: flex;
-    overflow-x: auto;
-    white-space: nowrap;
-    gap: 10px;
-    padding: 10px;
+  display: flex;
+  flex-direction: row;
+  gap: 12px;                  /* same gap between every image */
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow-x: auto;           /* horizontal scrolling */
+  overflow-y: hidden;
+  border-radius: 14px;
 }
 .vert_scroll img {
-    padding: 3px;
-    margin: 2px;
-    border: 1px dotted;
-    height: 180px;
-    width: 180px;
+  height: 180px;              /* all images share one height */
+  width: auto;                /* width follows each image's shape */
+  flex: none;                 /* stops images from shrinking */
+  display: block;
+  border: 1px dotted var(--color-black);
+  padding: 5px;
 }
 .pic-column {
   display: flex;
