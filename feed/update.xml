@@ -1,100 +1,124 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://w3.org">
 <channel>
   <title>Floralchai</title>
-  <link>https://floralchai.neocities.org/</link>
+  <link>https://floralchai.github.io/24/</link>
   <description>A scented flower of life</description>
-  <lastBuildDate>Sat, 06 Dec 2025 00:00:00 +0700</lastBuildDate>
+  <language>en-us</language>
+  <lastBuildDate>Sat, 11 Dec 2026 00:00:00 +0700</lastBuildDate>
+  <atom:link href="https://github.io" rel="self" type="application/rss+xml" />
+
+  <item>
+    <title>Floralchai is back</title>
+    <link>https://floralchai.github.io/24/</link>
+    <guid isPermaLink="false">floralchai-2026-12-11</guid>
+    <pubDate>Sat, 11 Dec 2026 00:00:00 +0700</pubDate>
+    <description>Floralchai is back newer and shinier. Few pages being revived, some pages will not be up again though. Fauna being replaced with sunshine</description>
+  </item>
 
   <item>
     <title>New Chiikawas clique update</title>
-    <link>https://floralchai.neocities.org/chiikawa-clique/</link>
+    <link>https://floralchai.github.io/24/</link>
+    <guid isPermaLink="false">floralchai-2025-12-06</guid>
     <pubDate>Sat, 06 Dec 2025 00:00:00 +0700</pubDate>
     <description>This won't show up on my site log! Redirect to the clique for further notice!</description>
   </item>
 
   <item>
     <title>Styling and styling</title>
-    <link>https://floralchai.neocities.org/cottage/sitelog.html</link>
+    <link>https://floralchai.github.io/24/</link>
+    <guid isPermaLink="false">floralchai-2025-11-10</guid>
     <pubDate>Mon, 10 Nov 2025 00:00:00 +0700</pubDate>
     <description>Highlight: 100 questions blog post and few behind the scene updates</description>
   </item>
 
   <item>
     <title>Random update</title>
-    <link>https://floralchai.neocities.org/cottage/sitelog.html</link>
+    <link>https://floralchai.github.io/24/</link>
+    <guid isPermaLink="false">floralchai-2025-10-30</guid>
     <pubDate>Thu, 30 Oct 2025 00:00:00 +0700</pubDate>
     <description>Highlight: New Mean Girls shrine and WWO pages</description>
   </item>
 
   <item>
     <title>WWO!!</title>
-    <link>https://floralchai.neocities.org/memoir/weird-web-october/index.html</link>
+    <link>https://floralchai.github.io/24/</link>
+    <guid isPermaLink="false">floralchai-2025-10-12</guid>
     <pubDate>Sun, 12 Oct 2025 00:00:00 +0700</pubDate>
     <description>Highlight: Memoir section and Weird Web October</description>
   </item>
 
   <item>
     <title>Great day I guess</title>
-    <link>https://floralchai.neocities.org/cottage/buttons-n-url.html</link>
+    <link>https://floralchai.github.io/24/</link>
+    <guid isPermaLink="false">floralchai-2025-10-07</guid>
     <pubDate>Tue, 07 Oct 2025 00:00:00 +0700</pubDate>
     <description>Highlight: New buttons page and added pagination to guestbook</description>
   </item>
 
   <item>
     <title>Yip yip hooray</title>
-    <link>https://floralchai.neocities.org/chiikawa-clique/index.html</link>
+    <link>https://floralchai.github.io/24/</link>
+    <guid isPermaLink="false">floralchai-2025-09-22</guid>
     <pubDate>Mon, 22 Sep 2025 00:00:00 +0700</pubDate>
     <description>Highlight: Chiikawas, a clique for chiikawa fans is now open</description>
   </item>
 
   <item>
     <title>Better days</title>
-    <link>https://floralchai.neocities.org/cottage/credits.html</link>
+    <link>https://floralchai.github.io/24/</link>
+    <guid isPermaLink="false">floralchai-2025-09-19</guid>
     <pubDate>Fri, 19 Sep 2025 00:00:00 +0700</pubDate>
     <description>Highlight: Minor fixing for credentials page</description>
   </item>
 
   <item>
     <title>Broke my promises</title>
-    <link>https://floralchai.neocities.org/flora/index.html</link>
+    <link>https://floralchai.github.io/24/</link>
+    <guid isPermaLink="false">floralchai-2025-09-16</guid>
     <pubDate>Tue, 16 Sep 2025 00:00:00 +0700</pubDate>
     <description>Highlight: New media logs</description>
   </item>
 
   <item>
     <title>Fast and steady</title>
-    <link>https://floralchai.neocities.org/cottage/garden.html</link>
+    <link>https://floralchai.github.io/24/</link>
+    <guid isPermaLink="false">floralchai-2025-09-06</guid>
     <pubDate>Sat, 06 Sep 2025 00:00:00 +0700</pubDate>
     <description>Highlight: Updated the guestbook</description>
   </item>
 
   <item>
     <title>Sleepy and snoring</title>
-    <link>https://floralchai.neocities.org/fauna/index.html</link>
+    <link>https://floralchai.github.io/24/</link>
+    <guid isPermaLink="false">floralchai-2025-09-05</guid>
     <pubDate>Fri, 05 Sep 2025 00:00:00 +0700</pubDate>
     <description>Highlight: Made a new blog post</description>
   </item>
 
   <item>
     <title>I got into college :]</title>
-    <link>https://floralchai.neocities.org/fauna/index.html</link>
+    <link>https://floralchai.github.io/24/</link>
+    <guid isPermaLink="false">floralchai-2025-08-30</guid>
     <pubDate>Sat, 30 Aug 2025 00:00:00 +0700</pubDate>
     <description>Highlight: Publish the blog page</description>
   </item>
 
   <item>
     <title>Binging movies</title>
-    <link>https://floralchai.neocities.org/flora/index.html</link>
+    <link>https://floralchai.github.io/24/</link>
+    <guid isPermaLink="false">floralchai-2025-08-21</guid>
     <pubDate>Thu, 21 Aug 2025 00:00:00 +0700</pubDate>
     <description>Highlight: Publish the media and gallery pages</description>
   </item>
 
   <item>
     <title>New month new me</title>
-    <link>https://floralchai.neocities.org/</link>
+    <link>https://floralchai.github.io/24/</link>
+    <guid isPermaLink="false">floralchai-2025-08-04</guid>
     <pubDate>Mon, 04 Aug 2025 00:00:00 +0700</pubDate>
     <description>Highlight: Publish the index page</description>
   </item>
+
 </channel>
 </rss>
