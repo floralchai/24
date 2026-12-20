@@ -47,6 +47,19 @@
   a { color: var(--rose); }
   .page { max-width: 840px; margin: 0 auto; }
 
+  .outlink:after {
+    content: url("./assets/graphics/outlink2.png");
+    padding-left: 3px;
+    vertical-align: top;
+  }
+
+  .flex-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    font-size: 1rem;
+  }
   /* ============ STAR BULLET (drawn in CSS, so it never shows as an empty box) ============ */
   .star {
     display: inline-block;
@@ -445,16 +458,19 @@
             <span class="pin"></span>
             <h2>Repth theme</h2>
             <span class="role"><i class="star sm"></i>site theme</span>
-            <p>The base layout and theme this site grew from.</p>
+            <p>The base layout and theme this site grew from. <a target="_blank" class="outlink"  href="./assets/png/repth-theme.png">link to original idea</a></p>
             <a class="visit" href="https://repth.neocities.org/" target="_blank" rel="noopener">visit repth.neocities.org &rarr;</a>
           </article>
 
           <article class="note card">
             <span class="tape"></span>
-            <h2>Foollovers</h2>
+            <h2>Foollovers & Doqmeat</h2>
             <span class="role"><i class="star sm"></i>free materials</span>
-            <p>Cute free graphics and materials used around the pages.</p>
-            <a class="visit" href="https://foollovers.com/" target="_blank" rel="noopener">visit foollovers.com &rarr;</a>
+            <p>Cute free graphics and materials used around the pages. So, visit:</p>
+            <div class="flex-row">
+              <a class="visit" href="https://foollovers.com/" target="_blank" rel="noopener">foollovers.com &rarr;</a>
+              <a class="visit" href="https://doqmeat.com/" target="_blank" rel="noopener">doqmeat.com &rarr;</a>
+            </div>
           </article>
 
           <article class="note polaroid">
