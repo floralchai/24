@@ -9,7 +9,7 @@
     <title>SITEMAP</title>
     <style>
       :root {
-        --bg: url("../assets/graphics/bg_note.webp");
+        --bg: url("../assets/graphics/bg-butterfly.gif");
         --paper: #fffdfb;
         --ink: #5a4048;
         --accent: #d9738f;
@@ -31,7 +31,8 @@
 
       body {
         margin: 0;
-        background: var(--bg);
+        background: var(--bg), seashell;
+        background-size: 50px, auto;
         color: var(--ink);
         font-family: "SourceSerif4", 'Times New Roman', Times, serif;
         line-height: 1.6;
@@ -66,7 +67,8 @@
 
       main {
         max-width: 720px;
-        background: var(--paper);
+        background: url("../assets/graphics/bg_note.webp");
+        background-size: 15px;
         border: 2px dashed var(--line);
         border-radius: 5px;
         padding: 24px 28px 28px;
@@ -278,6 +280,14 @@
                 <a href="../rings-n-badges.html">rings-n-badges.html</a>
                 <span class="path">&mdash; Webrings and badges</span>
               </li>
+              <li class="file">
+                <a href="../404.html">404.html</a>
+                <span class="path">&mdash; 404 Error page</span>
+              </li>
+              <li class="file">
+                <a href="../credits.html">credits.html</a>
+                <span class="path">&mdash; Credits page</span>
+              </li>
             </ul>
         <li>
           <details>
@@ -441,7 +451,7 @@
         <span class="orange">✷</span> 2022-2026 <span class="green">★</span> Flora, <a href="../credits.html" target="_blank">credentials</a>
         <br>
         <a href="https://copyheart.org/"><span class="blue">♡</span></a> Copying is an act of love. Love is not subject to law.
-        <hr class="dashed">
+        <hr>
       </footer>
       <button onclick="topFunction()" id="scrollbtn" title="Go to top">Scroll to top ⤴</button>
     </main>
