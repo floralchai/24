@@ -153,12 +153,21 @@
     font-family: var(--pixel-big);
     font-size: .6rem;
     vertical-align: middle;
-    animation: blink 1s steps(2, start) infinite;
+    animation: smooth-pulse 1.8s ease-in-out infinite;
   }
-  @keyframes blink { to { visibility: hidden; } }
+
+@keyframes smooth-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
 
   .marquee {
-    overflow-x: auto;
+    overflow: hidden;
     white-space: nowrap;
     margin: 0 0 16px;
     padding: 4px 0;
@@ -405,7 +414,6 @@
     .menubar { gap: 8px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .note, .marquee .track, .new { animation: none; transition: none; }
     .marquee .run[aria-hidden="true"] { display: none; }
   }
 </style>
@@ -428,8 +436,8 @@
 
     <div class="content">
 
-      <h1>Credits <span class="new">NEW!</span> ⚞^. .^⚟ <small>&#9835; Thank you to everyone pinned here.</small></h1>
-      <p class="lead">Everything on this site stands on the shoulders of kind people, and kind visitors too.</p>
+      <h1>Credits ⚞^. .^⚟ <small>&#9835; Thank you to everyone pinned here.</small></h1>
+      <p class="lead"> <span class="new">NEW!</span> Everything on this site stands on the shoulders of kind people, and kind visitors too.</p>
 
       <div class="marquee">
         <div class="track">
