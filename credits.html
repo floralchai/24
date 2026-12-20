@@ -153,15 +153,15 @@
     font-family: var(--pixel-big);
     font-size: .6rem;
     vertical-align: middle;
-    animation: smooth-pulse 1.8s ease-in-out infinite;
+    animation: snap-blink 1s steps(1, end) infinite;
   }
 
-@keyframes smooth-pulse {
+@keyframes snap-blink {
   0%, 100% {
     opacity: 1;
   }
   50% {
-    opacity: 0.25;
+    opacity: 0.6;
   }
 }
 
