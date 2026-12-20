@@ -165,7 +165,6 @@
   }
 }
 
-
   .marquee {
     overflow: hidden;
     white-space: nowrap;
@@ -185,6 +184,40 @@
   }
   .marquee .run { display: inline-block; padding-right: 2.5em; }
   @keyframes scroll { to { transform: translateX(-50%); } }
+
+  .marquee {
+  overflow: hidden;
+  --gap: 1.5rem;
+  }
+
+  .marquee__track {
+    display: flex;
+    gap: var(--gap);
+    width: max-content;
+    will-change: transform;
+    animation: marquee-scroll 18s linear infinite;
+  }
+
+  .marquee__group {
+    display: flex;
+    align-items: center;
+    gap: var(--gap);
+    flex-shrink: 0;
+  }
+
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    /* Moves by exactly one group + its trailing gap */
+    transform: translate3d(calc(-50% - var(--gap) / 2), 0, 0);
+  }
+}
 
   /* ================= CORK BOARD ================= */
   .board {
@@ -440,24 +473,21 @@
       <p class="lead"> <span class="new">NEW!</span> Everything on this site stands on the shoulders of kind people, and kind visitors too.</p>
 
       <div class="marquee">
-        <div class="track">
-          <span class="run">
-            <i class="star"></i> welcome to my corner of the web
-            <i class="star"></i> thank you for stopping by
-            <i class="star"></i> please sign the guestbook before you go
-            <i class="star"></i> best viewed with a cup of tea
-            <i class="star"></i>
-          </span>
-          <!-- second copy (keeps the loop seamless): edit both copies together -->
-          <span class="run" aria-hidden="true">
-            <i class="star"></i> welcome to my corner of the web
-            <i class="star"></i> thank you for stopping by
-            <i class="star"></i> please sign the guestbook before you go
-            <i class="star"></i> best viewed with a cup of tea
-            <i class="star"></i>
-          </span>
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span><i class="star"></i> welcome to my corner of the web</span>
+            <span><i class="star"></i> thank you for stopping by</span>
+            <span><i class="star"></i> best viewed with a cup of tea</span>
+          </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span><i class="star"></i> welcome to my corner of the web</span>
+          <span><i class="star"></i> thank you for stopping by</span>
+          <span><i class="star"></i> best viewed with a cup of tea</span>
+          <span><i class="star"></i> please sign the guestbook before you go</span>
+          <span><i class="star"></i> </span>
         </div>
       </div>
+    </div>
 
       <div class="board">
         <div class="notes">
