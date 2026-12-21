@@ -64,6 +64,19 @@
     border-right: 1px solid var(--line);
   }
 
+  .bandori-trail {
+    position: fixed;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%) scale(1);
+    font-size: 16px;
+    color: var(--trail-color, #ff5b9a); /* Poppin'Party pink default */
+    text-shadow: 0 0 8px currentColor;
+    transition: transform 0.45s ease-out, opacity 0.45s ease-out;
+  }
+
   /* ---------- sticky top bar ---------- */
   .topbar {
     position: sticky;
@@ -395,6 +408,37 @@
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
     .then(function (t) { render(parse(t), false); })
     .catch(function (e) { demo(e.message); });
+</script>
+<script>
+  (() => {
+    const glyphs = ["✦", "♪", "✧", "♡"];
+    const palette = ["#ff5b9a", "#77b5fe", "#ffd447", "#b784ff"]; // swap for your unit
+    let lastSpawn = 0;
+
+    window.addEventListener("mousemove", (e) => {
+      const now = performance.now();
+      if (now - lastSpawn < 28) return;
+      lastSpawn = now;
+
+      const el = document.createElement("span");
+      el.className = "bandori-trail";
+      el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+      el.style.left = `${e.clientX}px`;
+      el.style.top = `${e.clientY}px`;
+      el.style.color = palette[Math.floor(Math.random() * palette.length)];
+
+      document.body.appendChild(el);
+
+      requestAnimationFrame(() => {
+        const driftX = (Math.random() - 0.5) * 24;
+        const driftY = (Math.random() - 0.5) * 24 - 10;
+        el.style.transform = `translate(calc(-50% + ${driftX}px), calc(-50% + ${driftY}px)) scale(0.2)`;
+        el.style.opacity = "0";
+      });
+
+      setTimeout(() => el.remove(), 460);
+    }, { passive: true });
+  })();
 </script>
 </body>
 </html>
