@@ -9,6 +9,14 @@
   <atom:link href="https://github.io" rel="self" type="application/rss+xml" />
 
   <item>
+    <title>New additonals to the site</title>
+    <link>https://floralchai.github.io/24/</link>
+    <guid isPermaLink="false">floralchai-2026-12-21</guid>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 +0700</pubDate>
+    <description>I added a new "credentials" page and also a new "site updates" page integrated with the RSS</description>
+  </item>
+
+  <item>
     <title>Floralchai is back</title>
     <link>https://floralchai.github.io/24/</link>
     <guid isPermaLink="false">floralchai-2026-12-11</guid>
