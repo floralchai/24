@@ -1,0 +1,640 @@
+<!doctype html>
+
+<!--
+  simple advent calendar template by dearstar :3
+  https://dearstar.neocities.org
+
+  how to use it:
+  1. edit everything in the EDIT parts at the top of the style
+  2. change the title, your text and your links
+  3. put something in each door
+  4. upload it! a new door opens every day in december
+
+  make sure to change the home URL link!
+
+  want to see all your doors? change seeAllDoors to true at the very bottom
+  then change it back before you upload ^^
+
+  css guide
+  doors - manuel strehl https://manuel-strehl.de/opening_door_in_css
+  pop-ups - max prilutskiy https://dev.to/maxprilutskiy/creating-modal-windows-with-pure-css-no-javascript-required-1ja
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>my advent calendar</title>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.min.js"></script>
+<script src="https://static.tumblr.com/lspzyz3/xloqk6cgp/jquery.style-my-tooltips.js"></script>
+
+<script>
+ (function($){$(document).ready(function(){
+ $("[title]").style_my_tooltips({
+ tip_follows_cursor: true,
+ tip_delay_time:10,
+ tip_fade_speed:10,
+ attribute:"title"
+ });
+ });
+ })(jQuery);
+</script>
+<style>
+@font-face {
+    font-family: "SourceSerif4";
+    src: url("./assets/fonts/SourceSerif4.ttf") format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: "Nunito";
+    src: url("./assets/fonts/Nunito.ttf") format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("./assets/fonts/Inter.ttf") format('truetype');
+    font-display: swap;
+}
+
+/* EDIT YOUR BACKGROUND AND TEXT HERE */
+:root {
+  --page-background: url("./assets/graphics/che_b03.gif");
+  --page-text: darkred;
+  --text-font: "Trebuchet MS", Verdana, sans-serif;
+  --text-size: 18px;
+  --text-bold: normal;
+  --text-style: normal;
+}
+
+/* EDIT YOUR LINKS HERE */
+:root {
+  --link-color: palevioletred;
+  --link-hover-color: #d04674;
+  --link-font: "Trebuchet MS", Verdana, sans-serif;
+  --link-size: 18px;
+  --link-bold: bold;
+  --link-style: normal;
+  --link-underline: underline dotted;
+  --space-between-links: 16px;
+}
+
+/* EDIT YOUR TITLE HERE */
+:root {
+  --title-color: #604E43;
+  --title-shadow: gold;
+  --title-stars: palevioletred;
+  --title-font: Georgia, serif;
+  --title-size: 36px;
+  --title-bold: bold;
+  --title-style: italic;
+}
+
+/* EDIT YOUR CALENDAR HERE */
+:root {
+  --calendar-background: antiquewhite;
+  --calendar-border-color: gold;
+  --calendar-border-size: 1px;
+  --calendar-border-style: solid;
+  --calendar-round-corners: 0px;
+  --doors-in-a-row: 6;
+  --space-between-doors: 10px;
+}
+
+/* EDIT YOUR DOORS HERE */
+:root {
+  --door-color: #ADD548;
+  --door-shine: #fffefc;
+  --door-shadow: #ADD548;
+  --door-border: #604E43;
+  --door-number: #fffefc;
+  --door-number-font: "SourceSerif4", "Trebuchet MS", Verdana, sans-serif;
+  --door-number-size: 22px;
+  --door-number-bold: bold;
+  --door-number-style: normal;
+  --door-size: 64px;
+  --behind-the-door: gold;
+}
+
+/* EDIT YOUR POP-UPS HERE */
+:root {
+  --popup-background: antiquewhite;
+  --popup-border: #604E43;
+  --popup-inner-border: antiquewhite;
+  --popup-shade: rgba(31, 61, 47, 0.4);
+  --popup-width: 360px;
+  --picture-zoom: 1;
+  --picture-max-height: 300px;
+
+  --popup-title-color: #d8504a;
+  --popup-title-font: Georgia, serif;
+  --popup-title-size: 18px;
+  --popup-title-bold: bold;
+  --popup-title-style: italic;
+
+  --popup-text-color: #604E43;
+  --popup-text-font: "SourceSerif4", "Trebuchet MS", Verdana, sans-serif;
+  --popup-text-size: 18px;
+  --popup-text-bold: normal;
+  --popup-text-style: normal;
+}
+
+/* EDIT THE BOTTOM HERE */
+:root {
+  --space-below-calendar: 64px;
+  --space-above-credits: 32px;
+  --credits-color: #604E43;
+  --credits-font: "Inter", "Trebuchet MS", Verdana, sans-serif;
+  --credits-size: 16px;
+  --credits-bold: normal;
+  --credits-style: normal;
+  --credits-size-on-phones: 14px;
+}
+@keyframes slide {
+	0% {
+	background-position-x: 0%;
+	}
+	100% {
+	background-position-x: 300vw;
+	}
+	}	
+a.rainbow:hover {
+	margin: 0;
+	position: relative;   
+	background: repeating-linear-gradient(-45deg, #F38BA0 0%, #F6AE99 7.14%, #F1CA89 14.28%, #D5ECC2 21.42%, #BDD2B6 28.56%, #87A7B3 35.7%, #E4BAD4 42.84%, #F38BA0 50%);
+	-webkit-animation: 'slide' 50s infinite linear forwards;
+	-webkit-text-fill-color: transparent;
+	-webkit-background-clip: text;
+	}
+
+#s-m-t-tooltip{
+/* basic */
+ max-width: 220px;
+ z-index: 10;
+ margin: 24px 14px 7px 12px;
+/* style and design */
+ padding:5px;
+	-moz-border-radius:10px;
+	-webkit-border-radius:10px;
+ border-radius:0px;
+ border:1px solid black;
+ background-color:white;
+ color: black;
+}
+/* you don't need to change anything below here */
+
+:root {
+  --calendar-width: calc(var(--doors-in-a-row) * (var(--door-size) + var(--space-between-doors)) + var(--space-between-doors) + 2 * var(--calendar-border-size));
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background: var(--page-background);
+  color: var(--page-text);
+  font-family: var(--text-font);
+  font-size: var(--text-size);
+  font-weight: var(--text-bold);
+  font-style: var(--text-style);
+  line-height: 1.4;
+  text-align: center;
+}
+
+a {
+  color: var(--link-color);
+  font-family: var(--link-font);
+  font-weight: var(--link-bold);
+  font-style: var(--link-style);
+  text-decoration: var(--link-underline);
+}
+
+a:hover {
+  color: var(--link-hover-color);
+}
+
+h1 {
+  margin: 0;
+  color: var(--title-color);
+  font-family: var(--title-font);
+  font-size: var(--title-size);
+  font-weight: var(--title-bold);
+  font-style: var(--title-style);
+  text-shadow: 2px 2px 0 var(--title-shadow);
+}
+
+.stars {
+  color: var(--title-stars);
+}
+
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--door-size));
+  justify-content: center;
+  gap: var(--space-between-doors);
+  box-sizing: border-box;
+  width: var(--calendar-width);
+  max-width: 100%;
+  margin: 24px auto;
+  padding: var(--space-between-doors);
+  border: var(--calendar-border-size) var(--calendar-border-style) var(--calendar-border-color);
+  border-radius: var(--calendar-round-corners);
+  background: var(--calendar-background);
+}
+
+.frame {
+  display: flex;
+  width: var(--door-size);
+  height: var(--door-size);
+  box-sizing: border-box;
+  border: 1px solid var(--door-border);
+  background: var(--behind-the-door);
+  perspective: calc(var(--door-size) * 4);
+  text-decoration: none;
+}
+
+.door {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--door-color);
+  box-shadow: inset 1px 1px 0 var(--door-shine), inset -1px -3px 0 var(--door-shadow);
+  color: var(--door-number);
+  font-family: var(--door-number-font);
+  font-size: var(--door-number-size);
+  font-weight: var(--door-number-bold);
+  font-style: var(--door-number-style);
+  transform-origin: left center;
+  transition: transform 0.5s;
+}
+
+.frame[href]:hover .door,
+.frame[href]:focus .door {
+  transform: rotateY(-75deg);
+}
+
+.bottom {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-above-credits);
+  width: var(--calendar-width);
+  max-width: 100%;
+  margin: var(--space-below-calendar) auto 0;
+}
+
+.your-text p {
+  margin: 0;
+}
+
+.your-text a {
+  font-size: var(--link-size);
+}
+
+.your-text .links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-between-links);
+  margin-bottom: 12px;
+}
+
+.credits {
+  color: var(--credits-color);
+  font-family: var(--credits-font);
+  font-size: var(--credits-size);
+  font-weight: var(--credits-bold);
+  font-style: var(--credits-style);
+}
+
+.credits p {
+  margin: 0;
+}
+
+.credits .credit-title {
+  margin-top: 12px;
+}
+
+.challenge a {
+  text-decoration: none;
+}
+
+.day {
+  display: none;
+}
+
+.day:target {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  width: var(--popup-width);
+  max-width: calc(100% - 64px);
+  height: fit-content;
+  max-height: calc(100% - 64px);
+  overflow-y: auto;
+  margin: auto;
+  padding: 16px 24px;
+  border: 1px solid var(--popup-border);
+  background: var(--popup-background);
+  box-shadow: inset 0 0 0 4px var(--popup-inner-border);
+  color: var(--popup-text-color);
+  font-family: var(--popup-text-font);
+  font-size: var(--popup-text-size);
+  font-weight: var(--popup-text-bold);
+  font-style: var(--popup-text-style);
+  animation: pop 0.3s;
+}
+
+body:has(.day:target)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: var(--popup-shade);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+.day h2 {
+  margin: 0 0 12px;
+  color: var(--popup-title-color);
+  font-family: var(--popup-title-font);
+  font-size: var(--popup-title-size);
+  font-weight: var(--popup-title-bold);
+  font-style: var(--popup-title-style);
+}
+
+.day img {
+  max-width: 100%;
+  max-height: calc(var(--picture-max-height) / var(--picture-zoom));
+  height: auto;
+  zoom: var(--picture-zoom);
+  image-rendering: pixelated;
+}
+
+.close {
+  display: inline-block;
+  padding: 2px 12px 4px;
+  border: 1px solid var(--door-border);
+  background: var(--door-color);
+  box-shadow: inset 1px 1px 0 var(--door-shine), inset -1px -2px 0 var(--door-shadow);
+  color: var(--door-number);
+  font-family: var(--popup-text-font);
+  font-weight: bold;
+  font-style: normal;
+  text-decoration: none;
+}
+
+.close:hover {
+  background: var(--door-shine);
+  color: var(--door-number);
+}
+
+@media (max-width: 600px) {
+  .credits {
+    font-size: var(--credits-size-on-phones);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door {
+    transition: none;
+  }
+
+  .day:target {
+    animation: none;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<h1>2026 advent calendar <span class="stars">.ᐟ ⋆ </span></h1>
+
+
+<div class="bottom">
+    <div class="your-text">
+    <p class="links">
+      <a href="./index.html">home</a>
+    </p>
+    <img src="./advent2026/2026holidaystamp.gif">
+    <br>
+    <img src="./advent2026/dkgreen-orn.png">
+  </div>
+  <div id="calendar"></div>
+</div>
+
+<div class="bottom">
+  <div class="your-text">
+    <small>
+      <a href="https://tigerslumber.party/ends/2026-advent-calendar#">tigerslumber</a>
+      <a href="https://zhongvie.neocities.org/misc/2026-advent/#">zhongvie</a>
+    </small>
+  </div>
+
+  <div class="credits">
+    <p><small><b>css guide</b></small></p>
+    <p><small>doors - <a href="https://manuel-strehl.de/opening_door_in_css" target="_blank">manuel strehl</a></small></p>
+    <p><small>pop-ups - <a href="https://dev.to/maxprilutskiy/creating-modal-windows-with-pure-css-no-javascript-required-1ja" target="_blank">max prilutskiy</a></small></p>
+    <p class="credit-title"><small><b>credit</b></small></p>
+    <p class="challenge"><small><a href="https://petrapixel.neocities.org/fun/advent-calendar-2026" target="_blank">petra's advent calendar challenge</a></small></p>
+    <p><small>template by <a href="https://dearstar.neocities.org/advent2026" target="_blank">dearstar</a></small></p>
+  </div>
+  
+</div>
+
+<!-- put something in each door here! swap the picture and the words for your own -->
+
+<section class="day" id="day1">
+  <h2>DAY 1</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 1</p>
+</section>
+
+<section class="day" id="day2">
+  <h2>DAY 2</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 2</p>
+</section>
+
+<section class="day" id="day3">
+  <h2>DAY 3</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 3</p>
+</section>
+
+<section class="day" id="day4">
+  <h2>DAY 4</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 4</p>
+</section>
+
+<section class="day" id="day5">
+  <h2>DAY 5</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 5</p>
+</section>
+
+<section class="day" id="day6">
+  <h2>DAY 6</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 6</p>
+</section>
+
+<section class="day" id="day7">
+  <h2>DAY 7</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 7</p>
+</section>
+
+<section class="day" id="day8">
+  <h2>DAY 8</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 8</p>
+</section>
+
+<section class="day" id="day9">
+  <h2>DAY 9</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 9</p>
+</section>
+
+<section class="day" id="day10">
+  <h2>DAY 10</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 10</p>
+</section>
+
+<section class="day" id="day11">
+  <h2>DAY 11</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 11</p>
+</section>
+
+<section class="day" id="day12">
+  <h2>DAY 12</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 12</p>
+</section>
+
+<section class="day" id="day13">
+  <h2>DAY 13</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 13</p>
+</section>
+
+<section class="day" id="day14">
+  <h2>DAY 14</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 14</p>
+</section>
+
+<section class="day" id="day15">
+  <h2>DAY 15</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 15</p>
+</section>
+
+<section class="day" id="day16">
+  <h2>DAY 16</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 16</p>
+</section>
+
+<section class="day" id="day17">
+  <h2>DAY 17</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 17</p>
+</section>
+
+<section class="day" id="day18">
+  <h2>DAY 18</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 18</p>
+</section>
+
+<section class="day" id="day19">
+  <h2>DAY 19</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 19</p>
+</section>
+
+<section class="day" id="day20">
+  <h2>DAY 20</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 20</p>
+</section>
+
+<section class="day" id="day21">
+  <h2>DAY 21</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 21</p>
+</section>
+
+<section class="day" id="day22">
+  <h2>DAY 22</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 22</p>
+</section>
+
+<section class="day" id="day23">
+  <h2>DAY 23</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 23</p>
+</section>
+
+<section class="day" id="day24">
+  <h2>DAY 24</h2>
+  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
+  <p>put something in your door for day 24</p>
+</section>
+
+<script>
+let seeAllDoors = false;
+
+// you don't need to change anything below here
+
+let now = new Date();
+let today = 0;
+
+if (now.getMonth() === 11) {
+  today = now.getDate();
+}
+
+let calendar = document.getElementById("calendar");
+let days = document.querySelectorAll(".day");
+
+if (seeAllDoors) {
+  today = days.length;
+}
+
+days.forEach((day, i) => {
+  let number = i + 1;
+  day.innerHTML += '<a class="close" href="#">close</a>';
+
+  let frame = document.createElement("a");
+  frame.className = "frame";
+  frame.innerHTML = '<span class="door">' + number + '</span>';
+
+  if (number <= today) {
+    frame.href = "#day" + number;
+  }
+
+  calendar.appendChild(frame);
+});
+
+let peeking = parseInt(location.hash.replace("#day", ""));
+
+if (peeking > today) {
+  location.hash = "";
+}
+</script>
+
+</body>
+</html>
