@@ -60,8 +60,8 @@
 /* EDIT YOUR BACKGROUND AND TEXT HERE */
 :root {
   --page-background: url("./advent2026/background-2.png");
-  --page-text: darkred;
-  --text-font: "Trebuchet MS", Verdana, sans-serif;
+  --page-text: #604E43;
+  --text-font: "SourceSerif4", "Trebuchet MS", Verdana, sans-serif;
   --text-size: 16px;
   --text-bold: normal;
   --text-style: normal;
@@ -93,7 +93,7 @@
 /* EDIT YOUR CALENDAR HERE */
 :root {
   --calendar-background: antiquewhite;
-  --calendar-border-color: gold;
+  --calendar-border-color: #604E43;
   --calendar-border-size: 1px;
   --calendar-border-style: solid;
   --calendar-round-corners: 0px;
@@ -133,7 +133,7 @@
   --popup-title-style: italic;
 
   --popup-text-color: #604E43;
-  --popup-text-font: "SourceSerif4", "Trebuchet MS", Verdana, sans-serif;
+  --popup-text-font: "Nunito", "Trebuchet MS", Verdana, sans-serif;
   --popup-text-size: 18px;
   --popup-text-bold: normal;
   --popup-text-style: normal;
@@ -144,7 +144,7 @@
   --space-below-calendar: 64px;
   --space-above-credits: 32px;
   --credits-color: #604E43;
-  --credits-font: "Inter", "Trebuchet MS", Verdana, sans-serif;
+  --credits-font: "SourceSerif4", "Trebuchet MS", Verdana, sans-serif;
   --credits-size: 16px;
   --credits-bold: normal;
   --credits-style: normal;
@@ -162,7 +162,7 @@ a.rainbow:hover {
 	margin: 0;
 	position: relative;   
 	background: repeating-linear-gradient(-45deg, #F38BA0 0%, #F6AE99 7.14%, #F1CA89 14.28%, #D5ECC2 21.42%, #BDD2B6 28.56%, #87A7B3 35.7%, #E4BAD4 42.84%, #F38BA0 50%);
-	-webkit-animation: 'slide' 50s infinite linear forwards;
+	animation: slide 50s infinite linear forwards;
 	-webkit-text-fill-color: transparent;
 	-webkit-background-clip: text;
 	}
@@ -470,7 +470,7 @@ body:has(.day:target)::before {
   <div class="credits your-text">
     <p class="credit-title"><small><b>credit</b></small></p>
     <p class="challenge"><small><a href="https://petrapixel.neocities.org/fun/advent-calendar-2026" target="_blank">petra's advent calendar challenge</a></small></p>
-    <p><small>template by <a href="https://dearstar.neocities.org/advent2026" target="_blank">dearstar</a></small></p>
+    <p><small>template and stamp by <a href="https://dearstar.neocities.org/advent2026" target="_blank">dearstar</a></small> :D thank you!</p>
   </div>
 </div>
 
@@ -479,25 +479,25 @@ body:has(.day:target)::before {
 <section class="day" id="day1">
   <img src="./advent2026/bongocat.gif" alt="girl in a cat hat">
   <h2>DAY 1</h2>
-  <p>a little cat hat kind of day</p>
+  <p>A little cat hat kind of day</p>
 </section>
 
 <section class="day" id="day2">
   <img class="photo" src="./advent2026/charlie-n-snoopy.jpg" alt="Charlie Brown and Snoopy with a birthday cake">
   <h2>DAY 2</h2>
-  <p>cake and party hats with Charlie Brown and Snoopy</p>
+  <p>Cake and party hats with Charlie Brown and Snoopy</p>
 </section>
 
 <section class="day" id="day3">
   <img src="./advent2026/gumi-potrait.gif" alt="pixel portrait of Gumi">
   <h2>DAY 3</h2>
-  <p>a pixel portrait of Gumi, pearls and all</p>
+  <p>A pixel portrait of Gumi, pearls and all</p>
 </section>
 
 <section class="day" id="day4">
   <a href="https://myanimelist.net/" target="_blank" rel="noopener"><img src="./advent2026/mal-button.png" alt="MyAnimeList button"></a>
   <h2>DAY 4 · <a href="https://myanimelist.net/" target="_blank" rel="noopener">MyAnimeList</a></h2>
-  <p>anime and manga lists live here</p>
+  <p>Anime and manga lists live here</p>
 </section>
 
 <section class="day" id="day5">
@@ -508,31 +508,31 @@ body:has(.day:target)::before {
 
 <section class="day" id="day6">
   <img class="photo" src="./advent2026/pink-me.png" alt="drawing of a girl at her desk in a pink room">
-  <h2>DAY 6</h2>
-  <p>a cozy pink corner with books</p>
+  <h2>DAY 6 · <a href="https://picrew.me/en/image_maker/2184168" target="_blank" rel="noopener">Picrew</a></h2>
+  <p>A cozy pink corner with books</p>
 </section>
 
 <section class="day" id="day7">
   <img class="photo" src="./advent2026/shioriko-1.jpg" alt="Shioriko">
   <h2>DAY 7</h2>
-  <p>a bright smile from Shioriko</p>
+  <p>A bright smile from Shioriko</p>
 </section>
 
 <section class="day" id="day8">
   <img class="photo" src="./advent2026/why-worry.jpg" alt="Why Worry, a quote by Leo Buscaglia">
   <h2>DAY 8</h2>
-  <p>a small reminder not to borrow trouble</p>
+  <p>A small reminder not to borrow trouble</p>
 </section>
 
 <section class="day" id="day9">
   <img class="photo" src="./advent2026/yeah.jpg" alt="banana wake-up call comic">
   <h2>DAY 9</h2>
-  <p>your wake-up call, delivered by banana</p>
+  <p>Your wake-up call, delivered by banana</p>
 </section>
 
 <section class="day" id="day10">
   <h2>DAY 10 · rainbow hover</h2>
-  <p>links that turn rainbow when you hover</p>
+  <p>Links that turn rainbow <a href="#" class="rainbow">when you hover</a></p>
   <textarea class="code" readonly rows="8" aria-label="rainbow hover code">/* rainbow hover links: add class="rainbow" to any link */
 @keyframes rainbow-slide {
   to { background-position: 200px 0; }
@@ -559,7 +559,7 @@ a.rainbow:focus-visible {
 
 <section class="day" id="day11">
   <h2>DAY 11 · tooltips</h2>
-  <p>little boxes that follow your cursor</p>
+  <p title="hello world!">Little boxes that follow your cursor</p>
   <textarea class="code" readonly rows="8" aria-label="tooltips code">&lt;!-- cute tooltips: paste before &lt;/head&gt;, then add title="..." to anything --&gt;
 &lt;script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.min.js"&gt;&lt;/script&gt;
 &lt;script src="https://static.tumblr.com/lspzyz3/xloqk6cgp/jquery.style-my-tooltips.js"&gt;&lt;/script&gt;
@@ -748,7 +748,6 @@ if (peeking > today) {
   location.hash = "";
 }
 </script>
-
 <script src="./advent2026/cursor-trail.js"></script>
 </body>
 </html>
