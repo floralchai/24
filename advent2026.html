@@ -150,22 +150,25 @@
   --credits-style: normal;
   --credits-size-on-phones: 14px;
 }
-@keyframes slide {
-	0% {
-	background-position-x: 0%;
-	}
-	100% {
-	background-position-x: 300vw;
-	}
-	}	
-a.rainbow:hover {
-	margin: 0;
-	position: relative;   
-	background: repeating-linear-gradient(-45deg, #F38BA0 0%, #F6AE99 7.14%, #F1CA89 14.28%, #D5ECC2 21.42%, #BDD2B6 28.56%, #87A7B3 35.7%, #E4BAD4 42.84%, #F38BA0 50%);
-	animation: slide 50s infinite linear forwards;
-	-webkit-text-fill-color: transparent;
-	-webkit-background-clip: text;
-	}
+@keyframes rainbow-slide {
+  to { background-position: 200px 0; }
+}
+
+a.rainbow:hover,
+a.rainbow:focus-visible {
+  background: repeating-linear-gradient(90deg,
+    #e8637f 0, #e98a5f 33px, #c99a3a 67px, #5f9e6e 100px,
+    #4f86a8 133px, #a76ca6 167px, #e8637f 200px);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rainbow-slide 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.rainbow:hover,
+  a.rainbow:focus-visible { animation: none; }
+}
 
 #s-m-t-tooltip{
 /* basic */
@@ -595,42 +598,105 @@ a.rainbow:focus-visible {
 <section class="day" id="day12">
   <h2>DAY 12 · cursor trail</h2>
   <p>sparkles that follow you and burst on click</p>
-  <textarea class="code" readonly rows="8" aria-label="cursor trail code">// sparkle cursor trail, with a burst on click or tap
-(() =&gt; {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  <textarea class="code" readonly rows="8" aria-label="cursor trail code">
+(() => {
+  if (window.__sparkleEffect) return;
+  window.__sparkleEffect = true;
 
-  const glyphs = ["✦", "♪", "✧", "♡"];
-  const palette = ["#ff5b9a", "#77b5fe", "#ffd447", "#b784ff"];
-  const pick = (list) =&gt; list[Math.floor(Math.random() * list.length)];
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const symbols = ["✦", "♪", "✧", "♡"];
+  const colors = ["#ff5b9a", "#77b5fe", "#ffd447", "#b784ff"];
+
   let lastSpawn = 0;
 
-  function spark(x, y, dx, dy, size, life) {
-    const el = document.createElement("span");
-    el.textContent = pick(glyphs);
-    el.setAttribute("aria-hidden", "true");
-    el.style.cssText = `position:fixed;left:${x}px;top:${y}px;z-index:9999;pointer-events:none;` +
-      `font-size:${size}px;color:${pick(palette)};text-shadow:0 0 8px currentColor;` +
-      `transform:translate(-50%,-50%);transition:transform ${life}ms ease-out,opacity ${life}ms ease-out`;
-    document.body.appendChild(el);
-    el.getBoundingClientRect(); // lets the transition start
-    el.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.2)`;
-    el.style.opacity = "0";
-    setTimeout(() =&gt; el.remove(), life);
+  function random(array) {
+    return array[Math.floor(Math.random() * array.length)];
   }
 
-  addEventListener("mousemove", (e) =&gt; {
+  function createSparkle(x, y, dx, dy, size, duration) {
+    const sparkle = document.createElement("span");
+
+    sparkle.textContent = random(symbols);
+
+    Object.assign(sparkle.style, {
+      position: "fixed",
+      left: x + "px",
+      top: y + "px",
+      zIndex: "2147483647",
+      pointerEvents: "none",
+      userSelect: "none",
+      fontFamily: "sans-serif",
+      fontSize: size + "px",
+      fontWeight: "bold",
+      lineHeight: "1",
+      color: random(colors),
+      textShadow: "0 0 8px currentColor",
+      transform: "translate(-50%, -50%)",
+      opacity: "1",
+      transition: `transform ${duration}ms ease-out, opacity ${duration}ms ease-out`
+    });
+
+    document.body.appendChild(sparkle);
+
+    // Start animation
+    sparkle.getBoundingClientRect();
+
+    sparkle.style.transform =
+      `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.2) rotate(180deg)`;
+
+    sparkle.style.opacity = "0";
+
+    setTimeout(() => sparkle.remove(), duration + 50);
+  }
+
+  // Continuous sparkle trail
+  function trail(x, y) {
     const now = performance.now();
-    if (now - lastSpawn &lt; 28) return;
+
+    if (now - lastSpawn < 30) return;
     lastSpawn = now;
-    spark(e.clientX, e.clientY, (Math.random() - 0.5) * 24, (Math.random() - 0.5) * 24 - 10, 16, 460);
+
+    createSparkle(
+      x, y,
+      (Math.random() - 0.5) * 30,
+      (Math.random() - 0.5) * 30 - 10,
+      17, 550
+    );
+  }
+
+  // Explosion effect
+  function explode(x, y) {
+    for (let i = 0; i < 16; i++) {
+      const angle = (Math.PI * 2 * i) / 16;
+      const distance = 45 + Math.random() * 20;
+
+      createSparkle(
+        x, y,
+        Math.cos(angle) * distance,
+        Math.sin(angle) * distance,
+        20, 650
+      );
+    }
+  }
+
+  // Mouse movement
+  document.addEventListener("mousemove", (e) => {
+    trail(e.clientX, e.clientY);
   }, { passive: true });
 
-  addEventListener("pointerdown", (e) =&gt; {
-    for (let i = 0; i &lt; 12; i++) {
-      const angle = (i / 12) * Math.PI * 2;
-      spark(e.clientX, e.clientY, Math.cos(angle) * 48, Math.sin(angle) * 48, 20, 600);
+  // Touch movement
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") {
+      trail(e.clientX, e.clientY);
     }
   }, { passive: true });
+
+  // Click and tap
+  document.addEventListener("pointerdown", (e) => {
+    explode(e.clientX, e.clientY);
+  }, { passive: true });
+
 })();
 </textarea>
   <p><a class="rainbow" href="./advent2026/cursor-trail.js" target="_blank" rel="noopener">open file</a> · <a class="rainbow" href="./advent2026/cursor-trail.js" download>download</a></p>
