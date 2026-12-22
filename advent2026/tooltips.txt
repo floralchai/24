@@ -1,0 +1,28 @@
+<!-- cute tooltips: paste before </head>, then add title="..." to anything -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.min.js"></script>
+<script src="https://static.tumblr.com/lspzyz3/xloqk6cgp/jquery.style-my-tooltips.js"></script>
+<script>
+  jQuery(function ($) {
+    if (!$.fn.style_my_tooltips) return; // keep normal tooltips if the plugin fails
+    $("[title]").style_my_tooltips({
+      tip_follows_cursor: true,
+      tip_delay_time: 10,
+      tip_fade_speed: 10,
+      attribute: "title"
+    });
+  });
+</script>
+<style>
+  #s-m-t-tooltip {
+    max-width: 220px;
+    z-index: 9998;
+    margin: 24px 14px 7px 12px;
+    padding: 5px 8px;
+    border: 1px solid #604E43;
+    border-radius: 8px;
+    background: #fffefc;
+    color: #604E43;
+    font-size: 14px;
+    box-shadow: 2px 2px 0 gold;
+  }
+</style>

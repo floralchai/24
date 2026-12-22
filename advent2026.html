@@ -24,6 +24,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>my advent calendar</title>
+<link rel="icon" type="image/x-icon" href="./assets/graphics/charm-ladybug.png">
+<link rel="stylesheet" href="./assets/general_styles/scrollbar.css">
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.min.js"></script>
 <script src="https://static.tumblr.com/lspzyz3/xloqk6cgp/jquery.style-my-tooltips.js"></script>
 
@@ -57,10 +59,10 @@
 
 /* EDIT YOUR BACKGROUND AND TEXT HERE */
 :root {
-  --page-background: url("./assets/graphics/che_b03.gif");
+  --page-background: url("./advent2026/background-2.png");
   --page-text: darkred;
   --text-font: "Trebuchet MS", Verdana, sans-serif;
-  --text-size: 18px;
+  --text-size: 16px;
   --text-bold: normal;
   --text-style: normal;
 }
@@ -70,7 +72,7 @@
   --link-color: palevioletred;
   --link-hover-color: #d04674;
   --link-font: "Trebuchet MS", Verdana, sans-serif;
-  --link-size: 18px;
+  --link-size: 16px;
   --link-bold: bold;
   --link-style: normal;
   --link-underline: underline dotted;
@@ -122,7 +124,7 @@
   --popup-shade: rgba(31, 61, 47, 0.4);
   --popup-width: 360px;
   --picture-zoom: 1;
-  --picture-max-height: 300px;
+  --picture-max-height: 180px;
 
   --popup-title-color: #d8504a;
   --popup-title-font: Georgia, serif;
@@ -148,6 +150,22 @@
   --credits-style: normal;
   --credits-size-on-phones: 14px;
 }
+@keyframes slide {
+	0% {
+	background-position-x: 0%;
+	}
+	100% {
+	background-position-x: 300vw;
+	}
+	}	
+a.rainbow:hover {
+	margin: 0;
+	position: relative;   
+	background: repeating-linear-gradient(-45deg, #F38BA0 0%, #F6AE99 7.14%, #F1CA89 14.28%, #D5ECC2 21.42%, #BDD2B6 28.56%, #87A7B3 35.7%, #E4BAD4 42.84%, #F38BA0 50%);
+	-webkit-animation: 'slide' 50s infinite linear forwards;
+	-webkit-text-fill-color: transparent;
+	-webkit-background-clip: text;
+	}
 
 #s-m-t-tooltip{
 /* basic */
@@ -173,6 +191,7 @@ body {
   margin: 0;
   padding: 32px 16px;
   background: var(--page-background);
+  background-size: 80px;
   color: var(--page-text);
   font-family: var(--text-font);
   font-size: var(--text-size);
@@ -345,7 +364,7 @@ body:has(.day:target)::before {
 }
 
 .day h2 {
-  margin: 0 0 12px;
+  margin: 8px 0 0;
   color: var(--popup-title-color);
   font-family: var(--popup-title-font);
   font-size: var(--popup-title-size);
@@ -354,11 +373,26 @@ body:has(.day:target)::before {
 }
 
 .day img {
-  max-width: 100%;
+  max-width: min(100%, 220px);
   max-height: calc(var(--picture-max-height) / var(--picture-zoom));
   height: auto;
   zoom: var(--picture-zoom);
   image-rendering: pixelated;
+}
+
+.day img.photo {
+  image-rendering: auto;
+}
+
+.day p {
+  margin: 6px 0 12px;
+}
+
+.day textarea.code {
+  box-sizing: border-box;
+  width: 100%;
+  font: 12px/1.4 monospace;
+  white-space: pre;
 }
 
 .close {
@@ -376,7 +410,7 @@ body:has(.day:target)::before {
 
 .close:hover {
   background: var(--door-shine);
-  color: var(--door-number);
+  color: var(--door-color)  ;
 }
 
 @media (max-width: 600px) {
@@ -396,6 +430,7 @@ body:has(.day:target)::before {
 }
 </style>
 
+<link rel="stylesheet" href="./advent2026/rainbow-hover.css">
 </head>
 <body>
 
@@ -409,174 +444,268 @@ body:has(.day:target)::before {
     </p>
     <img src="./advent2026/2026holidaystamp.gif">
     <br>
-    <img src="./advent2026/dkgreen-orn.png">
+    <a href="https://joroki.neocities.org/wreath/" target="_blank" rel="noopener"><img src="./advent2026/dkgreen-orn.png" alt="green Christmas wreath"></a>
+    <p><small>ornament by <a href="https://joroki.neocities.org/wreath/" target="_blank" rel="noopener">joroki</a></small></p>
   </div>
   <div id="calendar"></div>
 </div>
 
 <div class="bottom">
-  <div class="your-text">
-    <small>
-      <a href="https://tigerslumber.party/ends/2026-advent-calendar#">tigerslumber</a>
-      <a href="https://zhongvie.neocities.org/misc/2026-advent/#">zhongvie</a>
-    </small>
+  <div>
+    <div class="your-text">
+    <p><small><b>others</b></small></p>
+      <p><small><b><a href="https://tigerslumber.party/ends/2026-advent-calendar#">tigerslumber</a> ⋆
+      <a href="https://zhongvie.neocities.org/misc/2026-advent/#">zhongvie</a> ⋆
+      <a href="https://dearstar.neocities.org/advent2026">dearstar</a> ⋆
+      <a href="https://petrapixel.neocities.org/fun/advent-calendar-2026">petrapixel</a>
+      </b></small></p>
+    </div>
+      <br>
+    <div class="your-text">
+      <p><small><b>css guide</b></small></p>
+      <p><small>doors: <a href="https://manuel-strehl.de/opening_door_in_css" target="_blank">manuel strehl</a></small></p>
+      <p><small>pop-ups: <a href="https://dev.to/maxprilutskiy/creating-modal-windows-with-pure-css-no-javascript-required-1ja" target="_blank">max prilutskiy</a></small></p>
+    </div>
   </div>
-
-  <div class="credits">
-    <p><small><b>css guide</b></small></p>
-    <p><small>doors - <a href="https://manuel-strehl.de/opening_door_in_css" target="_blank">manuel strehl</a></small></p>
-    <p><small>pop-ups - <a href="https://dev.to/maxprilutskiy/creating-modal-windows-with-pure-css-no-javascript-required-1ja" target="_blank">max prilutskiy</a></small></p>
+  <div class="credits your-text">
     <p class="credit-title"><small><b>credit</b></small></p>
     <p class="challenge"><small><a href="https://petrapixel.neocities.org/fun/advent-calendar-2026" target="_blank">petra's advent calendar challenge</a></small></p>
     <p><small>template by <a href="https://dearstar.neocities.org/advent2026" target="_blank">dearstar</a></small></p>
   </div>
-
 </div>
 
 <!-- put something in each door here! swap the picture and the words for your own -->
 
 <section class="day" id="day1">
+  <img src="./advent2026/bongocat.gif" alt="girl in a cat hat">
   <h2>DAY 1</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 1</p>
+  <p>a little cat hat kind of day</p>
 </section>
 
 <section class="day" id="day2">
+  <img class="photo" src="./advent2026/charlie-n-snoopy.jpg" alt="Charlie Brown and Snoopy with a birthday cake">
   <h2>DAY 2</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 2</p>
+  <p>cake and party hats with Charlie Brown and Snoopy</p>
 </section>
 
 <section class="day" id="day3">
+  <img src="./advent2026/gumi-potrait.gif" alt="pixel portrait of Gumi">
   <h2>DAY 3</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 3</p>
+  <p>a pixel portrait of Gumi, pearls and all</p>
 </section>
 
 <section class="day" id="day4">
-  <h2>DAY 4</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 4</p>
+  <a href="https://myanimelist.net/" target="_blank" rel="noopener"><img src="./advent2026/mal-button.png" alt="MyAnimeList button"></a>
+  <h2>DAY 4 · <a href="https://myanimelist.net/" target="_blank" rel="noopener">MyAnimeList</a></h2>
+  <p>anime and manga lists live here</p>
 </section>
 
 <section class="day" id="day5">
+  <img class="photo" src="./advent2026/meme-nikkiseries.webp" alt="Nikki series meme">
   <h2>DAY 5</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 5</p>
+  <p>I love you in every universe, Nikki</p>
 </section>
 
 <section class="day" id="day6">
+  <img class="photo" src="./advent2026/pink-me.png" alt="drawing of a girl at her desk in a pink room">
   <h2>DAY 6</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 6</p>
+  <p>a cozy pink corner with books</p>
 </section>
 
 <section class="day" id="day7">
+  <img class="photo" src="./advent2026/shioriko-1.jpg" alt="Shioriko">
   <h2>DAY 7</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 7</p>
+  <p>a bright smile from Shioriko</p>
 </section>
 
 <section class="day" id="day8">
+  <img class="photo" src="./advent2026/why-worry.jpg" alt="Why Worry, a quote by Leo Buscaglia">
   <h2>DAY 8</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 8</p>
+  <p>a small reminder not to borrow trouble</p>
 </section>
 
 <section class="day" id="day9">
+  <img class="photo" src="./advent2026/yeah.jpg" alt="banana wake-up call comic">
   <h2>DAY 9</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 9</p>
+  <p>your wake-up call, delivered by banana</p>
 </section>
 
 <section class="day" id="day10">
-  <h2>DAY 10</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 10</p>
+  <h2>DAY 10 · rainbow hover</h2>
+  <p>links that turn rainbow when you hover</p>
+  <textarea class="code" readonly rows="8" aria-label="rainbow hover code">/* rainbow hover links: add class="rainbow" to any link */
+@keyframes rainbow-slide {
+  to { background-position: 200px 0; }
+}
+
+a.rainbow:hover,
+a.rainbow:focus-visible {
+  background: repeating-linear-gradient(90deg,
+    #e8637f 0, #e98a5f 33px, #c99a3a 67px, #5f9e6e 100px,
+    #4f86a8 133px, #a76ca6 167px, #e8637f 200px);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rainbow-slide 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.rainbow:hover,
+  a.rainbow:focus-visible { animation: none; }
+}
+</textarea>
+  <p><a class="rainbow" href="./advent2026/rainbow-hover.css" target="_blank" rel="noopener">open file</a> · <a class="rainbow" href="./advent2026/rainbow-hover.css" download>download</a> · <a class="rainbow" href="https://file.garden/ZTeNOnlIhS-zrdb1/rainbow-hover.css" target="_blank" rel="noopener">original</a></p>
 </section>
 
 <section class="day" id="day11">
-  <h2>DAY 11</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 11</p>
+  <h2>DAY 11 · tooltips</h2>
+  <p>little boxes that follow your cursor</p>
+  <textarea class="code" readonly rows="8" aria-label="tooltips code">&lt;!-- cute tooltips: paste before &lt;/head&gt;, then add title="..." to anything --&gt;
+&lt;script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://static.tumblr.com/lspzyz3/xloqk6cgp/jquery.style-my-tooltips.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  jQuery(function ($) {
+    if (!$.fn.style_my_tooltips) return; // keep normal tooltips if the plugin fails
+    $("[title]").style_my_tooltips({
+      tip_follows_cursor: true,
+      tip_delay_time: 10,
+      tip_fade_speed: 10,
+      attribute: "title"
+    });
+  });
+&lt;/script&gt;
+&lt;style&gt;
+  #s-m-t-tooltip {
+    max-width: 220px;
+    z-index: 9998;
+    margin: 24px 14px 7px 12px;
+    padding: 5px 8px;
+    border: 1px solid #604E43;
+    border-radius: 8px;
+    background: #fffefc;
+    color: #604E43;
+    font-size: 14px;
+    box-shadow: 2px 2px 0 gold;
+  }
+&lt;/style&gt;
+</textarea>
+  <p><a class="rainbow" href="./advent2026/tooltips.txt" target="_blank" rel="noopener">open file</a> · <a class="rainbow" href="./advent2026/tooltips.txt" download>download</a> · <a class="rainbow" href="https://file.garden/ZTeNOnlIhS-zrdb1/tooltips.txt" target="_blank" rel="noopener">original</a></p>
 </section>
 
 <section class="day" id="day12">
-  <h2>DAY 12</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 12</p>
+  <h2>DAY 12 · cursor trail</h2>
+  <p>sparkles that follow you and burst on click</p>
+  <textarea class="code" readonly rows="8" aria-label="cursor trail code">// sparkle cursor trail, with a burst on click or tap
+(() =&gt; {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const glyphs = ["✦", "♪", "✧", "♡"];
+  const palette = ["#ff5b9a", "#77b5fe", "#ffd447", "#b784ff"];
+  const pick = (list) =&gt; list[Math.floor(Math.random() * list.length)];
+  let lastSpawn = 0;
+
+  function spark(x, y, dx, dy, size, life) {
+    const el = document.createElement("span");
+    el.textContent = pick(glyphs);
+    el.setAttribute("aria-hidden", "true");
+    el.style.cssText = `position:fixed;left:${x}px;top:${y}px;z-index:9999;pointer-events:none;` +
+      `font-size:${size}px;color:${pick(palette)};text-shadow:0 0 8px currentColor;` +
+      `transform:translate(-50%,-50%);transition:transform ${life}ms ease-out,opacity ${life}ms ease-out`;
+    document.body.appendChild(el);
+    el.getBoundingClientRect(); // lets the transition start
+    el.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.2)`;
+    el.style.opacity = "0";
+    setTimeout(() =&gt; el.remove(), life);
+  }
+
+  addEventListener("mousemove", (e) =&gt; {
+    const now = performance.now();
+    if (now - lastSpawn &lt; 28) return;
+    lastSpawn = now;
+    spark(e.clientX, e.clientY, (Math.random() - 0.5) * 24, (Math.random() - 0.5) * 24 - 10, 16, 460);
+  }, { passive: true });
+
+  addEventListener("pointerdown", (e) =&gt; {
+    for (let i = 0; i &lt; 12; i++) {
+      const angle = (i / 12) * Math.PI * 2;
+      spark(e.clientX, e.clientY, Math.cos(angle) * 48, Math.sin(angle) * 48, 20, 600);
+    }
+  }, { passive: true });
+})();
+</textarea>
+  <p><a class="rainbow" href="./advent2026/cursor-trail.js" target="_blank" rel="noopener">open file</a> · <a class="rainbow" href="./advent2026/cursor-trail.js" download>download</a></p>
 </section>
 
 <section class="day" id="day13">
-  <h2>DAY 13</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 13</p>
+  <img class="photo" src="./advent2026/clefairy.gif" alt="Clefairy">
+  <h2>DAY 13 · Clefairy</h2>
+  <p>adopt one at <a class="rainbow" href="https://www.pokemon-adoption.de" target="_blank" rel="noopener">pokemon-adoption</a><br><small>sprite: <a class="rainbow" href="https://github.com/PokeAPI/sprites" target="_blank" rel="noopener">PokeAPI</a></small></p>
 </section>
 
 <section class="day" id="day14">
-  <h2>DAY 14</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 14</p>
+  <img class="photo" src="./advent2026/chiikawa.png" alt="Chiikawa">
+  <h2>DAY 14 · Chiikawa</h2>
+  <p>from <a class="rainbow" href="https://gl.chiikawa-pocket.com/en/" target="_blank" rel="noopener">Chiikawa Pocket</a><br><small>©nagano / chiikawa committee</small></p>
 </section>
 
 <section class="day" id="day15">
-  <h2>DAY 15</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 15</p>
+  <img class="photo" src="./advent2026/hachiware.png" alt="Hachiware">
+  <h2>DAY 15 · Hachiware</h2>
+  <p>from <a class="rainbow" href="https://gl.chiikawa-pocket.com/en/" target="_blank" rel="noopener">Chiikawa Pocket</a><br><small>©nagano / chiikawa committee</small></p>
 </section>
 
 <section class="day" id="day16">
-  <h2>DAY 16</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 16</p>
+  <img class="photo" src="./advent2026/usagi.png" alt="Usagi">
+  <h2>DAY 16 · Usagi</h2>
+  <p>from <a class="rainbow" href="https://gl.chiikawa-pocket.com/en/" target="_blank" rel="noopener">Chiikawa Pocket</a><br><small>©nagano / chiikawa committee</small></p>
 </section>
 
 <section class="day" id="day17">
-  <h2>DAY 17</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 17</p>
+  <img class="photo" src="./advent2026/momonga.png" alt="Momonga">
+  <h2>DAY 17 · Momonga</h2>
+  <p>from <a class="rainbow" href="https://gl.chiikawa-pocket.com/en/" target="_blank" rel="noopener">Chiikawa Pocket</a><br><small>©nagano / chiikawa committee</small></p>
 </section>
 
 <section class="day" id="day18">
-  <h2>DAY 18</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 18</p>
+  <img class="photo" src="./advent2026/kurimanju.png" alt="Kurimanju">
+  <h2>DAY 18 · Kurimanju</h2>
+  <p>from <a class="rainbow" href="https://gl.chiikawa-pocket.com/en/" target="_blank" rel="noopener">Chiikawa Pocket</a><br><small>©nagano / chiikawa committee</small></p>
 </section>
 
 <section class="day" id="day19">
-  <h2>DAY 19</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 19</p>
+  <img class="photo" src="./advent2026/rakko.png" alt="Rakko">
+  <h2>DAY 19 · Rakko</h2>
+  <p>from <a class="rainbow" href="https://gl.chiikawa-pocket.com/en/" target="_blank" rel="noopener">Chiikawa Pocket</a><br><small>©nagano / chiikawa committee</small></p>
 </section>
 
 <section class="day" id="day20">
-  <h2>DAY 20</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 20</p>
+  <img class="photo" src="./advent2026/shisa.png" alt="Shisa">
+  <h2>DAY 20 · Shisa</h2>
+  <p>from <a class="rainbow" href="https://gl.chiikawa-pocket.com/en/" target="_blank" rel="noopener">Chiikawa Pocket</a><br><small>©nagano / chiikawa committee</small></p>
 </section>
 
 <section class="day" id="day21">
-  <h2>DAY 21</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 21</p>
+  <img class="photo" src="./advent2026/kasumi.png" alt="Kasumi">
+  <h2>DAY 21 · Kasumi</h2>
+  <p>from <a class="rainbow" href="https://bandori.party/assets/interface/" target="_blank" rel="noopener">Bandori Party</a></p>
 </section>
 
 <section class="day" id="day22">
-  <h2>DAY 22</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 22</p>
+  <img class="photo" src="./advent2026/tae.png" alt="Tae">
+  <h2>DAY 22 · Tae</h2>
+  <p>from <a class="rainbow" href="https://bandori.party/assets/interface/" target="_blank" rel="noopener">Bandori Party</a></p>
 </section>
 
 <section class="day" id="day23">
-  <h2>DAY 23</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 23</p>
+  <img class="photo" src="./advent2026/rimi.png" alt="Rimi">
+  <h2>DAY 23 · Rimi</h2>
+  <p>from <a class="rainbow" href="https://bandori.party/assets/interface/" target="_blank" rel="noopener">Bandori Party</a></p>
 </section>
 
 <section class="day" id="day24">
-  <h2>DAY 24</h2>
-  <img src="https://dearstar.neocities.org/advent/stampbase-wavy.png" alt="a blank stamp">
-  <p>put something in your door for day 24</p>
+  <img class="photo" src="./advent2026/saya.png" alt="Saaya">
+  <h2>DAY 24 · Saaya</h2>
+  <p>from <a class="rainbow" href="https://bandori.party/assets/interface/" target="_blank" rel="noopener">Bandori Party</a></p>
 </section>
 
 <script>
@@ -620,5 +749,6 @@ if (peeking > today) {
 }
 </script>
 
+<script src="./advent2026/cursor-trail.js"></script>
 </body>
 </html>

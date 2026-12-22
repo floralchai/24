@@ -1,0 +1,20 @@
+/* rainbow hover links: add class="rainbow" to any link */
+@keyframes rainbow-slide {
+  to { background-position: 200px 0; }
+}
+
+a.rainbow:hover,
+a.rainbow:focus-visible {
+  background: repeating-linear-gradient(90deg,
+    #e8637f 0, #e98a5f 33px, #c99a3a 67px, #5f9e6e 100px,
+    #4f86a8 133px, #a76ca6 167px, #e8637f 200px);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rainbow-slide 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.rainbow:hover,
+  a.rainbow:focus-visible { animation: none; }
+}
