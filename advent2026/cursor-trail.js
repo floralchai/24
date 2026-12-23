@@ -14,11 +14,10 @@
     return array[Math.floor(Math.random() * array.length)];
   }
 
-  function createSparkle(x, y, dx, dy, size, duration,
-                         symbol = random(symbols), color = random(colors)) {
+  function createSparkle(x, y, dx, dy, size, duration) {
     const sparkle = document.createElement("span");
 
-    sparkle.textContent = symbol;
+    sparkle.textContent = random(symbols);
 
     Object.assign(sparkle.style, {
       position: "fixed",
@@ -32,11 +31,11 @@
       fontWeight: "bold",
       scale: "1",
       lineHeight: "1",
-      color: color,
+      color: random(colors),
       textShadow: "0 0 8px currentColor",
       transform: "translate(-50%, -50%)",
       opacity: "1",
-      transition: `transform ${Math.min(duration, 600)}ms ease-out, scale ${duration}ms linear, opacity ${duration}ms ease-in`
+      transition: `transform ${duration}ms cubic-bezier(0.1, 0.8, 0.3, 1), scale ${duration}ms linear, opacity ${duration}ms ease-in`
     });
 
     document.body.appendChild(sparkle);
@@ -46,7 +45,7 @@
 
     if (!calm) {
       sparkle.style.transform =
-        `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(360deg)`;
+        `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(180deg)`;
     }
 
     sparkle.style.scale = "0.2";
@@ -70,46 +69,23 @@
     );
   }
 
-  // Point on a heart outline, i from 0 to total
-  function heartPoint(i, total) {
-    const a = (Math.PI * 2 * i) / total;
-
-    return [
-      16 * Math.sin(a) ** 3 * 4.5,
-      -(13 * Math.cos(a) - 5 * Math.cos(2 * a) -
-        2 * Math.cos(3 * a) - Math.cos(4 * a)) * 4.5
-    ];
-  }
-
-  // Point on a five-point star outline, i from 0 to total
-  function starPoint(i, total) {
-    const position = (i / total) * 10;
-    const corner = Math.floor(position);
-    const step = position - corner;
-
-    function tip(n) {
-      const radius = n % 2 === 0 ? 85 : 38;
-      const angle = (Math.PI * n) / 5 - Math.PI / 2;
-      return [Math.cos(angle) * radius, Math.sin(angle) * radius];
-    }
-
-    const [x1, y1] = tip(corner);
-    const [x2, y2] = tip(corner + 1);
-
-    return [x1 + (x2 - x1) * step, y1 + (y2 - y1) * step];
-  }
-
-  // Explosion effect: each click draws a heart or a star
+  // Explosion effect: symbols burst out in all directions
   function explode(x, y) {
-    const heart = Math.random() < 0.5;
-    const point = heart ? heartPoint : starPoint;
-    const symbol = heart ? "♥" : "★";
-    const color = random(colors);
-    const total = 30;
+    const total = 18;
 
     for (let i = 0; i < total; i++) {
-      const [dx, dy] = point(i, total);
-      createSparkle(x, y, dx, dy, 18, 1800, symbol, color);
+      // spread around the circle, with some randomness
+      const angle = (Math.PI * 2 * (i + Math.random() - 0.5)) / total;
+      const distance = 25 + Math.random() * 55;
+      const size = 12 + Math.random() * 12;
+      const duration = 700 + Math.random() * 500;
+
+      createSparkle(
+        x, y,
+        Math.cos(angle) * distance,
+        Math.sin(angle) * distance + 10, // slight fall
+        size, duration
+      );
     }
   }
 
