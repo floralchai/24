@@ -1,4 +1,3 @@
-
 (() => {
   if (window.__sparkleEffect) return;
   window.__sparkleEffect = true;
