@@ -29,12 +29,13 @@
       fontFamily: "sans-serif",
       fontSize: size + "px",
       fontWeight: "bold",
+      scale: "1",
       lineHeight: "1",
       color: random(colors),
       textShadow: "0 0 8px currentColor",
       transform: "translate(-50%, -50%)",
       opacity: "1",
-      transition: `transform ${duration}ms ease-out, opacity ${duration}ms ease-out`
+      transition: `transform ${duration}ms ease-out, scale ${duration}ms linear, opacity ${duration}ms ease-in`
     });
 
     document.body.appendChild(sparkle);
@@ -44,9 +45,10 @@
 
     if (!calm) {
       sparkle.style.transform =
-        `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.2) rotate(180deg)`;
+        `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(180deg)`;
     }
 
+    sparkle.style.scale = "0.2";
     sparkle.style.opacity = "0";
 
     setTimeout(() => sparkle.remove(), duration + 50);
@@ -77,7 +79,7 @@
         x, y,
         Math.cos(angle) * distance,
         Math.sin(angle) * distance,
-        20, 650
+        20, 1800
       );
     }
   }
