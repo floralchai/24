@@ -434,6 +434,47 @@ hr.dashed {
   }
 }
 
+.day img.doodle {
+  background: var(--page-text);
+}
+
+/* phones and narrow screens */
+@media (max-width: 680px) {
+  body {
+    padding: 24px 12px;
+  }
+
+  h1 {
+    font-size: clamp(24px, 8vw, var(--title-size));
+  }
+
+  .bottom {
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  #calendar {
+    order: -1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .frame {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .day:target {
+    box-sizing: border-box;
+    max-width: calc(100% - 24px);
+    max-height: calc(100% - 24px);
+    padding: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .door {
     transition: none;
@@ -694,21 +735,36 @@ a.rainbow:focus-visible {
     }
   }
 
-  // Mouse movement
-  document.addEventListener("mousemove", (e) => {
-    trail(e.clientX, e.clientY);
-  }, { passive: true });
-
-  // Touch movement
+  // Mouse and pen movement
   document.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse") {
-      trail(e.clientX, e.clientY);
-    }
+    if (e.pointerType !== "touch") trail(e.clientX, e.clientY);
   }, { passive: true });
 
-  // Click and tap
+  // Finger movement (keeps going while the page scrolls)
+  document.addEventListener("touchmove", (e) => {
+    const touch = e.touches[0];
+    trail(touch.clientX, touch.clientY);
+  }, { passive: true });
+
+  // Burst on a real click or tap, not on a scroll swipe or right click
+  let press = null;
+
   document.addEventListener("pointerdown", (e) => {
-    explode(e.clientX, e.clientY);
+    press = e.isPrimary && e.button === 0
+      ? { id: e.pointerId, x: e.clientX, y: e.clientY }
+      : null;
+  }, { passive: true });
+
+  document.addEventListener("pointerup", (e) => {
+    if (press && press.id === e.pointerId &&
+        Math.hypot(e.clientX - press.x, e.clientY - press.y) < 10) {
+      explode(e.clientX, e.clientY);
+    }
+    press = null;
+  }, { passive: true });
+
+  document.addEventListener("pointercancel", () => {
+    press = null;
   }, { passive: true });
 
 })();
@@ -729,39 +785,39 @@ a.rainbow:focus-visible {
 </section>
 
 <section class="day" id="day15">
-  <img class="photo" src="./advent2026/hachiware.png" alt="Hachiware">
-  <h2>DAY 15 · Hachiware</h2>
-  <p>from <a class="rainbow" href="https://gl.chiikawa-pocket.com/en/" target="_blank" rel="noopener">Chiikawa Pocket</a><br><small>©nagano / chiikawa committee</small></p>
+  <img class="photo" src="./advent2026/mew.png" alt="a fluffy white cat with a pink bunny on its head">
+  <h2>DAY 15 · fluffy friends</h2>
+  <p>A pink bunny riding on a fluffy head</p>
 </section>
 
 <section class="day" id="day16">
-  <img class="photo" src="./advent2026/usagi.png" alt="Usagi">
-  <h2>DAY 16 · Usagi</h2>
-  <p>from <a class="rainbow" href="https://gl.chiikawa-pocket.com/en/" target="_blank" rel="noopener">Chiikawa Pocket</a><br><small>©nagano / chiikawa committee</small></p>
+  <img class="photo" src="./advent2026/curiosity.jpg" alt="a kitten peeking through torn paper under a quote about curiosity">
+  <h2>DAY 16 · curiosity</h2>
+  <p>A nosy little kitten peeks through</p>
 </section>
 
 <section class="day" id="day17">
-  <img class="photo" src="./advent2026/momonga.png" alt="Momonga">
-  <h2>DAY 17 · Momonga</h2>
-  <p>from <a class="rainbow" href="https://gl.chiikawa-pocket.com/en/" target="_blank" rel="noopener">Chiikawa Pocket</a><br><small>©nagano / chiikawa committee</small></p>
+  <img class="photo" src="./advent2026/dog.png" alt="a simple brush drawing of a dog">
+  <h2>DAY 17 · doggo</h2>
+  <p>A few brush strokes, one very good dog</p>
 </section>
 
 <section class="day" id="day18">
-  <img class="photo" src="./advent2026/kurimanju.png" alt="Kurimanju">
-  <h2>DAY 18 · Kurimanju</h2>
-  <p>from <a class="rainbow" href="https://gl.chiikawa-pocket.com/en/" target="_blank" rel="noopener">Chiikawa Pocket</a><br><small>©nagano / chiikawa committee</small></p>
+  <img class="photo" src="./advent2026/charm-manekineko.png" alt="a white maneki-neko charm">
+  <h2>DAY 18 · lucky cat</h2>
+  <p>A little luck to carry around</p>
 </section>
 
 <section class="day" id="day19">
-  <img class="photo" src="./advent2026/rakko.png" alt="Rakko">
-  <h2>DAY 19 · Rakko</h2>
-  <p>from <a class="rainbow" href="https://gl.chiikawa-pocket.com/en/" target="_blank" rel="noopener">Chiikawa Pocket</a><br><small>©nagano / chiikawa committee</small></p>
+  <img src="./advent2026/clefairy-2.png" alt="Clefairy sprite">
+  <h2>DAY 19 · Clefairy again</h2>
+  <p>Clefairy is back for a second visit</p>
 </section>
 
 <section class="day" id="day20">
-  <img class="photo" src="./advent2026/shisa.png" alt="Shisa">
-  <h2>DAY 20 · Shisa</h2>
-  <p>from <a class="rainbow" href="https://gl.chiikawa-pocket.com/en/" target="_blank" rel="noopener">Chiikawa Pocket</a><br><small>©nagano / chiikawa committee</small></p>
+  <img src="./advent2026/mybutton4.gif" alt="Floral Chai button">
+  <h2>DAY 20 · my button</h2>
+  <p>Take a little Floral Chai with you</p>
 </section>
 
 <section class="day" id="day21">
@@ -771,21 +827,21 @@ a.rainbow:focus-visible {
 </section>
 
 <section class="day" id="day22">
-  <img class="photo" src="./advent2026/tae.png" alt="Tae">
-  <h2>DAY 22 · Tae</h2>
-  <p>from <a class="rainbow" href="https://bandori.party/assets/interface/" target="_blank" rel="noopener">Bandori Party</a></p>
+  <img class="doodle" src="./advent2026/background.png" alt="line drawing of a spoon and coffee beans">
+  <h2>DAY 22 · spoon doodle</h2>
+  <p>A spoon and a few coffee beans</p>
 </section>
 
 <section class="day" id="day23">
-  <img class="photo" src="./advent2026/rimi.png" alt="Rimi">
-  <h2>DAY 23 · Rimi</h2>
-  <p>from <a class="rainbow" href="https://bandori.party/assets/interface/" target="_blank" rel="noopener">Bandori Party</a></p>
+  <img class="doodle" src="./advent2026/background-2.png" alt="line drawing of a coffee pot and coffee beans">
+  <h2>DAY 23 · coffee pot doodle</h2>
+  <p>Time to put the kettle on</p>
 </section>
 
 <section class="day" id="day24">
-  <img class="photo" src="./advent2026/saya.png" alt="Saaya">
-  <h2>DAY 24 · Saaya</h2>
-  <p>from <a class="rainbow" href="https://bandori.party/assets/interface/" target="_blank" rel="noopener">Bandori Party</a></p>
+  <img class="photo" src="./advent2026/floralchai-logo.png" alt="Floral Chai logo with flowers and stars">
+  <h2>DAY 24 · Floral Chai</h2>
+  <p>An archive of memories. Happy holidays!</p>
 </section>
 <script>
 let seeAllDoors = false;

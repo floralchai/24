@@ -79,21 +79,36 @@
     }
   }
 
-  // Mouse movement
-  document.addEventListener("mousemove", (e) => {
-    trail(e.clientX, e.clientY);
-  }, { passive: true });
-
-  // Touch movement
+  // Mouse and pen movement
   document.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse") {
-      trail(e.clientX, e.clientY);
-    }
+    if (e.pointerType !== "touch") trail(e.clientX, e.clientY);
   }, { passive: true });
 
-  // Click and tap
+  // Finger movement (keeps going while the page scrolls)
+  document.addEventListener("touchmove", (e) => {
+    const touch = e.touches[0];
+    trail(touch.clientX, touch.clientY);
+  }, { passive: true });
+
+  // Burst on a real click or tap, not on a scroll swipe or right click
+  let press = null;
+
   document.addEventListener("pointerdown", (e) => {
-    explode(e.clientX, e.clientY);
+    press = e.isPrimary && e.button === 0
+      ? { id: e.pointerId, x: e.clientX, y: e.clientY }
+      : null;
+  }, { passive: true });
+
+  document.addEventListener("pointerup", (e) => {
+    if (press && press.id === e.pointerId &&
+        Math.hypot(e.clientX - press.x, e.clientY - press.y) < 10) {
+      explode(e.clientX, e.clientY);
+    }
+    press = null;
+  }, { passive: true });
+
+  document.addEventListener("pointercancel", () => {
+    press = null;
   }, { passive: true });
 
 })();
