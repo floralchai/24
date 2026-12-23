@@ -150,34 +150,28 @@
   --credits-style: normal;
   --credits-size-on-phones: 14px;
 }
-@keyframes rainbow-slide {
-  to { background-position: 200px 0; }
-}
-
-@keyframes rainbow-bounce {
-  50% { top: -2px; }
+a.rainbow {
+  /* top layer: the pastel rainbow, starts with no width
+     bottom layer: the normal link color */
+  background:
+    linear-gradient(90deg, #ff9bb3, #ffb590, #f2d16b, #94d8a8, #8fc8f2, #c5a8f0)
+      center / 0% 100% no-repeat,
+    linear-gradient(currentColor, currentColor);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.8s ease-out;
 }
 
 a.rainbow:hover,
 a.rainbow:focus-visible {
-  position: relative;
-  top: 0;
-  background: repeating-linear-gradient(90deg,
-    #ff9bb3 0, #ffb590 33px, #f2d16b 67px, #94d8a8 100px,
-    #8fc8f2 133px, #c5a8f0 167px, #ff9bb3 200px);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  /* the rainbow spreads from the middle outwards */
+  background-size: 100% 100%, auto;
   text-decoration-color: #c5a8f0;
   /* soft outline so the pastels stay readable on light colors */
   filter: drop-shadow(0 1px 0 rgba(96, 78, 67, 0.55));
-  animation: rainbow-slide 2s linear infinite,
-             rainbow-bounce 0.8s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  a.rainbow:hover,
-  a.rainbow:focus-visible { animation: rainbow-slide 8s linear infinite; }
 }
 
 #s-m-t-tooltip{
@@ -602,36 +596,30 @@ hr.dashed {
 
 <section class="day" id="day10">
   <h2>DAY 10 · Rainbow Hover</h2>
-  <p>Links that turn into a sliding rainbow <a href="#" class="rainbow">when you hover</a>. Grab the CSS below and add a little color to your own page.</p>
+  <p>Links where a rainbow spreads across <a href="#" class="rainbow">when you hover</a>. Grab the CSS below and add a little color to your own page.</p>
   <textarea class="code" readonly rows="8" aria-label="rainbow hover code">/* rainbow hover links: add class="rainbow" to any link */
-@keyframes rainbow-slide {
-  to { background-position: 200px 0; }
-}
-
-@keyframes rainbow-bounce {
-  50% { top: -2px; }
+a.rainbow {
+  /* top layer: the pastel rainbow, starts with no width
+     bottom layer: the normal link color */
+  background:
+    linear-gradient(90deg, #ff9bb3, #ffb590, #f2d16b, #94d8a8, #8fc8f2, #c5a8f0)
+      center / 0% 100% no-repeat,
+    linear-gradient(currentColor, currentColor);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.8s ease-out;
 }
 
 a.rainbow:hover,
 a.rainbow:focus-visible {
-  position: relative;
-  top: 0;
-  background: repeating-linear-gradient(90deg,
-    #ff9bb3 0, #ffb590 33px, #f2d16b 67px, #94d8a8 100px,
-    #8fc8f2 133px, #c5a8f0 167px, #ff9bb3 200px);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  /* the rainbow spreads from the middle outwards */
+  background-size: 100% 100%, auto;
   text-decoration-color: #c5a8f0;
   /* soft outline so the pastels stay readable on light colors */
   filter: drop-shadow(0 1px 0 rgba(96, 78, 67, 0.55));
-  animation: rainbow-slide 2s linear infinite,
-             rainbow-bounce 0.8s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  a.rainbow:hover,
-  a.rainbow:focus-visible { animation: rainbow-slide 8s linear infinite; }
 }
 </textarea>
   <p><a class="rainbow" href="./advent2026/rainbow-hover.css" target="_blank" rel="noopener">open file</a> · <a class="rainbow" href="./advent2026/rainbow-hover.css" download>download</a> · <a class="rainbow" href="https://file.garden/ZTeNOnlIhS-zrdb1/rainbow-hover.css" target="_blank" rel="noopener">original</a></p>
