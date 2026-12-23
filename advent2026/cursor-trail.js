@@ -2,7 +2,8 @@
   if (window.__sparkleEffect) return;
   window.__sparkleEffect = true;
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // With reduced motion on, sparkles fade in place instead of moving
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const symbols = ["✦", "♪", "✧", "♡"];
   const colors = ["#ff5b9a", "#77b5fe", "#ffd447", "#b784ff"];
@@ -20,8 +21,8 @@
 
     Object.assign(sparkle.style, {
       position: "fixed",
-      left: x + "px",
-      top: y + "px",
+      left: x + (calm ? dx : 0) + "px",
+      top: y + (calm ? dy : 0) + "px",
       zIndex: "2147483647",
       pointerEvents: "none",
       userSelect: "none",
@@ -41,8 +42,10 @@
     // Start animation
     sparkle.getBoundingClientRect();
 
-    sparkle.style.transform =
-      `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.2) rotate(180deg)`;
+    if (!calm) {
+      sparkle.style.transform =
+        `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.2) rotate(180deg)`;
+    }
 
     sparkle.style.opacity = "0";
 
