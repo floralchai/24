@@ -71,7 +71,7 @@
 :root {
   --link-color: palevioletred;
   --link-hover-color: #d04674;
-  --link-font: "Trebuchet MS", Verdana, sans-serif;
+  --link-font: "Inter", "Trebuchet MS", Verdana, sans-serif;
   --link-size: 16px;
   --link-bold: bold;
   --link-style: normal;
@@ -142,7 +142,7 @@
 /* EDIT THE BOTTOM HERE */
 :root {
   --space-below-calendar: 64px;
-  --space-above-credits: 32px;
+  --space-above-credits: 2rem;
   --credits-color: #604E43;
   --credits-font: "SourceSerif4", "Trebuchet MS", Verdana, sans-serif;
   --credits-size: 16px;
@@ -292,7 +292,9 @@ h1 {
   margin: var(--space-below-calendar) auto 0;
   margin-top: 0.5rem;
 }
-
+.bottom2 {
+  align-items: baseline;
+}
 .your-text p {
   margin: 0;
 }
@@ -512,7 +514,7 @@ hr.dashed {
   <div id="calendar"></div>
 </div>
 
-<div class="bottom">
+<div class="bottom bottom2">
   <div>
     <div class="your-text">
     <p><small><b>others</b></small></p>
