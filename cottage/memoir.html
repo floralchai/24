@@ -860,7 +860,7 @@ p.memoir-login-note {
               : null;
             if (!button || button.textContent.trim() !== LOGIN_LABEL) return;
 
-            loginWindow = window.open(SERVER_URL + "/ui/login?lng=en", "_blank", "width=1024,height=600");
+            loginWindow = window.open(SERVER_URL + "/ui/login?lng=en&back=" + encodeURIComponent(location.href), "_blank", "width=1024,height=600");
             if (!loginWindow) return; // Window blocked: leave Waline's own behaviour.
 
             event.preventDefault();
