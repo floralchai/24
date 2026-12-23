@@ -3,18 +3,28 @@
   to { background-position: 200px 0; }
 }
 
+@keyframes rainbow-bounce {
+  50% { top: -2px; }
+}
+
 a.rainbow:hover,
 a.rainbow:focus-visible {
+  position: relative;
+  top: 0;
   background: repeating-linear-gradient(90deg,
-    #e8637f 0, #e98a5f 33px, #c99a3a 67px, #5f9e6e 100px,
-    #4f86a8 133px, #a76ca6 167px, #e8637f 200px);
+    #ff9bb3 0, #ffb590 33px, #f2d16b 67px, #94d8a8 100px,
+    #8fc8f2 133px, #c5a8f0 167px, #ff9bb3 200px);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: rainbow-slide 3s linear infinite;
+  text-decoration-color: #c5a8f0;
+  /* soft outline so the pastels stay readable on light colors */
+  filter: drop-shadow(0 1px 0 rgba(96, 78, 67, 0.55));
+  animation: rainbow-slide 2s linear infinite,
+             rainbow-bounce 0.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   a.rainbow:hover,
-  a.rainbow:focus-visible { animation: none; }
+  a.rainbow:focus-visible { animation: rainbow-slide 8s linear infinite; }
 }
