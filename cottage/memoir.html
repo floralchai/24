@@ -561,6 +561,7 @@ p.memoir-login-note {
           const mount = document.querySelector("#waline-memoir");
           const PAGE_SIZE = 10;
           const MORE_LABEL = "Load more comments";
+          const LOGIN_LABEL = "Login";
           const SERVER_URL = "https://waline-comment-floralchai.vercel.app";
           const PAGE_PATH = window.location.pathname;
 
@@ -673,6 +674,7 @@ p.memoir-login-note {
               placeholder: "Leave a kind little message…",
               submit: "Submit",
               sofa: "No comments yet. Be the first to leave a note!",
+              login: LOGIN_LABEL,
               more: MORE_LABEL,
               refresh: "Retry",
               admin: ADMIN_LABEL,
@@ -846,6 +848,47 @@ p.memoir-login-note {
             mount?.replaceChildren();
             mountWaline(targetPage, draft);
           };
+
+          // On phones, Waline's Login button leaves this page, and only the admin
+          // account is sent back. Open sign-in in a separate window instead, so
+          // everyone stays here and returns to the comment box.
+          let loginWindow = null;
+
+          mount?.addEventListener("click", (event) => {
+            const button = event.target instanceof Element
+              ? event.target.closest("button.wl-btn")
+              : null;
+            if (!button || button.textContent.trim() !== LOGIN_LABEL) return;
+
+            loginWindow = window.open(SERVER_URL + "/ui/login?lng=en", "_blank", "width=1024,height=600");
+            if (!loginWindow) return; // Window blocked: leave Waline's own behaviour.
+
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }, true);
+
+          window.addEventListener("message", (event) => {
+            if (!loginWindow || event.source !== loginWindow) return;
+            if (event.origin !== new URL(SERVER_URL).origin) return;
+            const user = event.data?.type === "userInfo" ? event.data.data : null;
+            if (!user?.token) return;
+
+            const saved = JSON.stringify(user);
+            localStorage.setItem("WALINE_USER", saved);
+            // Tell Waline, already running on this page, that the user changed.
+            window.dispatchEvent(new StorageEvent("storage", {
+              key: "WALINE_USER", newValue: saved, storageArea: localStorage,
+            }));
+            loginWindow.close();
+            loginWindow = null;
+
+            showPage(currentPage); // Reload the comment box as the signed-in user.
+            setTimeout(() => {
+              const textarea = mount.querySelector("textarea");
+              textarea?.scrollIntoView({ block: "center" });
+              textarea?.focus({ preventScroll: true });
+            }, 300);
+          });
 
           mountWaline(1, { fields: [], comment: "" });
         </script>
