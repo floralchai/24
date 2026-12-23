@@ -398,7 +398,8 @@ body:has(.day:target)::before {
   white-space: pre;
 }
 
-.close {
+.close,
+.download {
   display: inline-block;
   padding: 2px 12px 4px;
   border: 1px solid var(--door-border);
@@ -411,7 +412,8 @@ body:has(.day:target)::before {
   text-decoration: none;
 }
 
-.close:hover {
+.close:hover,
+.download:hover {
   background: var(--door-shine);
   color: var(--door-color)  ;
 }
@@ -521,7 +523,7 @@ hr.dashed {
       <p><small><b>css guide</b></small></p>
       <hr class="dashed">
       <p><small>doors: <a href="https://manuel-strehl.de/opening_door_in_css" target="_blank">manuel strehl</a></small></p>
-      <p><small>pop-ups: <a href="https://dev.to/maxprilutskiy/creating-modal-windows-with-pure-css-no-javascript-required-1ja" target="_blank">max prilutskiy</a></small></p>
+      <p><small>popups: <a href="https://dev.to/maxprilutskiy/creating-modal-windows-with-pure-css-no-javascript-required-1ja" target="_blank">max prilutskiy</a></small></p>
     </div>
   </div>
   <div class="credits your-text">
@@ -537,60 +539,60 @@ hr.dashed {
 <section class="day" id="day1">
   <img src="./advent2026/bongocat.gif" alt="girl in a cat hat">
   <h2>DAY 1</h2>
-  <p>A little cat hat kind of day</p>
+  <p>A little cat hat kind of day. Put on something soft, get comfy and start the countdown.</p>
 </section>
 
 <section class="day" id="day2">
   <img class="photo" src="./advent2026/charlie-n-snoopy.jpg" alt="Charlie Brown and Snoopy with a birthday cake">
   <h2>DAY 2</h2>
-  <p>Cake and party hats with Charlie Brown and Snoopy</p>
+  <p>Cake and party hats with Charlie Brown and Snoopy. Every December day deserves a small celebration.</p>
 </section>
 
 <section class="day" id="day3">
   <img src="./advent2026/gumi-potrait.gif" alt="pixel portrait of Gumi">
   <h2>DAY 3</h2>
-  <p>A pixel portrait of Gumi, pearls and all</p>
+  <p>A pixel portrait of Gumi, pearls and all. Tiny squares come together to make a very elegant look.</p>
 </section>
 
 <section class="day" id="day4">
   <a href="https://myanimelist.net/" target="_blank" rel="noopener"><img src="./advent2026/mal-button.png" alt="MyAnimeList button"></a>
   <h2>DAY 4 · <a href="https://myanimelist.net/" target="_blank" rel="noopener">MyAnimeList</a></h2>
-  <p>Anime and manga lists live here</p>
+  <p>Anime and manga lists live here. Keep track of what you have finished and what you want to start next.</p>
 </section>
 
 <section class="day" id="day5">
   <img class="photo" src="./advent2026/meme-nikkiseries.webp" alt="Nikki series meme">
   <h2>DAY 5</h2>
-  <p>I love you in every universe, Nikki</p>
+  <p>I love you in every universe, Nikki. No matter the outfit or the world, she is always worth the visit.</p>
 </section>
 
 <section class="day" id="day6">
   <img class="photo" src="./advent2026/pink-me.png" alt="drawing of a girl at her desk in a pink room">
   <h2>DAY 6 · <a href="https://picrew.me/en/image_maker/2184168" target="_blank" rel="noopener">Picrew</a></h2>
-  <p>A cozy pink corner with books</p>
+  <p>A cozy pink corner with books. It looks like the perfect spot to sit at the desk and daydream for a while.</p>
 </section>
 
 <section class="day" id="day7">
   <img class="photo" src="./advent2026/shioriko-1.jpg" alt="Shioriko">
   <h2>DAY 7</h2>
-  <p>A bright smile from Shioriko</p>
+  <p>A bright smile from Shioriko to cheer you on. I hope it makes your day a little warmer.</p>
 </section>
 
 <section class="day" id="day8">
   <img class="photo" src="./advent2026/why-worry.jpg" alt="Why Worry, a quote by Leo Buscaglia">
   <h2>DAY 8</h2>
-  <p>A small reminder not to borrow trouble</p>
+  <p>A small reminder not to borrow trouble. Take today one step at a time and let tomorrow wait its turn.</p>
 </section>
 
 <section class="day" id="day9">
-  <img class="photo" src="./advent2026/yeah.jpg" alt="banana wake-up call comic">
+  <img class="photo" src="./advent2026/yeah.jpg" alt="comic of a banana giving a wakeup call">
   <h2>DAY 9</h2>
-  <p>Your wake-up call, delivered by banana</p>
+  <p>Time to wake up, and a banana is making the call. Stretch, yawn and say good morning to the day.</p>
 </section>
 
 <section class="day" id="day10">
-  <h2>DAY 10 · rainbow hover</h2>
-  <p>Links that turn rainbow <a href="#" class="rainbow">when you hover</a></p>
+  <h2>DAY 10 · Rainbow Hover</h2>
+  <p>Links that turn into a sliding rainbow <a href="#" class="rainbow">when you hover</a>. Grab the CSS below and add a little color to your own page.</p>
   <textarea class="code" readonly rows="8" aria-label="rainbow hover code">/* rainbow hover links: add class="rainbow" to any link */
 @keyframes rainbow-slide {
   to { background-position: 200px 0; }
@@ -616,8 +618,8 @@ a.rainbow:focus-visible {
 </section>
 
 <section class="day" id="day11">
-  <h2>DAY 11 · tooltips</h2>
-  <p title="hello world!">Little boxes that follow your cursor</p>
+  <h2>DAY 11 · Tooltips</h2>
+  <p title="hello world!">Little boxes that follow your cursor around. Hover over this line to say hello, then copy the code for your own site.</p>
   <textarea class="code" readonly rows="8" aria-label="tooltips code">&lt;!-- cute tooltips: paste before &lt;/head&gt;, then add title="..." to anything --&gt;
 &lt;script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.min.js"&gt;&lt;/script&gt;
 &lt;script src="https://static.tumblr.com/lspzyz3/xloqk6cgp/jquery.style-my-tooltips.js"&gt;&lt;/script&gt;
@@ -651,8 +653,8 @@ a.rainbow:focus-visible {
 </section>
 
 <section class="day" id="day12">
-  <h2>DAY 12 · cursor trail</h2>
-  <p>sparkles that follow you and burst on click</p>
+  <h2>DAY 12 · Cursor Trail</h2>
+  <p>Sparkles that follow you around and burst when you click or tap. Copy the code to add some magic to your page.</p>
   <textarea class="code" readonly rows="8" aria-label="cursor trail code">
 (() => {
   if (window.__sparkleEffect) return;
@@ -775,73 +777,76 @@ a.rainbow:focus-visible {
 <section class="day" id="day13">
   <img class="photo" src="./advent2026/clefairy.gif" alt="Clefairy">
   <h2>DAY 13 · Clefairy</h2>
-  <p>adopt one at <a class="rainbow" href="https://www.pokemon-adoption.de" target="_blank" rel="noopener">pokemon-adoption</a><br><small>sprite: <a class="rainbow" href="https://github.com/PokeAPI/sprites" target="_blank" rel="noopener">PokeAPI</a></small></p>
+  <p>Meet Clefairy, a round pink friend for your collection. Adopt one at <a class="rainbow" href="https://www.pokemon-adoption.de" target="_blank" rel="noopener">Pokémon Adoption</a>.<br><small>Sprite: <a class="rainbow" href="https://github.com/PokeAPI/sprites" target="_blank" rel="noopener">PokeAPI</a></small></p>
 </section>
 
 <section class="day" id="day14">
   <img class="photo" src="./advent2026/chiikawa.png" alt="Chiikawa">
   <h2>DAY 14 · Chiikawa</h2>
-  <p>from <a class="rainbow" href="https://gl.chiikawa-pocket.com/en/" target="_blank" rel="noopener">Chiikawa Pocket</a><br><small>©nagano / chiikawa committee</small></p>
+  <p>Chiikawa drops by to keep you company today. This picture comes from <a class="rainbow" href="https://gl.chiikawa-pocket.com/en/" target="_blank" rel="noopener">Chiikawa Pocket</a>.<br><small>©nagano / chiikawa committee</small></p>
 </section>
 
 <section class="day" id="day15">
   <img class="photo" src="./advent2026/mew.png" alt="a fluffy white cat with a pink bunny on its head">
-  <h2>DAY 15 · fluffy friends</h2>
-  <p>A pink bunny riding on a fluffy head</p>
+  <h2>DAY 15 · Fluffy Friends</h2>
+  <p>A pink bunny is riding on top of a very fluffy head. Good friends always make room for each other.</p>
 </section>
 
 <section class="day" id="day16">
   <img class="photo" src="./advent2026/curiosity.jpg" alt="a kitten peeking through torn paper under a quote about curiosity">
-  <h2>DAY 16 · curiosity</h2>
-  <p>A nosy little kitten peeks through</p>
+  <h2>DAY 16 · Curiosity</h2>
+  <p>A nosy little kitten peeks through the paper. Curiosity may get you into trouble, but finding out brings you back.</p>
 </section>
 
 <section class="day" id="day17">
   <img class="photo" src="./advent2026/dog.png" alt="a simple brush drawing of a dog">
-  <h2>DAY 17 · doggo</h2>
-  <p>A few brush strokes, one very good dog</p>
+  <h2>DAY 17 · Doggo</h2>
+  <p>Just a few brush strokes, and there is one very good dog. Simple drawings can have so much personality.</p>
 </section>
 
 <section class="day" id="day18">
-  <img class="photo" src="./advent2026/charm-manekineko.png" alt="a white maneki-neko charm">
-  <h2>DAY 18 · lucky cat</h2>
-  <p>A little luck to carry around</p>
+  <img class="photo" src="./advent2026/charm-manekineko.png" alt="a white lucky cat charm">
+  <h2>DAY 18 · Lucky Cat</h2>
+  <p>A lucky cat charm with a raised paw. Here is a little good fortune to carry with you into the new year.</p>
 </section>
 
 <section class="day" id="day19">
   <img src="./advent2026/clefairy-2.png" alt="Clefairy sprite">
-  <h2>DAY 19 · Clefairy again</h2>
-  <p>Clefairy is back for a second visit</p>
+  <h2>DAY 19 · Clefairy Again</h2>
+  <p>Clefairy is back for a second visit. It must have enjoyed the calendar so much that it wanted another door.</p>
 </section>
 
 <section class="day" id="day20">
   <img src="./advent2026/mybutton4.gif" alt="Floral Chai button">
-  <h2>DAY 20 · my button</h2>
-  <p>Take a little Floral Chai with you</p>
+  <h2>DAY 20 · My Button</h2>
+  <p>Take a little Floral Chai with you.<br><small>This button is for decoration only, not for linking.</small></p>
+  <p><a class="download" href="./advent2026/mybutton4.gif" download>download</a></p>
 </section>
 
 <section class="day" id="day21">
   <img class="photo" src="./advent2026/kasumi.png" alt="Kasumi">
   <h2>DAY 21 · Kasumi</h2>
-  <p>from <a class="rainbow" href="https://bandori.party/assets/interface/" target="_blank" rel="noopener">Bandori Party</a></p>
+  <p>Kasumi, the singer and guitarist of Poppin'Party, is here to find something sparkly with you. Picture from <a class="rainbow" href="https://bandori.party/assets/interface/" target="_blank" rel="noopener">Bandori Party</a>.</p>
 </section>
 
 <section class="day" id="day22">
   <img class="doodle" src="./advent2026/background.png" alt="line drawing of a spoon and coffee beans">
-  <h2>DAY 22 · spoon doodle</h2>
-  <p>A spoon and a few coffee beans</p>
+  <h2>DAY 22 · Spoon Doodle</h2>
+  <p>A spoon and a few coffee beans, drawn in soft lines. Download it if you would like a café background of your own.</p>
+  <p><a class="download" href="./advent2026/background.png" download>download</a></p>
 </section>
 
 <section class="day" id="day23">
   <img class="doodle" src="./advent2026/background-2.png" alt="line drawing of a coffee pot and coffee beans">
-  <h2>DAY 23 · coffee pot doodle</h2>
-  <p>Time to put the kettle on</p>
+  <h2>DAY 23 · Coffee Pot Doodle</h2>
+  <p>A coffee pot surrounded by beans. Time to put the kettle on, pour a warm cup and take a quiet break.</p>
+  <p><a class="download" href="./advent2026/background-2.png" download>download</a></p>
 </section>
 
 <section class="day" id="day24">
   <img class="photo" src="./advent2026/floralchai-logo.png" alt="Floral Chai logo with flowers and stars">
   <h2>DAY 24 · Floral Chai</h2>
-  <p>An archive of memories. Happy holidays!</p>
+  <p>An archive of memories. Thank you for opening every door with me, and happy holidays!</p>
 </section>
 <script>
 let seeAllDoors = false;
