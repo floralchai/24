@@ -237,13 +237,23 @@
       <section class="paragraph">
         <hr class="dashed">
         <h4 class="header_three header_three-pink" style="margin-bottom: 10px; border-bottom: none; padding-left: 10px; border-left: 6px solid var(--color-brown);">My buttons</h4>
-        <img src="./assets/buttons/floralchai.png">
-        <img src="./assets/buttons/floralchai-strawb.png">
-        <a class="blue" href="./cottage/buttons-links.html">(Other buttons)</a>
+        <div class="linkbtn">
+          <img src="./assets/buttons/floralchai.png" alt="Floralchai button" width="88" height="31">
+          <a class="linkbtn-action" href="./assets/buttons/floralchai.png" download="floralchai.png">Download</a>
+          <button type="button" class="linkbtn-action" data-copy="code-floralchai">Copy code</button>
+          <textarea id="code-floralchai" class="linkbtn-code" rows="3" readonly aria-label="Link code for Floralchai button">&lt;a href="https://floralchai.github.io/24/" target="_blank"&gt;&lt;img src="floralchai.png" alt="Floralchai" width="88" height="31"&gt;&lt;/a&gt;</textarea>
+        </div>
+        <div class="linkbtn">
+          <img src="./assets/buttons/floralchai-strawb.png" alt="Floralchai strawberry button" width="88" height="31">
+          <a class="linkbtn-action" href="./assets/buttons/floralchai-strawb.png" download="floralchai-strawb.png">Download</a>
+          <button type="button" class="linkbtn-action" data-copy="code-floralchai-strawb">Copy code</button>
+          <textarea id="code-floralchai-strawb" class="linkbtn-code" rows="3" readonly aria-label="Link code for Floralchai strawberry button">&lt;a href="https://floralchai.github.io/24/" target="_blank"&gt;&lt;img src="floralchai-strawb.png" alt="Floralchai" width="88" height="31"&gt;&lt;/a&gt;</textarea>
+        </div>
+        <span class="pink">✿</span>  <a class="blue" href="./cottage/buttons-links.html">(Other buttons)</a>
         <br>
         <span class="orange">✿</span> <a class="outlink" href="https://floralchai.nekoweb.org/not_found.html">Follow main site</a> 
-        <p>Note: Please do not hotlink and host the buttons to your own site</p>
-        <h4 class="header_three header_three-orange" style="margin-bottom: 10px; border-bottom: none; padding-left: 10px; border-left: 6px solid var(--color-brown);">Forum</h4>
+        <p>Note: Please do not hotlink. Download the button, host it on your own site, then paste the code.</p>
+        <h4 class="header_three header_three-orange" style="margin-bottom: 10px; border-bottom: none; padding-left: 10px; border-left: 6px solid var(--color-brown);">Forum & other links</h4>
         <a target="_blank" href="https://treefort.boards.net/">
           <img src="./assets/buttons/treefort.png" alt="button">
         </a>
@@ -267,5 +277,26 @@
       <button onclick="topFunction()" id="scrollbtn" title="Go to top">Scroll to top ⤴</button>
     </main>
     <script src="./assets/scripts/scrolltotop.js"></script>
+    <script>
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var box = document.getElementById(btn.dataset.copy);
+          function done(ok) {
+            btn.textContent = ok ? "Copied!" : "Press Ctrl+C";
+            setTimeout(function () { btn.textContent = "Copy code"; }, 2000);
+          }
+          function fallback() {
+            box.focus();
+            box.select();
+            done(document.execCommand("copy"));
+          }
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(box.value).then(function () { done(true); }, fallback);
+          } else {
+            fallback();
+          }
+        });
+      });
+    </script>
   </body>
 </html>

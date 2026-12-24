@@ -334,8 +334,13 @@ button {
 }
 button:hover {
     cursor: pointer;
-    scale: 1.2;
+    background-color: var(--color-blue);
 }
+.linkbtn { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 420px; margin-bottom: 14px; }
+.linkbtn-action { font: inherit; font-size: 0.85rem; line-height: 1.4; color: inherit; background: transparent; border: 1px dashed currentColor; border-radius: 6px; padding: 2px 10px; cursor: pointer; text-decoration: none; }
+.linkbtn-action:hover {background-color: var(--color-blue) !important; color: var(--color-white);}
+.linkbtn-code { width: 90%; box-sizing: border-box; font-family: "Inter", sans-serif; font-size: 0.65rem; resize: vertical; border: 1px dashed var(--color-brown);}
+
 .btn-link {
     height: 31px;
     width: 88px;
