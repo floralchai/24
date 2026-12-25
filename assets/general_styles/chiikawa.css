@@ -13,14 +13,14 @@
     src: url('../../chiikawas/HachiMaruPop-Regular.ttf');
 }
 body {
-    background-image: url("../../chiikawas/chiikawa-grass.png");
-    background-position: top right;
-    background-attachment: scroll;
-    color: var(--color-black);
-    scroll-behavior: smooth;
-    background-size: cover !important;
-
+background:
+  url("../graphics/fence-banner.png") repeat-x bottom right / 35%,
+  url("../graphics/flag-banner.png") repeat-x top right / 30%,
+  url("../../chiikawas/chiikawa-grass.png") repeat top / cover !important;
+  background-attachment: fixed !important;
+  color: var(--color-black);
 }
+
 .code-column {
     display: flex;
     flex-direction: column;

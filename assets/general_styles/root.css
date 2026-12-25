@@ -359,7 +359,13 @@ button:hover {
     margin-bottom: 1rem;
     margin-top: 1rem;
 }
-
+.flex-row-chiikawa {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    min-height: 0%;
+    margin: auto;
+    align-items: baseline;
+}
 .badge-box {
     background-color: seashell;
     max-width: 400px;
