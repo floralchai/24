@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/x-icon" href="./assets/graphics/sunflower.png">
+  <link rel="icon" type="image/x-icon" href="../assets/graphics/sunflower.png">
+  <link rel="stylesheet" href="../assets/general_styles/scrollbar.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <title>Floralchai ~ Gamelog</title>
+  <title>Gamelog</title>
   <style>
     @font-face {
       font-family: "SourceSerif4";
-      src: url("./assets/fonts/SourceSerif4.ttf") format("truetype");
+      src: url("../assets/fonts/SourceSerif4.ttf") format("truetype");
       font-display: swap;
     }
 
@@ -20,9 +21,9 @@
       --beige: #f3e6cf;
       --green: #dcedb0;
       --yellow: #fdeea6;
-      --purple: #dcc9ec;
+      --pink: #ffd6e3;
       --deep-green: #ADD548;
-      --deep-purple: #BB96D6;
+      --deep-pink: #f4a6c0;
       --deep-yellow: #FCD639;
     }
 
@@ -36,7 +37,7 @@
       padding: 1.5rem 1rem;
       color: var(--ink);
       font: 1.05rem/1.6 "SourceSerif4", "Source Serif 4", "Times New Roman", serif;
-      background-color: var(--green);
+      background-color: var(--pink);
       background-image: radial-gradient(#fff 1.5px, transparent 1.5px), radial-gradient(#fff 1.5px, transparent 1.5px);
       background-position: 0 0, 7.5px 7.5px;
       background-size: 15px 15px;
@@ -59,9 +60,9 @@
     .window,
     dialog {
       background: var(--cream);
-      border: 1.5px dashed var(--ink);
+      border: 2px dashed var(--ink);
       border-radius: 5px;
-      box-shadow: 0 0 0 6px var(--cream), 0 0 0 9px var(--deep-purple), 6px 6px 0 9px rgba(96, 78, 67, .2);
+      box-shadow: 0 0 0 6px var(--cream), 0 0 0 9px var(--deep-pink), 6px 6px 0 9px rgba(96, 78, 67, .2);
     }
 
     header.window {
@@ -101,15 +102,15 @@
       font: .65rem "Press Start 2P", monospace;
       background: var(--cream);
       border: 2px solid var(--ink);
-      border-radius: 10px;
+      border-radius: 5px;
       padding: .6rem .7rem;
-      box-shadow: 3px 3px 0 var(--deep-purple);
+      box-shadow: 3px 3px 0 var(--deep-pink);
     }
 
     .tabs button[aria-pressed="true"] {
       background: var(--yellow);
       transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 var(--deep-purple);
+      box-shadow: 1px 1px 0 var(--deep-pink);
     }
 
     h2 {
@@ -137,12 +138,12 @@
       padding: .6rem;
       background: var(--cream);
       border: 2px solid var(--ink);
-      border-radius: 10px;
+      border-radius: 5px;
       box-shadow: 5px 5px 0 var(--deep-green);
     }
 
     .old button.cart {
-      box-shadow: 5px 5px 0 var(--deep-purple);
+      box-shadow: 5px 5px 0 var(--deep-pink);
     }
 
     button.cart::before {
@@ -152,7 +153,7 @@
 
     button.cart:hover,
     button.cart:focus-visible {
-      background: var(--yellow);
+      background: var(--green);
       outline: 3px dotted var(--ink);
     }
 
@@ -168,7 +169,7 @@
       place-items: center;
       font-size: 2.2rem;
       border: 1px dotted #000;
-      border-radius: 10px;
+      border-radius: 5px;
       overflow: hidden;
     }
 
@@ -207,12 +208,12 @@
       font: .5rem "Press Start 2P", monospace;
       background: var(--green);
       border: 1px solid var(--ink);
-      border-radius: 10px;
+      border-radius: 5px;
       padding: .3rem .4rem;
     }
 
     .old .badge {
-      background: var(--purple);
+      background: var(--pink);
     }
 
     .old .cover {
@@ -266,8 +267,8 @@
       display: grid;
       grid-template-columns: auto 1fr;
       gap: .3rem 1rem;
-      border: 1px dashed var(--ink);
-      border-radius: 10px;
+      border: 2px dashed var(--ink);
+      border-radius: 5px;
       background: var(--yellow);
       padding: .7rem;
     }
@@ -284,7 +285,7 @@
 
     .say {
       border-left: 5px solid var(--ink);
-      background: var(--purple);
+      background: var(--pink);
       padding: .8rem;
       margin: 0;
     }
@@ -310,15 +311,15 @@
       background: var(--green);
     }
 
-    footer {
+    header {
       text-align: center;
-      margin: 2rem 0 1rem;
+      margin: 1rem 0 2rem;
     }
 
-    footer a {
+    header a {
       background: var(--cream);
       padding: .3rem .8rem;
-      border-radius: 10px;
+      border-radius: 5px;
     }
 
     [hidden] {
@@ -339,7 +340,7 @@
       margin-top: .5rem;
       padding: 3px;
       border: 2px solid var(--ink);
-      border-radius: 10px;
+      border-radius: 5px;
       background: var(--beige);
       box-shadow: inset 0 2px 4px rgba(96, 78, 67, .2);
     }
@@ -350,8 +351,8 @@
       overflow: hidden;
       height: 100%;
       width: 0;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #c5e384, #a8dcc0, var(--deep-purple));
+      border-radius: 5px;
+      background: repeating-linear-gradient(45deg, #ffb3cc 0 8px, #fff 8px 16px);
       box-shadow: inset 0 4px 0 rgba(255, 255, 255, .45);
       transition: width 1.2s ease-out;
     }
@@ -379,9 +380,9 @@
       height: 6rem;
       margin: 0 auto .3rem;
       object-fit: cover;
-      background: var(--purple);
+      background: var(--pink);
       border: 2px solid var(--ink);
-      border-radius: 10px;
+      border-radius: 5px;
       box-shadow: 4px 4px 0 var(--deep-green);
     }
 
@@ -397,7 +398,7 @@
     .awards li {
       background: var(--yellow);
       border: 2px solid var(--ink);
-      border-radius: 10px;
+      border-radius: 5px;
       padding: .6rem;
       text-align: center;
       line-height: 1.35;
@@ -450,6 +451,11 @@
 </head>
 <body>
   <main>
+    <header>
+      <a href="../index.html">◀ BACK HOME</a>
+      <a href="../flora/index.html">◀ BACK TO FLORA</a>
+    </header>
+
     <header class="window">
       <img class="avatar" src="../assets/graphics/meeeeeeee-2.png" alt="Flora, player icon">
       <h1>GAMELOG</h1>
@@ -465,61 +471,58 @@
       <button type="button" data-show="old" aria-pressed="false">RETIRED</button>
     </div>
     <div data-group="now"><h2>★ NOW PLAYING</h2><section class="shelf" id="now"></section></div>
-    <div data-group="old"><h2>☾ NO LONGER PLAYING</h2><section class="shelf old" id="old"></section></div>
+    <div data-group="old"><h2>☪︎ NO LONGER PLAYING</h2><section class="shelf old" id="old"></section></div>
 
     <h2>♛ ACHIEVEMENTS</h2>
     <ul class="awards" id="awards"></ul>
-
-    <footer><a href="../index.html">◀ BACK HOME</a></footer>
   </main>
-<a href=""
   <dialog id="log" aria-labelledby="log-title"></dialog>
 
   <script>
     /* ===== EDIT YOUR GAMES HERE =====
        rating : 0 to 5, halves allowed (4.5). 0 shows "not rated yet".
        feels  : your feelings, e.g. "I love the tiny animations!"
-       img    : path to an icon/poster, e.g. "./assets/media/bakery.png". Leave "" to use the emoji.
+       img    : path to an icon/poster, e.g. "../assets/media/bakery.png". Leave "" to use the emoji.
        log    : dated entries, e.g. [{ date: "25/12/2026", text: "Got a new outfit." }]           */
     const games = [
       { title: "Chiikawa Pocket", status: "now", emoji: "🌱", color: "#fcc5cc",
-        img: "../assets/media/game-chiikawapocket.jpg", pixel: true,
+        img: "../assets/media/game-chiikawapocket.jpg",
         genre: "Mobile collecting and raising game", by: "Applibot", id: "0799790043177176",
         about: "A pocket-sized mobile game set in the world of Chiikawa.",
-        rating: 0, feels: "", log: [] },
+        rating: 4.5, feels: "", log: [] },
       { title: "Bakery Story", status: "now", emoji: "🧁", color: "#fde8a8", img: "../assets/media/game-bakerystory.png",
         genre: "Shop sim", by: "TeamLava / Storm8", id: "floralchai",
         about: "Run your own bakery: bake treats, serve customers and decorate the shop.",
-        rating: 0, feels: "", log: [] },
-      { title: "Fashion Story", status: "now", emoji: "👗", color: "#e4d3f0", img: "../assets/media/game-fashionstory.png",
+        rating: 5, feels: "", log: [] },
+      { title: "Fashion Story", status: "now", emoji: "👗", color: "#fbd0e0", img: "../assets/media/game-fashionstory.png",
         genre: "Shop sim", by: "TeamLava / Storm8", id: "floralchai",
         about: "Run a boutique: stock clothes, sell them and decorate your store.",
-        rating: 0, feels: "", log: [] },
+        rating: 4.5, feels: "", log: [] },
       { title: "Love Curse: Find Your Soulmate", status: "now", emoji: "💘", color: "#f7b6c2", img: "../assets/media/game-lovecurse.jpg",
         genre: "Romance fantasy visual novel", by: "Xso (2025)",
         about: "A cursed heroine has to find her soulmate before time runs out. It has multiple endings.",
-        rating: 0, feels: "", log: [] },
+        rating: 4, feels: "", log: [] },
       { title: "A Little to the Left", status: "now", emoji: "🐈", color: "#cbe9ed", img: "../assets/media/game-alittletotheleft.png",
         genre: "Cozy tidying puzzle", by: "Max Inferno / Secret Mode (2022)",
         about: "Sort and arrange household things until they look just right. Some puzzles have more than one answer.",
-        rating: 0, feels: "", log: [] },
+        rating: 4.5, feels: "", log: [] },
       { title: "Peter Rabbit: Hidden World", status: "now", emoji: "🥕", color: "#d9ecaa", img: "../assets/media/game-peterrabbit.webp",
         genre: "Illustrated hidden object game", by: "Poppin Games",
         about: "Search storybook scenes for hidden items and grow your village.",
-        rating: 0, feels: "", log: [] },
+        rating: 4, feels: "", log: [] },
       { title: "Elsword", status: "old", emoji: "⚔️", color: "#f6c9a0", img: "../assets/media/game-elsword.png",
         genre: "2D action MMORPG", by: "KOG",
         about: "A side-scrolling online action game with anime-style characters and combo fighting.",
-        rating: 0, feels: "", log: [] },
+        rating: 3, feels: "", log: [] },
       { title: "Genshin Impact", status: "old", emoji: "🌠", color: "#c4d7f2", img: "../assets/media/game-genshinimpact.webp",
         genre: "Open-world action RPG", by: "HoYoverse (2020)",
         about: "Explore the world of Teyvat and build a party of characters with elemental powers.",
-        rating: 0, feels: "", log: [] },
+        rating: 3, feels: "", log: [] },
       { title: "Love Nikki", status: "old", emoji: "🎀", color: "#fbd5e5",
         img: "../assets/media/lovenikki.png",
         genre: "Dress-up visual novel", by: "Papergames (2015)",
         about: "Travel Miraland with Nikki and Momo, styling outfits along the way.",
-        link: "./flora/shrines/lovenikki.html", rating: 0,
+        link: "./shrines/lovenikki.html", rating: 2.5,
         feels: "My favorite character is Kimi. I quit for good, and I still have some pictures of my dresses in-game.",
         log: [
           { date: "24/11/2026", text: "I've come back too many times now and I think it's not worth it anymore. So, I quit for good." },
@@ -622,7 +625,7 @@
      ["Storyteller", "Share feelings on every game", games.every(g => g.feels)]]
       .forEach(([name, goal, done]) => {
         const li = make("li", done ? "" : "locked");
-        li.append(make("b", "", (done ? "🏆 " : "🔒 ") + name), make("span", "", goal));
+        li.append(make("b", "", (done ? "♛ " : "🔒︎ ") + name), make("span", "", goal));
         document.getElementById("awards").append(li);
       });
 
@@ -645,5 +648,6 @@
     });
     box.addEventListener("click", e => { if (e.target === box) box.close(); });
   </script>
+  <script src="../assets/scripts/scrolltotop.js"></script>
 </body>
 </html>
