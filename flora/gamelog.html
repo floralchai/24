@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="./assets/graphics/sunflower.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <title>Floralchai ~ Gamelog</title>
+  <style>
+    @font-face {
+      font-family: "SourceSerif4";
+      src: url("./assets/fonts/SourceSerif4.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    :root {
+      --ink: #604E43;
+      --cream: #fffefc;
+      --beige: #f3e6cf;
+      --green: #dcedb0;
+      --yellow: #fdeea6;
+      --purple: #dcc9ec;
+      --deep-green: #ADD548;
+      --deep-purple: #BB96D6;
+      --deep-yellow: #FCD639;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 1.5rem 1rem;
+      color: var(--ink);
+      font: 1.05rem/1.6 "SourceSerif4", "Source Serif 4", "Times New Roman", serif;
+      background-color: var(--green);
+      background-image: radial-gradient(#fff 1.5px, transparent 1.5px), radial-gradient(#fff 1.5px, transparent 1.5px);
+      background-position: 0 0, 7.5px 7.5px;
+      background-size: 15px 15px;
+      background-attachment: fixed;
+    }
+
+    main {
+      max-width: 44rem;
+      margin: 0 auto;
+    }
+
+    h1,
+    h2,
+    h3,
+    .pixel-font {
+      font-family: "Press Start 2P", monospace;
+      line-height: 1.6;
+    }
+
+    .window,
+    dialog {
+      background: var(--cream);
+      border: 1.5px dashed var(--ink);
+      border-radius: 5px;
+      box-shadow: 0 0 0 6px var(--cream), 0 0 0 9px var(--deep-purple), 6px 6px 0 9px rgba(96, 78, 67, .2);
+    }
+
+    header.window {
+      padding: 1rem;
+      text-align: center;
+      margin: 8px 8px 2rem;
+    }
+
+    h1 {
+      margin: .3rem 0;
+      font-size: clamp(1.3rem, 6vw, 2rem);
+      text-shadow: 3px 3px 0 var(--deep-yellow);
+    }
+
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .3rem 1.5rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin: 0 8px 1rem;
+    }
+
+    button {
+      font: inherit;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .tabs button,
+    .close {
+      font: .65rem "Press Start 2P", monospace;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: .6rem .7rem;
+      box-shadow: 3px 3px 0 var(--deep-purple);
+    }
+
+    .tabs button[aria-pressed="true"] {
+      background: var(--yellow);
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--deep-purple);
+    }
+
+    h2 {
+      color: var(--ink);
+      background: var(--beige);
+      border-left: 5px solid var(--ink);
+      font-size: .8rem;
+      padding: .5rem .7rem;
+      margin: 1.8rem 8px 1rem;
+    }
+
+    .shelf {
+      display: grid;
+      gap: .9rem;
+      margin: 0 8px;
+    }
+
+    button.cart {
+      display: grid;
+      grid-template-columns: auto 4.5rem 1fr;
+      align-items: center;
+      gap: .8rem;
+      width: 100%;
+      text-align: left;
+      padding: .6rem;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 5px 5px 0 var(--deep-green);
+    }
+
+    .old button.cart {
+      box-shadow: 5px 5px 0 var(--deep-purple);
+    }
+
+    button.cart::before {
+      content: "▶";
+      visibility: hidden;
+    }
+
+    button.cart:hover,
+    button.cart:focus-visible {
+      background: var(--yellow);
+      outline: 3px dotted var(--ink);
+    }
+
+    button.cart:hover::before,
+    button.cart:focus-visible::before {
+      visibility: visible;
+    }
+
+    .cover {
+      width: 4.5rem;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+      border: 1px dotted #000;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cover img.pixel {
+      width: 75%;
+      height: auto;
+      image-rendering: pixelated;
+    }
+
+    .info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .15rem;
+      min-width: 0;
+    }
+
+    .cart-title {
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .genre {
+      font-size: .95rem;
+      opacity: .75;
+    }
+
+    .badge {
+      font: .5rem "Press Start 2P", monospace;
+      background: var(--green);
+      border: 1px solid var(--ink);
+      border-radius: 10px;
+      padding: .3rem .4rem;
+    }
+
+    .old .badge {
+      background: var(--purple);
+    }
+
+    .old .cover {
+      filter: grayscale(.8);
+    }
+
+    .stars {
+      color: #c47a00;
+      letter-spacing: .1rem;
+    }
+
+    .stars.none {
+      color: #806d61;
+      letter-spacing: 0;
+      font-size: .95rem;
+    }
+
+    dialog {
+      color: var(--ink);
+      width: min(32rem, calc(100vw - 2.5rem));
+      max-height: 85vh;
+      padding: 1.2rem;
+    }
+
+    dialog::backdrop {
+      background: rgba(96, 78, 67, .55);
+    }
+
+    dialog .cover {
+      width: 7rem;
+      margin: 0 auto;
+      font-size: 3.2rem;
+    }
+
+    dialog h2 {
+      color: var(--ink);
+      text-align: center;
+      margin: 1rem 0 .3rem;
+    }
+
+    dialog h3 {
+      font-size: .7rem;
+      margin: 1.4rem 0 .6rem;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: .3rem 1rem;
+      border: 1px dashed var(--ink);
+      border-radius: 10px;
+      background: var(--yellow);
+      padding: .7rem;
+    }
+
+    dt {
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .say {
+      border-left: 5px solid var(--ink);
+      background: var(--purple);
+      padding: .8rem;
+      margin: 0;
+    }
+
+    .entry {
+      border-left: 4px dotted var(--deep-green);
+      padding-left: .8rem;
+      margin: 0 0 .8rem;
+    }
+
+    .entry b {
+      display: block;
+    }
+
+    a {
+      color: var(--ink);
+      text-underline-offset: 3px;
+    }
+
+    .close {
+      display: block;
+      margin: 1.2rem auto 0;
+      background: var(--green);
+    }
+
+    footer {
+      text-align: center;
+      margin: 2rem 0 1rem;
+    }
+
+    footer a {
+      background: var(--cream);
+      padding: .3rem .8rem;
+      border-radius: 10px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .level-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .3rem;
+      margin-top: .9rem;
+      font: .65rem "Press Start 2P", monospace;
+    }
+
+    .xp {
+      height: 22px;
+      margin-top: .5rem;
+      padding: 3px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: var(--beige);
+      box-shadow: inset 0 2px 4px rgba(96, 78, 67, .2);
+    }
+
+    .xp i {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+      width: 0;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #c5e384, #a8dcc0, var(--deep-purple));
+      box-shadow: inset 0 4px 0 rgba(255, 255, 255, .45);
+      transition: width 1.2s ease-out;
+    }
+
+    .xp i::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .65) 50%, transparent 65%);
+      transform: translateX(-100%);
+      animation: shine 2.8s ease-in-out infinite;
+    }
+
+    @keyframes shine {
+
+      60%,
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    .avatar {
+      display: block;
+      width: 6rem;
+      height: 6rem;
+      margin: 0 auto .3rem;
+      object-fit: cover;
+      background: var(--purple);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 4px 4px 0 var(--deep-green);
+    }
+
+    .awards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+      gap: .7rem;
+      margin: 0 8px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .awards li {
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: .6rem;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .awards li.locked {
+      background: var(--cream);
+      border-style: dashed;
+    }
+
+    .awards b {
+      display: block;
+    }
+
+    .gain {
+      font: .5rem "Press Start 2P", monospace;
+      margin-left: .5rem;
+    }
+
+    button.cart:active {
+      transform: translate(4px, 4px);
+      box-shadow: 1px 1px 0 var(--deep-green);
+    }
+
+    dialog[open] {
+      animation: pop .25s steps(5);
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(.6);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      dialog[open] {
+        animation: none;
+      }
+
+      .xp i {
+        transition: none;
+      }
+
+      .xp i::after {
+        animation: none;
+      }
+    }  
+</style>
+</head>
+<body>
+  <main>
+    <header class="window">
+      <img class="avatar" src="../assets/graphics/meeeeeeee-2.png" alt="Flora, player icon">
+      <h1>GAMELOG</h1>
+      <p class="hud"><span><b>PLAYER:</b> Flora</span><span><b>PLAYING:</b> <span id="count-now"></span></span><span><b>RETIRED:</b> <span id="count-old"></span></span></p>
+      <div class="level-row"><span id="level"></span><span id="xp-text"></span></div>
+      <div class="xp" id="xp" role="progressbar" aria-label="XP to next level" aria-valuemin="0"><i></i></div>
+      <p>♡ Select a save file ♡</p>
+    </header>
+
+    <div class="tabs" role="group" aria-label="Filter games">
+      <button type="button" data-show="all" aria-pressed="true">ALL</button>
+      <button type="button" data-show="now" aria-pressed="false">PLAYING</button>
+      <button type="button" data-show="old" aria-pressed="false">RETIRED</button>
+    </div>
+    <div data-group="now"><h2>★ NOW PLAYING</h2><section class="shelf" id="now"></section></div>
+    <div data-group="old"><h2>☾ NO LONGER PLAYING</h2><section class="shelf old" id="old"></section></div>
+
+    <h2>♛ ACHIEVEMENTS</h2>
+    <ul class="awards" id="awards"></ul>
+
+    <footer><a href="../index.html">◀ BACK HOME</a></footer>
+  </main>
+<a href=""
+  <dialog id="log" aria-labelledby="log-title"></dialog>
+
+  <script>
+    /* ===== EDIT YOUR GAMES HERE =====
+       rating : 0 to 5, halves allowed (4.5). 0 shows "not rated yet".
+       feels  : your feelings, e.g. "I love the tiny animations!"
+       img    : path to an icon/poster, e.g. "./assets/media/bakery.png". Leave "" to use the emoji.
+       log    : dated entries, e.g. [{ date: "25/12/2026", text: "Got a new outfit." }]           */
+    const games = [
+      { title: "Chiikawa Pocket", status: "now", emoji: "🌱", color: "#fcc5cc",
+        img: "../assets/media/game-chiikawapocket.jpg", pixel: true,
+        genre: "Mobile collecting and raising game", by: "Applibot", id: "0799790043177176",
+        about: "A pocket-sized mobile game set in the world of Chiikawa.",
+        rating: 0, feels: "", log: [] },
+      { title: "Bakery Story", status: "now", emoji: "🧁", color: "#fde8a8", img: "../assets/media/game-bakerystory.png",
+        genre: "Shop sim", by: "TeamLava / Storm8", id: "floralchai",
+        about: "Run your own bakery: bake treats, serve customers and decorate the shop.",
+        rating: 0, feels: "", log: [] },
+      { title: "Fashion Story", status: "now", emoji: "👗", color: "#e4d3f0", img: "../assets/media/game-fashionstory.png",
+        genre: "Shop sim", by: "TeamLava / Storm8", id: "floralchai",
+        about: "Run a boutique: stock clothes, sell them and decorate your store.",
+        rating: 0, feels: "", log: [] },
+      { title: "Love Curse: Find Your Soulmate", status: "now", emoji: "💘", color: "#f7b6c2", img: "../assets/media/game-lovecurse.jpg",
+        genre: "Romance fantasy visual novel", by: "Xso (2025)",
+        about: "A cursed heroine has to find her soulmate before time runs out. It has multiple endings.",
+        rating: 0, feels: "", log: [] },
+      { title: "A Little to the Left", status: "now", emoji: "🐈", color: "#cbe9ed", img: "../assets/media/game-alittletotheleft.png",
+        genre: "Cozy tidying puzzle", by: "Max Inferno / Secret Mode (2022)",
+        about: "Sort and arrange household things until they look just right. Some puzzles have more than one answer.",
+        rating: 0, feels: "", log: [] },
+      { title: "Peter Rabbit: Hidden World", status: "now", emoji: "🥕", color: "#d9ecaa", img: "../assets/media/game-peterrabbit.webp",
+        genre: "Illustrated hidden object game", by: "Poppin Games",
+        about: "Search storybook scenes for hidden items and grow your village.",
+        rating: 0, feels: "", log: [] },
+      { title: "Elsword", status: "old", emoji: "⚔️", color: "#f6c9a0", img: "../assets/media/game-elsword.png",
+        genre: "2D action MMORPG", by: "KOG",
+        about: "A side-scrolling online action game with anime-style characters and combo fighting.",
+        rating: 0, feels: "", log: [] },
+      { title: "Genshin Impact", status: "old", emoji: "🌠", color: "#c4d7f2", img: "../assets/media/game-genshinimpact.webp",
+        genre: "Open-world action RPG", by: "HoYoverse (2020)",
+        about: "Explore the world of Teyvat and build a party of characters with elemental powers.",
+        rating: 0, feels: "", log: [] },
+      { title: "Love Nikki", status: "old", emoji: "🎀", color: "#fbd5e5",
+        img: "../assets/media/lovenikki.png",
+        genre: "Dress-up visual novel", by: "Papergames (2015)",
+        about: "Travel Miraland with Nikki and Momo, styling outfits along the way.",
+        link: "./flora/shrines/lovenikki.html", rating: 0,
+        feels: "My favorite character is Kimi. I quit for good, and I still have some pictures of my dresses in-game.",
+        log: [
+          { date: "24/11/2026", text: "I've come back too many times now and I think it's not worth it anymore. So, I quit for good." },
+          { date: "23/1/2026", text: "Knowing this game is super p2w, I still buy 2 outfits that I love 😭" },
+          { date: "21/1/2026", text: "I have a lot of diaz and I'm saving them up for the next big events." }
+        ] }
+    ];
+
+    /* XP is earned from what you write in this log. Change the numbers if you like. */
+    const XP = { game: 100, rating: 50, feelings: 50, entry: 50, perLevel: 300 };
+    const xpFor = g => XP.game + (g.rating ? XP.rating : 0) + (g.feels ? XP.feelings : 0) + g.log.length * XP.entry;
+
+    const box = document.getElementById("log");
+    const make = (tag, cls, text) => {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (text) el.textContent = text;
+      return el;
+    };
+    function stars(n) {
+      if (!n) return make("span", "stars none", "☆☆☆☆☆ not rated yet");
+      const el = make("span", "stars", "★".repeat(Math.floor(n)) + (n % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(n)));
+      el.setAttribute("role", "img");
+      el.setAttribute("aria-label", n + " out of 5 stars");
+      return el;
+    }
+    function cover(g) {
+      const el = make("span", "cover");
+      el.style.background = g.color;
+      if (!g.img) { el.textContent = g.emoji; return el; }
+      const img = make("img", g.pixel ? "pixel" : "");
+      img.src = g.img;
+      img.alt = "";
+      img.onerror = () => { el.textContent = g.emoji; };
+      el.append(img);
+      return el;
+    }
+    function openLog(g) {
+      const h = make("h2", "", g.title);
+      h.id = "log-title";
+      const rating = make("div", "center");
+      rating.append(stars(g.rating));
+      const dl = make("dl");
+      [["Status", g.status === "now" ? "Now playing" : "No longer playing"], ["Genre", g.genre], ["Made by", g.by], ["My ID", g.id]]
+        .forEach(([k, v]) => { if (v) dl.append(make("dt", "", k), make("dd", "", v)); });
+      box.replaceChildren(cover(g), h, rating, dl,
+        make("p", "", g.about),
+        make("h3", "", "♡ MY FEELINGS"),
+        make("p", "say", g.feels || "Still writing this one ✎"));
+      if (g.log.length) {
+        box.append(make("h3", "", "✎ QUEST LOG"));
+        g.log.forEach(e => {
+          const d = make("div", "entry");
+          d.append(make("b", "", e.date), make("span", "", e.text));
+          box.append(d);
+        });
+      }
+      if (g.link) {
+        const a = make("a", "", "Visit my " + g.title + " shrine");
+        a.href = g.link;
+        const p = make("p", "center");
+        p.append(a);
+        box.append(p);
+      }
+      const close = make("button", "close", "Close ✕");
+      close.onclick = () => box.close();
+      box.append(close);
+      box.showModal();
+      box.scrollTop = 0;
+    }
+    games.forEach(g => {
+      const b = make("button", "cart");
+      b.type = "button";
+      b.setAttribute("aria-haspopup", "dialog");
+      const info = make("span", "info");
+      info.append(make("span", "cart-title", g.title), make("span", "genre", g.genre), stars(g.rating),
+        make("span", "badge", g.status === "now" ? "PLAYING" : "RETIRED"));
+      info.lastChild.after(make("span", "gain", "+" + xpFor(g) + " XP"));
+      b.append(cover(g), info);
+      b.onclick = () => openLog(g);
+      document.getElementById(g.status).append(b);
+    });
+    ["now", "old"].forEach(s => {
+      document.getElementById("count-" + s).textContent = games.filter(g => g.status === s).length;
+    });
+    const total = games.reduce((sum, g) => sum + xpFor(g), 0);
+    const now = total % XP.perLevel;
+    document.getElementById("level").textContent = "LV. " + (Math.floor(total / XP.perLevel) + 1);
+    document.getElementById("xp-text").textContent = now + " / " + XP.perLevel + " XP";
+    const bar = document.getElementById("xp");
+    bar.setAttribute("aria-valuemax", XP.perLevel);
+    bar.setAttribute("aria-valuenow", now);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      bar.firstElementChild.style.width = now / XP.perLevel * 100 + "%";
+    }));
+
+    [["Collector", "Log 5 games", games.length >= 5],
+     ["Diarist", "Write a quest log entry", games.some(g => g.log.length)],
+     ["Critic", "Rate every game", games.every(g => g.rating)],
+     ["Storyteller", "Share feelings on every game", games.every(g => g.feels)]]
+      .forEach(([name, goal, done]) => {
+        const li = make("li", done ? "" : "locked");
+        li.append(make("b", "", (done ? "🏆 " : "🔒 ") + name), make("span", "", goal));
+        document.getElementById("awards").append(li);
+      });
+
+    /* Arrow keys move the cursor between save files */
+    document.addEventListener("keydown", e => {
+      if (box.open || (e.key !== "ArrowDown" && e.key !== "ArrowUp")) return;
+      const slots = [...document.querySelectorAll(".cart")].filter(c => c.offsetParent);
+      const i = slots.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      slots[(i + (e.key === "ArrowDown" ? 1 : -1) + slots.length) % slots.length].focus();
+    });
+
+    const tabs = document.querySelectorAll("[data-show]");
+    tabs.forEach(t => t.onclick = () => {
+      tabs.forEach(x => x.setAttribute("aria-pressed", x === t));
+      document.querySelectorAll("[data-group]").forEach(el => {
+        el.hidden = t.dataset.show !== "all" && el.dataset.group !== t.dataset.show;
+      });
+    });
+    box.addEventListener("click", e => { if (e.target === box) box.close(); });
+  </script>
+</body>
+</html>
