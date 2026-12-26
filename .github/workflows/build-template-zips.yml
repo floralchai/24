@@ -1,0 +1,50 @@
+name: Build template zips
+
+# Rebuilds fauna/template/downloads whenever a template, or a file it may use, changes on main
+on:
+  push:
+    branches: [main]
+    paths:
+      - "fauna/template/*.html"
+      - "fauna/template/misc/**"
+      - "fauna/template/build-downloads.py"
+      - "assets/graphics/**"
+      - "assets/fonts/**"
+      - ".github/workflows/build-template-zips.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit the new zips
+  pages: write # ask GitHub Pages to republish
+
+concurrency:
+  group: build-template-zips
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Build zips
+        run: python3 fauna/template/build-downloads.py
+
+      - name: Commit and republish if any zip changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add fauna/template/downloads
+          if git diff --cached --quiet; then
+            echo "Zips are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild template zips"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # commits made by an Action don't republish the site by themselves
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
