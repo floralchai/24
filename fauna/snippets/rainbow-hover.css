@@ -1,0 +1,24 @@
+/* rainbow hover links: add class="rainbow" to any link */
+a.rainbow {
+  /* top layer: the pastel rainbow, starts with no width
+     bottom layer: the normal link color */
+  background:
+    linear-gradient(90deg, #ff9bb3, #ffb590, #f2d16b, #94d8a8, #8fc8f2, #c5a8f0)
+      center / 0% 100% no-repeat,
+    linear-gradient(currentColor, currentColor);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.8s ease-out;
+}
+
+a.rainbow:hover,
+a.rainbow:focus-visible {
+  /* the rainbow spreads from the middle outwards */
+  background-size: 100% 100%, auto;
+  text-decoration-color: #c5a8f0;
+  /* soft outline so the pastels stay readable on light colors */
+  filter: drop-shadow(0 1px 0 rgba(96, 78, 67, 0.55));
+}
