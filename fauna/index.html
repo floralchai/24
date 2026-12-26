@@ -32,62 +32,57 @@
       <br>
       <hr class="sunflower-line">
 
-    <!-----------THOUGHTS LU 05/09/25----------->
-    <h2 class="align-center">Thoughts <span class="heart">❤︎</span> Dump</h2>
-     <details class="align-center">
-        <summary class="">Recent thoughts?</summary>
-        <ol class="thought">
-            <li>Craving for foods, sometimes..</li>
-            <li>Constantly in mood swings</li>
-            <li>Sleeping is superior and you should sleep too</li>
-            <li>Man.. just hiatus on site updating already!</li>
-            <li>Head empty again.. :"&gt;</li>
-        </ol>
-     </details>
-     <details class="align-center">
-        <summary class="">What are you currently doing?</summary>
-        <div id="statuscafe"><div id="statuscafe-username"></div><div id="statuscafe-content"></div></div><script src="https://web.archive.org/web/20251202134942js_/https://status.cafe/current-status.js?name=flora_2401" defer></script>
-     </details>
-
-    <!-----------CONTENT----------->
-    <h2>Blog <span class="green">★</span></h2>
-    <div class="entries">
-    <!--
-        <section class="entry">
-            <div class="title"><a href="./journal/28-08-25.html">TITLE</a></div>
-            <div>Date: 00-00-25 <span class="pink">✷</span> DD-MM-YY</div>
+    <!-----------TEMPLATES----------->
+    <h2>Templates <span class="orange">★</span></h2>
+    <p class="align-center">Each download is a zip with the page and its images. Unzip it, then open index.html.</p>
+    <div class="templates">
+        <section class="template-card">
+            <h3>Strawberry homepage</h3>
+            <div class="template-thumb">
+                <iframe src="./template/strawberry.html" title="Strawberry homepage preview" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+            </div>
+            <div class="template-actions">
+                <a href="./template/strawberry.html" target="_blank" rel="noopener">preview</a>
+                <a href="./template/downloads/strawberry.zip" download>download</a>
+            </div>
         </section>
-    -->
-        <section class="entry">
-            <div class="title"><a href="./journal/10-11-2025.html">Answering MOUSEcky's 100 webmaster questions</a></div>
-            <div>Date: 10-11-25 <span class="pink">✷</span> DD-MM-YY</div>
+        <section class="template-card">
+            <h3>Pink tabbed about</h3>
+            <div class="template-thumb">
+                <iframe src="./template/about-pink.html" title="Pink tabbed about preview" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+            </div>
+            <div class="template-actions">
+                <a href="./template/about-pink.html" target="_blank" rel="noopener">preview</a>
+                <a href="./template/downloads/about-pink.zip" download>download</a>
+            </div>
         </section>
-        <section class="entry">
-            <div class="title"><a href="./journal/18-10-25.html">Life update and logs from the end of Sep to October</a></div>
-            <div>Date: 18-10-25 <span class="pink">✷</span> DD-MM-YY</div>
+        <section class="template-card">
+            <h3>Cozy about me</h3>
+            <div class="template-thumb">
+                <iframe src="./template/about-page.html" title="Cozy about me preview" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+            </div>
+            <div class="template-actions">
+                <a href="./template/about-page.html" target="_blank" rel="noopener">preview</a>
+                <a href="./template/downloads/about-page.zip" download>download</a>
+            </div>
         </section>
-        <section class="entry">
-            <div class="title"><a href="./journal/04-09-25.html">Noon sleep AKA siesta is not working for me</a></div>
-            <div class="date">Date: 04-09-25 <span class="pink">✷</span> DD-MM-YY</div>
-        </section>
-        <section class="entry">
-            <div class="title"><a href="./journal/28-08-25.html">My love for childhood nostalgia</a></div>
-            <div class="date">Date: 28-08-25 <span class="pink">✷</span> DD-MM-YY</div>
-        </section>
-    </div>
-    <h2><span class="blue">★</span> Articles</h2>
-    <div class="entries">
-    <!--
-        <section class="entry">
-            <div class="title"><a href="./journal/28-08-25.html">My love for childhood nostalgia</a></div>
-            <div>Date: 28-08-25 <span class="pink">✷</span> DD-MM-YY</div>
-        </section>
-    -->
-        <section class="entry">
-            <div class="title"><a href="./articles/27-08-25.html">Footer CSS customization tutorial</a></div>
-            <div class="date">Date: 27-08-25 <span class="pink">✷</span> DD-MM-YY</div>
+        <section class="template-card">
+            <h3>Blue about me</h3>
+            <div class="template-thumb">
+                <iframe src="./template/about-blue.html" title="Blue about me preview" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+            </div>
+            <div class="template-actions">
+                <a href="./template/about-blue.html" target="_blank" rel="noopener">preview</a>
+                <a href="./template/downloads/about-blue.zip" download>download</a>
+            </div>
         </section>
     </div>
+    <script>
+      // shrink each full-size page to fit its card
+      const fit = new ResizeObserver(items => items.forEach(({ target }) =>
+        target.style.setProperty('--scale', target.clientWidth / 900)));
+      document.querySelectorAll('.template-thumb').forEach(t => fit.observe(t));
+    </script>
     <hr class="dashed">
       <footer class="align-right">
         <span class="orange">✷</span> 2022-2026 <span class="green">★</span> Flora, <a href="./credits.html">credentials</a>

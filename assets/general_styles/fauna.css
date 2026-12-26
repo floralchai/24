@@ -71,3 +71,54 @@ details[open] summary::marker {
     flex-direction: column;
   }
 }
+.templates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+.template-card {
+  border: 3px solid var(--color-orange);
+  border-radius: 8px;
+  padding: 0.5rem;
+  text-align: center;
+  min-width: 0;
+}
+.template-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+.template-thumb {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px dotted var(--color-orange);
+}
+.template-thumb iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 900px;
+  height: 675px;
+  border: 0;
+  transform: scale(var(--scale, 0.3));
+  transform-origin: top left;
+  pointer-events: none;
+}
+.template-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+.template-actions a {
+  color: darkorange;
+  border: 1px solid darkorange;
+  border-radius: 5px;
+  padding: 2px 12px;
+  text-decoration: none;
+}
+.template-actions a:hover {
+  color: var(--color-white);
+  background-color: darkorange;
+}
