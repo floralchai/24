@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="../../assets/graphics/c02-icon-strawberry.gif">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hello world!</title>
+<style>
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFElEQVQIW2M4fPz0////GYAYyAIASnoKpV3w4kgAAAAASUVORK5CYII=");
+  image-rendering: pixelated;
+  -webkit-filter: grayscale(100%);
+  -moz-filter: grayscale(100%);
+  -ms-filter: grayscale(100%);
+  -o-filter: grayscale(100%);
+  filter: grayscale(100%);
+}
+
+::-webkit-scrollbar-track:active {
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVQIW2No6+pjgAAgCwAWogM9VKrgGQAAAABJRU5ErkJggg==");
+  -webkit-filter: grayscale(100%);
+  -moz-filter: grayscale(100%);
+  -ms-filter: grayscale(100%);
+  -o-filter: grayscale(100%);
+  filter: grayscale(100%);
+}
+
+::-webkit-scrollbar-thumb {
+  border-top: 1px solid #cccccc;
+  border-left: 1px solid #cccccc;
+  border-right: 1px solid black;
+  border-bottom: 1px solid black;
+  box-shadow: inset 1px 1px 0 0 white, inset -1px -1px 0 0 #868a8e;
+  width: 16px;
+  height: 16px;
+  background-color: #cccccc;
+  z-index: 1;
+}
+
+::-webkit-scrollbar-corner {
+  background-color: #cccccc;
+}
+
+::-webkit-resizer {
+  width: 16px;
+  height: 16px;
+  background-color: #cccccc;
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAN0lEQVR4Ae3MgQUAMBRDwU5fFF05lb/CARTBw2Ulof0DxPtcwp3hNuEYnjbcEW4TjuFpwx3h9gMWGgZ2Y/PT2gAAAABJRU5ErkJggg==");
+  background-position: bottom right;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-button {
+  border-top: 1px solid #cccccc;
+  border-left: 1px solid #cccccc;
+  border-right: 1px solid black;
+  border-bottom: 1px solid black;
+  box-shadow: inset 1px 1px 0 0 white, inset -1px -1px 0 0 #868a8e;
+  display: block;
+  width: 16px;
+  height: 16px;
+  background-color: #cccccc;
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  background-position: center center;
+}
+
+::-webkit-scrollbar-button:active,
+.scroll::-webkit-scrollbar-button:active {
+  background-position: 2px 2px;
+}
+
+::-webkit-scrollbar-button:horizontal:decrement,
+.scroll::-webkit-scrollbar-button:horizontal:decrement {
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAQAAAD8fJRsAAAAHklEQVQY02NgoBT8xyX8H5fwf1zCpOjAYwceV1EEAAO2D/HsQ4vsAAAAAElFTkSuQmCC");
+}
+
+::-webkit-scrollbar-button:horizontal:increment,
+::-webkit-scrollbar-button:horizontal:increment {
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAQAAAD8fJRsAAAAHUlEQVQY02NgIB/8xy3xH7fEf9wS/0nUQZqrKAYAK44P8ZRmzLQAAAAASUVORK5CYII=");
+}
+
+::-webkit-scrollbar-button:vertical:decrement,
+::-webkit-scrollbar-button:vertical:decrement {
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAGklEQVR4AWMYxuA/SYphmETFhDX9x4mHGQAAcL4P8dQiMq8AAAAASUVORK5CYII=");
+}
+
+::-webkit-scrollbar-button:vertical:increment,
+::-webkit-scrollbar-button:vertical:increment {
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAQAAAD8fJRsAAAAF0lEQVQY02NgoBf4jwJxSOHQhcNAOgMAWWAP8Rv2U3UAAAAASUVORK5CYII=");
+}
+
+::-webkit-scrollbar-button:horizontal:increment:start,
+.scroll::-webkit-scrollbar-button:horizontal:increment:start {
+  display: none;
+}
+
+::-webkit-scrollbar-button:horizontal:decrement:end,
+.scroll::-webkit-scrollbar-button:horizontal:decrement:end {
+  display: none;
+}
+
+::-webkit-scrollbar-button:vertical:increment:start,
+::-webkit-scrollbar-button:vertical:increment:start {
+  display: none;
+}
+
+::-webkit-scrollbar-button:vertical:decrement:end,
+::-webkit-scrollbar-button:vertical:decrement:end {
+  display: none;
+}
+
+::-webkit-scrollbar-button:active,
+::-webkit-scrollbar-button:active {
+  border-top: 1px solid #868a8e;
+  border-left: 1px solid #868a8e;
+  border-bottom: 1px solid #868a8e;
+  border-right: 1px solid #868a8e;
+  box-shadow: none;
+}
+* {
+  cursor: url("../../assets/graphics/nat997.cur"), auto !important;
+}
+
+@font-face {
+  font-family: Cherry Bomb;
+  src: url("../../assets/fonts/CherryBomb.ttf");
+}
+body {
+  background-image: url("../../assets/graphics/kabe-check47.gif");
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 16px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 750px;
+  display: block;
+  text-align: left;
+}
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+@-webkit-keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  margin-top: 5px;
+  padding: 10px;
+  border: 1px dotted red;
+  background-image: url("../../assets/graphics/dotted-bg.gif");
+}
+.marquee:hover .marquee__item {
+  -webkit-animation-play-state: paused;
+  animation-play-state: paused;
+}
+.marquee__item img:hover {
+  opacity: 0.6;
+}
+.marquee__item {
+  display: inline-block;
+  -webkit-animation: scroll 10s linear infinite;
+  animation: marquee 10s linear infinite;
+}
+
+h1 {
+  font-family: Cherry Bomb;
+  color: red;
+  filter: drop-shadow(0px 0px 1px white) drop-shadow(0px 0px 0px white)
+    drop-shadow(0px 0px 1px white) drop-shadow(0px 0px 0px white)
+    drop-shadow(0px 0px 1px white) drop-shadow(0px 0px 1px white)
+    drop-shadow(0px 1px 0px #00000032);
+  padding-bottom: 10px;
+}
+h3 {
+  font-family: "Times New Roman", Times, serif;
+  font-weight: bold;
+  color: red;
+  margin-block: 0;
+}
+hr {
+  border-top: 1px dotted red;
+  margin-top: -15px;
+}
+#strawb {
+  border: 1px dotted red;
+  background: url("../../assets/graphics/cats.jpg");
+  height: 350px;
+  width: 550px;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.strawberry:hover {
+  filter: drop-shadow(0px 0px 1px white) drop-shadow(0px 0px 0px white)
+    drop-shadow(0px 0px 1px white) drop-shadow(0px 0px 0px white)
+    drop-shadow(0px 0px 1px white) drop-shadow(0px 0px 1px white)
+    drop-shadow(0px 1px 0px red);
+}
+.strawberry {
+  float: left;
+  margin-right: 10px;
+  z-index: 999;
+  position: relative;
+  height: 680px;
+}
+.flex-column {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+.content {
+  float: right;
+}
+.nav {
+  float: left;
+}
+.content .nav {
+  display: flex;
+  flex-direction: column;
+}
+.button {
+  background-color: white;
+  color: red;
+  padding: 5px 15px;
+  font-size: 18px;
+  margin-bottom: 8px;
+  width: 150px;
+  height: 40px;
+  text-align: center;
+  border: 1px dashed red;
+  border-radius: 5px;
+}
+.button:hover {
+  background-color: red;
+  color: white;
+  border: 1px dashed black;
+}
+.updates {
+  border: 1px dotted red;
+  margin: 10px;
+  height: 50px;
+  overflow-y: auto;
+  background-image: url("../../assets/graphics/grid-pink.png");
+  padding-left: 10px;
+}
+a {
+  color: red;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline dotted red;
+}
+#statuscafe {
+  padding: 0.5em;
+  background-color: white;
+  border: 1px dashed red;
+  height: 165px;
+  overflow: auto;
+}
+#statuscafe-username {
+  margin-bottom: 0.5em;
+  color: red;
+}
+#statuscafe-username a {
+  color: black;
+  text-decoration: none;
+}
+#statuscafe-username a:hover {
+  color: red;
+  text-decoration: underline dotted red;
+}
+#statuscafe-content {
+  margin: 0 1em 0.5em 1em;
+}
+</style>
+</head>
+<body>
+        <img class="strawberry hoverable" src="../../assets/graphics/strawberry-hangerlong.gif">
+        <h1>tsukinio <img width="35" src="../../assets/graphics/strawberry_1f353.png"> my humble abode</h1>
+        <hr>
+        <div class="flex-column">
+        <div class="nav hoverable">
+            <button onclick="location.href = '#';" class="button">sitemap</button>
+            <button onclick="location.href = '#';" class="button">about</button>
+            <button onclick="location.href = '#';" class="button">links</button>
+            <button onclick="location.href = '#';" class="button">gallery</button>
+            <button onclick="location.href = '#';" class="button">blog</button>
+            <button onclick="location.href = '#';" class="button">quotes</button>
+            <button onclick="location.href = '#';" class="button">guestbook</button>
+            <div id="statuscafe"><div id="statuscafe-username"></div><div id="statuscafe-content"></div></div><script src="https://web.archive.org/web/20241114194307js_/https://status.cafe/current-status.js?name=tsukinio" defer></script>
+        </div>
+        <div class="content">
+        <p><b style="color: red; font-weight: bold;"> ♡  ♡  ♡ </b> ⎯ current theme: strawberry and pink color<br><br> + welcome to <b style="color: red;">tsukinio.dorothea.us</b>!! this is where i archive many things in the internet!!
+        <br> + tsukinio, which is my name and ofc my site!! i named it like that because it have a familiar vibe to me without the need to branding my site! having the time away from social media and to connect with others! <img src="https://web.archive.org/web/20241114194307im_/https://tsukinio.dorothea.us/resources/hello-kitty.gif"></p>
+        <div id="strawb" class="hoverable">
+            <h3><img src="https://web.archive.org/web/20241114194307im_/https://tsukinio.dorothea.us/resources/alert.gif"> site updates</h3>
+            <div class="updates">
+            <b>♡ nov 05th</b> - tweaking the index + add more buttons to <a href="/web/20241114194307/https://tsukinio.dorothea.us/links.html">links</a> page<br>
+            <b>♡ oct 08th</b> - new <a href="#">sitemap</a> page released!!<br>
+            <b>♡ aug 24th</b> - new <a href="#">gallery</a> page released!!<br>
+            <b>♡ aug 23rd</b> - added <a href="#">guestbook.html</a> and new blog post<br>
+            <b>♡ aug 22th</b> - <a href="#">blog</a> released! i also added old posts there<br>
+            <b>♡ aug 20th</b> - new <a href="#">404.html</a> page!! and <a href="#">links.html</a> page!<br>
+            <b>♡ aug 19th</b> - site being published and created!! + <a href="#">about.html</a> page created
+            </div>
+        </div>
+    </div>
+    </div>
+    <div class="marquee">
+        <div class="marquee__item">
+          <img src="https://web.archive.org/web/20241114194307im_/https://tsukinio.dorothea.us/stamps/emu.png">
+          <img src="https://web.archive.org/web/20241114194307im_/https://tsukinio.dorothea.us/stamps/bunny.png">
+          <img src="https://web.archive.org/web/20241114194307im_/https://tsukinio.dorothea.us/stamps/teto.png">
+          <img src="https://web.archive.org/web/20241114194307im_/https://tsukinio.dorothea.us/stamps/teto2.gif">
+          <img src="https://web.archive.org/web/20241114194307im_/https://tsukinio.dorothea.us/stamps/siinamota.png">
+          <img src="https://web.archive.org/web/20241114194307im_/https://tsukinio.dorothea.us/stamps/siinamota2.png">
+        </div>
+        <div class="marquee__item" aria-hidden="true">
+          <img src="https://web.archive.org/web/20241114194307im_/https://tsukinio.dorothea.us/stamps/emu.png">
+          <img src="https://web.archive.org/web/20241114194307im_/https://tsukinio.dorothea.us/stamps/bunny.png">
+          <img src="https://web.archive.org/web/20241114194307im_/https://tsukinio.dorothea.us/stamps/teto.png">
+          <img src="https://web.archive.org/web/20241114194307im_/https://tsukinio.dorothea.us/stamps/teto2.gif">
+          <img src="https://web.archive.org/web/20241114194307im_/https://tsukinio.dorothea.us/stamps/siinamota.png">
+          <img src="https://web.archive.org/web/20241114194307im_/https://tsukinio.dorothea.us/stamps/siinamota2.png">
+        </div>  
+      </div>
+    </body>
+</html>

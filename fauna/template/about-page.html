@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="../../assets/graphics/c02-icon-strawberry.gif">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <title>about me!</title>
+<style>
+    * {cursor: url("../../assets/graphics/nat997.cur"), auto !important;}
+    body {
+        background: url("../../assets/graphics/bg-sim11.gif");
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        font-size: 16px;
+        margin-left: auto;
+        margin-right: auto;
+        width: 700px;
+        display: block;
+        margin-top: 20px;
+        color: rgb(124, 92, 51);
+    }
+    .grid-column {
+        display: grid;
+        grid-template-columns: auto 30%;
+        grid-template-rows: auto auto;
+        padding: 5px;
+        border-radius: 3px;
+        background-color: white;
+        border: 1px dashed #ffb1d3d9;
+        box-shadow: white 0 0 0 10px, rgb(124, 92, 51) 0 1px 3px 10px, #ffcee3d9 0 1px 3px 10px;
+    }
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+        background-image: url("../../assets/graphics/scroll-thumb.png");
+        border-top: 1px solid #D4D0C8;
+        border-bottom: 1px solid #808080;
+    }
+    ::-webkit-scrollbar-track {
+        background-image: url("../../assets/graphics/scroll-track.png");
+    }
+    ::-webkit-scrollbar-button:vertical:decrement {
+        background-image: url("../../assets/graphics/decrement.png");
+        width: 15px; height: 15px;
+    }
+    ::-webkit-scrollbar-button:vertical:increment {
+        background-image: url("../../assets/graphics/increment.png");
+        width: 15px; height: 15px;
+    }
+    .speech {
+        background-color: #fff;
+        padding: 5px;
+        border-radius: 5px;
+        min-height: fit-content;
+        width: 400px;
+        filter: drop-shadow(1px 2px 1px #ffd1e5d9) drop-shadow(0 0 2px #999);
+        margin: 10px;
+   }
+   .speech.right::after {
+        right: -18px; 
+        top: calc(50% - 18px);
+        border-left-color: #fff;
+        border-right: 0;
+        border-top: 0;
+  }
+   .speech::after {
+        position: absolute;
+        display: block;
+        width: 0;
+        content: "";
+        border: 25px solid transparent;
+   }
+    .name {
+        grid-column: 1 / span 2;
+    }
+    .profile {
+        grid-column: 2;
+        grid-row: 2 / span 2;
+        min-width: 0;
+        overflow: auto;
+    }
+    .info {
+        grid-column: 1;
+        grid-row: 2 / span 2;
+        min-width: 0;
+        overflow: auto;
+        padding: 5px;
+    }
+    .more {
+        border: 1px dashed rgb(124, 92, 51);
+        height: 150px;
+        padding: 5px;
+        background: url("../../assets/graphics/bg-sim12.gif");
+        overflow-y: auto;
+        width: 400px;
+        margin: 10px;
+    }
+    h1 {
+        color: white;
+        -webkit-text-stroke: 1px rgb(124, 92, 51);
+        font-weight: bolder;
+        color: rgb(255, 218, 229);
+    }
+    #icon {
+        width: 160px;
+        height: 140px;
+    }
+    .border {
+        background: url("../../assets/graphics/bg-sim12.gif");
+        padding: 10px;
+        width: 162px;
+        height: 152px;
+    }
+    a {
+        color: brown;
+        text-decoration: none;
+    }
+    a:hover {
+        text-decoration: underline dotted brown;
+    }
+    #nav {
+        float: right;
+    }
+</style>
+</head>
+<body>
+    <div class="grid-column">
+        <div class="name">
+        <p id="nav"><a href="#">back home?</a> | <a href="#">navigation</a></p>
+        <h1>EMO ♡ TSU</h1>
+        <p>18, she/they, bday is on 24th january</p>
+    </div>
+    <div class="profile">
+    <div class="border">
+        <img style="border:1px dotted brown;" width="160" height="150" src="../../assets/graphics/icon1.jpg">
+        <div id="icon"></div>
+    </div>
+        <h3>find me on</h3>
+        <img src="../../assets/graphics/mini-star.gif"> <a href="#">letterboxd</a><br>
+        <img src="../../assets/graphics/mini-star.gif"> <a href="#">my anime list</a><br>
+        <img src="../../assets/graphics/mini-star.gif"> <a href="#">dreamwidth</a>
+    </div>
+    <div class="info">
+        <div class="speech right">
+        <img src="../../assets/graphics/mini-star.gif"> hello welcome to my about me page. i learned to code since 2022 and starting to improve my skills on html and css since the begin of 2023
+        <br><img src="../../assets/graphics/mini-star.gif"> i mostly use my site to host images, blogging, and share various stuff + receiving lovely comments from others | hint: refresh for a surprise</div>
+        <div class="more">
+        <p>i am currently studying for my college entrance exam, specifically i am still at high school
+            <br><br>i like manga, anime and games specifically any genre of manga and anime, game as mmo, adventure, dress up, anime genre
+            <br><br>as i active at a chat with friends, i usually being honest about myself and also sometimes sarcastic, i can be friendly and nice but sometimes getting annoyed
+            <br><br>i don't have much things to say, if you know me well, you are my best friends or if you haven't knew me you will eventually get to know me better 
+        </p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

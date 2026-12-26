@@ -13,8 +13,8 @@ body::before {
 }
 hr.sunflower-line {
   border: none;
-  height: 39px; 
-  background-image: url('../graphics/sunflower-line.gif'); 
+  height: 25px; 
+  background-image: url('../graphics/divider-orange.gif'); 
   background-repeat: no-repeat; 
   background-position: center;
   background-size: contain;

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>about emo</title>
+  <style>
+   @font-face {
+    font-family: 'lovely';
+    src: url("../../assets/fonts/LovelyValentine.ttf");
+   }
+
+   body {
+    margin-right: auto;
+    margin-left: auto;
+    width: 850px;
+    padding: 0;
+    font-family: MS Mincho, sans-serif;
+    font-size: 12.5px;
+    background: url("../../assets/graphics/bgmb2.gif");
+    image-rendering: pixelated;
+   }
+
+   .backimage {
+    background-image: url('../../assets/graphics/A-M3.gif');
+    background-repeat: no-repeat;
+    width: 310px;
+    height: 120px;
+    order: 2;
+   }
+
+   h1 {
+    font-weight: bold;
+    text-shadow: -1px 0 #3b1b28, 0 1px #3b1b28, 1px 0 #3b1b28, 0 -1px #3b1b28;
+    color: white;
+    font-family: lovely;
+    font-size: 2.5em;
+   }
+
+   header h1 {
+    position: relative;
+    top: 20%;
+    text-align: center;
+    order: 1;
+    flex: 1 0 auto;
+    font-size: 3.2em;
+   }
+
+   .container {
+    width: 600px;
+    margin: 0 auto;
+    text-align: left;
+    margin-top: 5%;
+    display: grid; 
+    grid-template-columns: 1fr 1fr 1fr; 
+    grid-template-rows: 1fr 1fr 1fr 1fr; 
+    gap: 10px; 
+    grid-template-areas: 
+      "profile profile ."
+      ". about about"
+      "socials socials ."
+      ". misc misc";   
+   }
+
+   .speech {
+    background-color: #fff;
+    padding: 5px;
+    border-radius: 5px;
+    min-height: fit-content;
+    width: 200px;
+    filter: drop-shadow(1px 2px 1px black) drop-shadow(0 0 2px #999);
+   }
+
+   .speech.left::after {
+    left: -7px;
+    top: calc(50% - 15px);
+    border-right-color: #fff;
+    border-left: 0;
+   }
+   .speech.right::after {
+    right: -7px; 
+    top: calc(50% - 15px);
+    border-left-color: #fff;
+    border-right: 0;
+  }
+  
+   .speech::after {
+    position: absolute;
+    display: block;
+    width: 0;
+    content: "";
+    border: 8px solid transparent;
+   }
+
+   .icon {
+    border: 1px dotted black;
+    padding: 2px;
+    width: 100px;
+    background-color: #e4f3ff;
+   }
+   img:hover {
+    opacity: 0.5;
+    scale: 0.9;
+  }
+  a {
+    color: darkblue;
+    text-shadow: -1px 0 #fff, 0 1px #fff, 1px 0 #fff, 0 -1px #fff;
+  }
+  a:hover {
+    font-weight: bold;
+    text-decoration: none;
+  }
+   .profile, .about, .socials, .misc {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+   }
+   .profile {
+    grid-area: profile;
+   }
+
+   .about {
+    grid-area: about;
+   }
+
+   .socials {
+    grid-area: socials;
+   }
+
+   .misc {
+    grid-area: misc;
+   }
+  </style>
+ </head>
+ <body>
+  <center>
+   <header>
+    <div class="backimage">
+     <h1><img src="../../assets/graphics/favicon-star.gif">About Me <img src="../../assets/graphics/favicon-star.gif">
+     </h1>
+     <p>
+      <a href="#">index</a> 🌼 <a href="#">sitemap</a>
+     </p>
+    </div>
+   </header>
+  </center>
+  <div class="container">
+   <div class="profile">
+    <img id="chiikawa" class="icon" src="../../assets/graphics/chiikawa-icon.jpg">
+    <div class="speech left">
+    tsukinio/emo + 18, she/they, bday is on 24th january, i like orange, penguin, food, i hate wrong ascusations, my sign is aquarius, i am a introvert</div>
+   </div>
+   <div class="about">
+    <div class="speech right">
+      as i used to do a lot of stuff irrelevant to me, i am trying focusing on my life and myself more by taking advices of friends and family, when i am in college i will be a independent person!</div>
+      <img id="hachiware" class="icon" src="../../assets/graphics/hachiware-icon.jpg">
+   </div>
+   <div class="socials">
+    <img id="chiikawa" class="icon" src="../../assets/graphics/chiikawa-icon.jpg">
+    <div class="speech left">
+    my other acc: <a target="blank" href="#">letterboxd</a> | <a target="blank" href="#">github</a> | <a target="blank" href="#">my anime list</a> | <a target="blank" href="#">tumblr</a> | <a target="blank" href="#">reddit</a> | i only use my forum acc and rarely use tumblr or reddit but feel free to follow!
+    </div>
+   </div>
+   <div class="misc">
+    <div class="speech right">
+      i don't have much things to say, if you know me well, you are my best friends or if you haven't knew me you will eventually get to know me better</div>
+      <img id="hachiware" class="icon" src="../../assets/graphics/hachiware-icon.jpg">
+   </div>
+  </div>
+ </body>
+</html>

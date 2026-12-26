@@ -1,0 +1,16 @@
+::-webkit-scrollbar {
+width: 8px;
+height: 12px;
+background: white;
+}
+
+::-webkit-scrollbar-track {
+border: 1px solid #efa1bf;
+
+}
+
+::-webkit-scrollbar-thumb {
+background: #FFA4D166;
+border-radius: 10px;
+border: 1px solid #efa1bf;
+}
