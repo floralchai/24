@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>tsukinio gallery</title>
+  <meta name="description" content="my gallery containing all images i took or found!"/>
+  <style>
+    /* Melon's Gallery Maker! 0.0.2+ */
+    * {
+      cursor: url("../../assets/graphics/nat997.cur"), auto !important;
+      box-sizing: border-box;
+    }
+
+    @font-face {
+      font-family: quicksand;
+      src: url("../../assets/fonts/Quicksand.ttf");
+    }
+
+    body {
+      font-family: 'Times New Roman', serif;
+      background: url("../../assets/graphics/red-dot.gif");
+      font-size: 16px;
+      padding: 30px;
+      color: black;
+      text-transform: lowercase;
+      margin-right: auto;
+      margin-left: auto;
+      max-width: 900px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #thank-you {
+      width: 200px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 16px;
+      flex: 1 1 260px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .container p {
+      margin: 0;
+      min-width: 0;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    p {
+      font-size: 16px;
+      font-weight: 200;
+    }
+
+    .bear {
+      border-radius: 100px;
+      width: 120px;
+      height: 120px;
+      border: 1px dotted red;
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+
+    a,
+    a:visited {
+      color: red;
+      text-decoration: underline dotted red;
+    }
+
+    a:hover {
+      text-decoration: none;
+      font-style: italic;
+    }
+
+    header {
+      flex: 1 1 220px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    header p {
+      margin: 6px 0;
+    }
+
+    body > section,
+    footer {
+      padding: 8px;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    nav {
+      margin: 10px 0;
+      clear: both;
+    }
+
+    footer {
+      clear: both;
+      font-size: 14px;
+      padding-top: 30px;
+      text-align: center;
+    }
+
+    /* Top row: first 3 sections side by side, no overlap */
+    .top-row {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 24px;
+      width: 100%;
+      max-width: 900px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px dotted red;
+    }
+
+    .top-row > * {
+      position: relative;
+    }
+
+    /* Gallery Pages */
+    .photos {
+      display: flex;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .photos figure {
+      margin: 8px;
+      max-width: min-content;
+      flex: 0 0 auto;
+    }
+
+    .photos img {
+      border: 3px ridge red;
+      image-rendering: pixelated;
+      max-width: 160px;
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #fff;
+    }
+
+    .photos img:hover {
+      border-color: black;
+    }
+
+    .photos span {
+      text-align: center;
+      display: block;
+    }
+
+    .photos figcaption {
+      padding: 8px 0;
+      font-size: 14px;
+      max-width: 160px;
+      word-wrap: break-word;
+    }
+
+    .page-links {
+      text-align: center;
+      width: 100%;
+      max-width: 900px;
+      margin: 16px 0;
+      clear: both;
+    }
+
+    ul {
+      list-style-image: url("../../assets/graphics/favicon-star.gif");
+      margin: 8px 0;
+      padding-left: 24px;
+    }
+
+    .page-links ul {
+      padding: 0 5px;
+      margin: 10px 0;
+      display: inline-block;
+    }
+
+    .page-links li {
+      display: inline;
+      margin: 0 3px;
+    }
+
+    h1,
+    h2 {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      max-width: 100%;
+      width: auto;
+      font-style: oblique;
+      color: white;
+      text-shadow: 1px 1px red, -1px -1px red, -1px 1px red, 1px -1px red, 0 0 3px red;
+      margin: 0 0 10px;
+      line-height: 1.3;
+      word-wrap: break-word;
+    }
+
+    h2:hover,
+    h1:hover {
+      font-weight: bold;
+      font-style: normal;
+      color: red;
+      text-shadow: none;
+    }
+
+    .album {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 0 28px;
+      padding: 14px 10px;
+      scroll-margin-top: 1rem;
+      clear: both;
+      border: 1px dashed rgba(255, 0, 0, 0.35);
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .album + .album {
+      margin-top: 8px;
+    }
+
+    .album h2 {
+      margin-bottom: 8px;
+    }
+
+    .album > p {
+      margin: 0 0 12px;
+    }
+
+    /* Mobile Styling */
+    @media (max-width: 800px) {
+      body {
+        padding: 10px;
+        max-width: 100%;
+      }
+
+      .container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+        flex: 1 1 100%;
+        width: 100%;
+      }
+
+      .top-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+      }
+
+      header {
+        flex: 1 1 100%;
+        width: 100%;
+      }
+
+      #thank-you {
+        width: 160px;
+        margin: 0 auto;
+      }
+
+      .photos {
+        justify-content: center;
+      }
+
+      .photos figure {
+        max-width: 45%;
+      }
+
+      .photos img {
+        max-width: 100%;
+      }
+
+      .photos figcaption {
+        max-width: 100%;
+      }
+
+      h1,
+      h2 {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 8px;
+        font-size: 15px;
+      }
+
+      .bear {
+        width: 100px;
+        height: 100px;
+      }
+
+      .photos figure {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .photos img {
+        max-width: 100%;
+      }
+
+      .album {
+        padding: 10px 6px;
+        margin-bottom: 20px;
+      }
+    }
+
+    /* Lightbox / JS viewer — themed to match this gallery */
+    #js-viewer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.72);
+      display: none;
+      flex-flow: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+
+    #js-viewer.is-open {
+      display: flex;
+    }
+
+    #js-viewer img {
+      max-width: 95%;
+      max-height: 75%;
+      height: auto;
+      width: auto;
+      border: 3px ridge red;
+      image-rendering: pixelated;
+      background: #fff;
+      box-shadow: 0 0 0 2px #000, 0 0 24px rgba(255, 0, 0, 0.35);
+    }
+
+    #js-viewer .viewer-caption {
+      margin-top: 12px;
+      color: #fff;
+      text-shadow: 1px 1px red, -1px -1px red;
+      text-align: center;
+      max-width: 90%;
+    }
+
+    #js-viewer .viewer-controls {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    #js-viewer .viewer-controls button {
+      border-radius: 0;
+      border: 2px outset #ffb3b3;
+      background-color: #ffe0e0;
+      color: #000;
+      cursor: pointer;
+      font-family: 'MS PMincho', serif;
+      text-transform: lowercase;
+      padding: 4px 12px;
+      font-size: 14px;
+    }
+
+    #js-viewer .viewer-controls button:hover {
+      border: 2px inset #ffb3b3;
+      background-color: #ffc9c9;
+      font-style: italic;
+    }
+
+    #js-viewer .viewer-controls button:focus {
+      outline: 1px dotted red;
+    }
+
+    body.viewer-open {
+      overflow: hidden;
+    }
+
+    /* Windows-style scrollbar */
+    ::-webkit-scrollbar {
+      width: 16px;
+      height: 16px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFElEQVQIW2M4fPz0////GYAYyAIASnoKpV3w4kgAAAAASUVORK5CYII=");
+      image-rendering: pixelated;
+      -webkit-filter: grayscale(100%);
+      -moz-filter: grayscale(100%);
+      -ms-filter: grayscale(100%);
+      -o-filter: grayscale(100%);
+      filter: grayscale(100%);
+    }
+
+    ::-webkit-scrollbar-track:active {
+      background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVQIW2No6+pjgAAgCwAWogM9VKrgGQAAAABJRU5ErkJggg==");
+      -webkit-filter: grayscale(100%);
+      -moz-filter: grayscale(100%);
+      -ms-filter: grayscale(100%);
+      -o-filter: grayscale(100%);
+      filter: grayscale(100%);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      border-top: 1px solid #cccccc;
+      border-left: 1px solid #cccccc;
+      border-right: 1px solid black;
+      border-bottom: 1px solid black;
+      box-shadow: inset 1px 1px 0 0 white, inset -1px -1px 0 0 #868a8e;
+      width: 16px;
+      height: 16px;
+      background-color: #cccccc;
+      z-index: 1;
+    }
+
+    ::-webkit-scrollbar-corner {
+      background-color: #cccccc;
+    }
+
+    ::-webkit-resizer {
+      width: 16px;
+      height: 16px;
+      background-color: #cccccc;
+      background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAN0lEQVR4Ae3MgQUAMBRDwU5fFF05lb/CARTBw2Ulof0DxPtcwp3hNuEYnjbcEW4TjuFpwx3h9gMWGgZ2Y/PT2gAAAABJRU5ErkJggg==");
+      background-position: bottom right;
+      background-repeat: no-repeat;
+      image-rendering: pixelated;
+    }
+
+    ::-webkit-scrollbar-button,
+    ::-webkit-scrollbar-button {
+      border-top: 1px solid #cccccc;
+      border-left: 1px solid #cccccc;
+      border-right: 1px solid black;
+      border-bottom: 1px solid black;
+      box-shadow: inset 1px 1px 0 0 white, inset -1px -1px 0 0 #868a8e;
+      display: block;
+      width: 16px;
+      height: 16px;
+      background-color: #cccccc;
+      image-rendering: pixelated;
+      background-repeat: no-repeat;
+      background-position: center center;
+    }
+
+    ::-webkit-scrollbar-button:active,
+    .scroll::-webkit-scrollbar-button:active {
+      background-position: 2px 2px;
+    }
+
+    ::-webkit-scrollbar-button:horizontal:decrement,
+    .scroll::-webkit-scrollbar-button:horizontal:decrement {
+      background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAQAAAD8fJRsAAAAHklEQVQY02NgoBT8xyX8H5fwf1zCpOjAYwceV1EEAAO2D/HsQ4vsAAAAAElFTkSuQmCC");
+    }
+
+    ::-webkit-scrollbar-button:horizontal:increment,
+    ::-webkit-scrollbar-button:horizontal:increment {
+      background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAQAAAD8fJRsAAAAHUlEQVQY02NgIB/8xy3xH7fEf9wS/0nUQZqrKAYAK44P8ZRmzLQAAAAASUVORK5CYII=");
+    }
+
+    ::-webkit-scrollbar-button:vertical:decrement,
+    ::-webkit-scrollbar-button:vertical:decrement {
+      background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAGklEQVR4AWMYxuA/SYphmETFhDX9x4mHGQAAcL4P8dQiMq8AAAAASUVORK5CYII=");
+    }
+
+    ::-webkit-scrollbar-button:vertical:increment,
+    ::-webkit-scrollbar-button:vertical:increment {
+      background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAQAAAD8fJRsAAAAF0lEQVQY02NgoBf4jwJxSOHQhcNAOgMAWWAP8Rv2U3UAAAAASUVORK5CYII=");
+    }
+
+    ::-webkit-scrollbar-button:horizontal:increment:start,
+    .scroll::-webkit-scrollbar-button:horizontal:increment:start {
+      display: none;
+    }
+
+    ::-webkit-scrollbar-button:horizontal:decrement:end,
+    .scroll::-webkit-scrollbar-button:horizontal:decrement:end {
+      display: none;
+    }
+
+    ::-webkit-scrollbar-button:vertical:increment:start,
+    ::-webkit-scrollbar-button:vertical:increment:start {
+      display: none;
+    }
+
+    ::-webkit-scrollbar-button:vertical:decrement:end,
+    ::-webkit-scrollbar-button:vertical:decrement:end {
+      display: none;
+    }
+
+    ::-webkit-scrollbar-button:active,
+    ::-webkit-scrollbar-button:active {
+      border-top: 1px solid #868a8e;
+      border-left: 1px solid #868a8e;
+      border-bottom: 1px solid #868a8e;
+      border-right: 1px solid #868a8e;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top row: intro + header + thank-you side by side -->
+  <div class="top-row">
+    <div class="container">
+      <img class="bear" src="../../assets/graphics/chiikawa-icon.jpg" alt=""/>
+      <p>
+        lorem ipsum dolor sit amet, consectetur adipiscing elit.<br/>
+        sed do eiusmod tempor incididunt ut labore.<br/>
+        ut enim ad minim veniam, quis nostrud.<br/>
+        suggest me on my gmail<br/>
+        tsubasamoomin@gmail.com <span style="color: red;"">♡</span> <span style="color: red;"">♡</span> <span style="color: red;"">♡</span>
+      </p>
+    </div>
+
+    <header>
+      <h1>
+        <img src="../../assets/graphics/strawb.gif" alt=""/>
+        tsukinio gallery
+      </h1>
+      <p>lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      <p>sed do eiusmod tempor — 5 albums with placeholder images.</p>
+    </header>
+
+    <img id="thank-you" src="../../assets/graphics/thank-you.gif" alt="thank you"/>
+  </div>
+
+  <section>
+    <nav id="index">
+      <h2>album index</h2>
+      <ul>
+        <li><a href="#internet-images">Internet Images</a></li>
+        <li><a href="#irl-images">IRL Images</a></li>
+        <li><a href="#love-nikki">Love Nikki</a></li>
+        <li><a href="#my-art">My Art</a></li>
+        <li><a href="#my-images">My Images</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <!-- Album: Internet Images -->
+  <section class="album" id="internet-images">
+    <h2>Internet Images</h2>
+    <p>lorem ipsum dolor sit amet — click an image to preview</p>
+    <div class="photos" data-album="internet">
+      <figure>
+        <a href="../../assets/graphics/placeholder.png" class="lightbox-link" data-caption="placeholder 01 — internet">
+          <img src="../../assets/graphics/placeholder.png" alt="placeholder 01" loading="lazy"/>
+        </a>
+        <figcaption>placeholder 01</figcaption>
+      </figure>
+      <figure>
+        <a href="../../assets/graphics/placeholder.png" class="lightbox-link" data-caption="placeholder 02 — internet">
+          <img src="../../assets/graphics/placeholder.png" alt="placeholder 02" loading="lazy"/>
+        </a>
+        <figcaption>placeholder 02</figcaption>
+      </figure>
+      <figure>
+        <a href="../../assets/graphics/placeholder.png" class="lightbox-link" data-caption="placeholder 03 — internet">
+          <img src="../../assets/graphics/placeholder.png" alt="placeholder 03" loading="lazy"/>
+        </a>
+        <figcaption>placeholder 03</figcaption>
+      </figure>
+      <figure>
+        <a href="../../assets/graphics/placeholder.png" class="lightbox-link" data-caption="placeholder 04 — internet">
+          <img src="../../assets/graphics/placeholder.png" alt="placeholder 04" loading="lazy"/>
+        </a>
+        <figcaption>placeholder 04</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Album: IRL Images -->
+  <section class="album" id="irl-images">
+    <h2>IRL Images</h2>
+    <p>consectetur adipiscing elit — click an image to preview</p>
+    <div class="photos" data-album="irl">
+      <figure>
+        <a href="../../assets/graphics/placeholder.png" class="lightbox-link" data-caption="placeholder 01 — irl">
+          <img src="../../assets/graphics/placeholder.png" alt="placeholder 01" loading="lazy"/>
+        </a>
+        <figcaption>placeholder 01</figcaption>
+      </figure>
+      <figure>
+        <a href="../../assets/graphics/placeholder.png" class="lightbox-link" data-caption="placeholder 02 — irl">
+          <img src="../../assets/graphics/placeholder.png" alt="placeholder 02" loading="lazy"/>
+        </a>
+        <figcaption>placeholder 02</figcaption>
+      </figure>
+      <figure>
+        <a href="../../assets/graphics/placeholder.png" class="lightbox-link" data-caption="placeholder 03 — irl">
+          <img src="../../assets/graphics/placeholder.png" alt="placeholder 03" loading="lazy"/>
+        </a>
+        <figcaption>placeholder 03</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Album: Love Nikki -->
+  <section class="album" id="love-nikki">
+    <h2>Love Nikki</h2>
+    <p>sed do eiusmod tempor incididunt — click an image to preview</p>
+    <div class="photos" data-album="nikki">
+      <figure>
+        <a href="../../assets/graphics/placeholder.png" class="lightbox-link" data-caption="placeholder 01 — love nikki">
+          <img src="../../assets/graphics/placeholder.png" alt="placeholder 01" loading="lazy"/>
+        </a>
+        <figcaption>placeholder 01</figcaption>
+      </figure>
+      <figure>
+        <a href="../../assets/graphics/placeholder.png" class="lightbox-link" data-caption="placeholder 02 — love nikki">
+          <img src="../../assets/graphics/placeholder.png" alt="placeholder 02" loading="lazy"/>
+        </a>
+        <figcaption>placeholder 02</figcaption>
+      </figure>
+      <figure>
+        <a href="../../assets/graphics/placeholder.png" class="lightbox-link" data-caption="placeholder 03 — love nikki">
+          <img src="../../assets/graphics/placeholder.png" alt="placeholder 03" loading="lazy"/>
+        </a>
+        <figcaption>placeholder 03</figcaption>
+      </figure>
+      <figure>
+        <a href="../../assets/graphics/placeholder.png" class="lightbox-link" data-caption="placeholder 04 — love nikki">
+          <img src="../../assets/graphics/placeholder.png" alt="placeholder 04" loading="lazy"/>
+        </a>
+        <figcaption>placeholder 04</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Album: My Art -->
+  <section class="album" id="my-art">
+    <h2>My Art</h2>
+    <p>ut enim ad minim veniam — click an image to preview</p>
+    <div class="photos" data-album="art">
+      <figure>
+        <a href="../../assets/graphics/placeholder.png" class="lightbox-link" data-caption="placeholder 01 — my art">
+          <img src="../../assets/graphics/placeholder.png" alt="placeholder 01" loading="lazy"/>
+        </a>
+        <figcaption>placeholder 01</figcaption>
+      </figure>
+      <figure>
+        <a href="../../assets/graphics/placeholder.png" class="lightbox-link" data-caption="placeholder 02 — my art">
+          <img src="../../assets/graphics/placeholder.png" alt="placeholder 02" loading="lazy"/>
+        </a>
+        <figcaption>placeholder 02</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Album: My Images -->
+  <section class="album" id="my-images">
+    <h2>My Images</h2>
+    <p>quis nostrud exercitation ullamco — click an image to preview</p>
+    <div class="photos" data-album="mine">
+      <figure>
+        <a href="../../assets/graphics/placeholder.png" class="lightbox-link" data-caption="placeholder 01 — my images">
+          <img src="../../assets/graphics/placeholder.png" alt="placeholder 01" loading="lazy"/>
+        </a>
+        <figcaption>placeholder 01</figcaption>
+      </figure>
+      <figure>
+        <a href="../../assets/graphics/placeholder.png" class="lightbox-link" data-caption="placeholder 02 — my images">
+          <img src="../../assets/graphics/placeholder.png" alt="placeholder 02" loading="lazy"/>
+        </a>
+        <figcaption>placeholder 02</figcaption>
+      </figure>
+      <figure>
+        <a href="../../assets/graphics/placeholder.png" class="lightbox-link" data-caption="placeholder 03 — my images">
+          <img src="../../assets/graphics/placeholder.png" alt="placeholder 03" loading="lazy"/>
+        </a>
+        <figcaption>placeholder 03</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <span class="page-links">
+    <a href="#">back home?</a>
+    |
+    <a href="#">sitemap</a>
+  </span>
+
+  <footer>
+    made by
+    <a href="https://floralchai.github.io/24/" target="_blank" rel="noopener">floralchai</a>
+    — updated: Nov 26, 2024
+  </footer>
+
+  <!-- Lightbox viewer -->
+  <div id="js-viewer" role="dialog" aria-modal="true" aria-label="image preview" hidden>
+    <img src="" alt=""/>
+    <div class="viewer-caption"></div>
+    <div class="viewer-controls">
+      <button type="button" data-action="prev">← prev</button>
+      <button type="button" data-action="close">close</button>
+      <button type="button" data-action="next">next →</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const viewer = document.getElementById('js-viewer');
+      const viewerImg = viewer.querySelector('img');
+      const viewerCaption = viewer.querySelector('.viewer-caption');
+      const links = Array.from(document.querySelectorAll('.lightbox-link'));
+      let index = 0;
+
+      function openAt(i) {
+        if (!links.length) return;
+        index = (i + links.length) % links.length;
+        const link = links[index];
+        viewerImg.src = link.getAttribute('href');
+        viewerImg.alt = link.querySelector('img')?.alt || '';
+        viewerCaption.textContent = link.dataset.caption || viewerImg.alt || '';
+        viewer.hidden = false;
+        viewer.classList.add('is-open');
+        document.body.classList.add('viewer-open');
+      }
+
+      function close() {
+        viewer.classList.remove('is-open');
+        viewer.hidden = true;
+        document.body.classList.remove('viewer-open');
+        viewerImg.src = '';
+      }
+
+      function next() {
+        openAt(index + 1);
+      }
+
+      function prev() {
+        openAt(index - 1);
+      }
+
+      links.forEach((link, i) => {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          openAt(i);
+        });
+      });
+
+      viewer.querySelector('[data-action="close"]').addEventListener('click', close);
+      viewer.querySelector('[data-action="next"]').addEventListener('click', next);
+      viewer.querySelector('[data-action="prev"]').addEventListener('click', prev);
+
+      viewer.addEventListener('click', function (e) {
+        if (e.target === viewer) close();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!viewer.classList.contains('is-open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowRight') next();
+        if (e.key === 'ArrowLeft') prev();
+      });
+    })();
+  </script>
+</body>
+</html>
