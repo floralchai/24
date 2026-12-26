@@ -138,7 +138,8 @@ details[open] summary::marker {
   font-size: 0.9rem;
   font-weight: bold;
 }
-.snippet summary::marker { content: ""; }
+.snippet summary::marker,
+.snippet[open] summary::marker { content: ""; }
 .snippet summary::-webkit-details-marker { display: none; }
 .snippet summary::before { content: "[+] "; color: darkorange; }
 .snippet[open] summary::before { content: "[\2212] "; }
