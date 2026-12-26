@@ -14,10 +14,17 @@
     <!-- Include this to make the og:image larger -->
     <meta name="twitter:card" content="summary_large_image">
 <style>
-    @font-face {
-  font-family: cherrybomb;
+
+  @font-face {
+  font-family: 'cherrybomb';
   src: url("../../assets/fonts/CherryBomb.ttf");
-}
+  }
+
+  @font-face {
+    font-family: 'lovely';
+    src: url("../../assets/fonts/LovelyValentine.ttf");
+  }
+
 ::-moz-selection {
   color: white;
   background: #f2aac2;
@@ -45,6 +52,7 @@ main {
   margin: 0 auto;
   width: 600px;
   max-width: 100%;
+  margin-top: 2rem;
 }
 h1,
 h2 {
@@ -53,16 +61,25 @@ h2 {
   font-weight: 100;
   text-shadow: -1px 0 #482F28, 0 1px #482F28, 1px 0 #482F28, 0 -1px #482F28;
   color: white;
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 h3 {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-family: "cherrybomb";
   text-shadow: -1px 0 #482F28, 0 1px #482F28, 1px 0 #482F28, 0 -1px #482F28;
   color: white;
   font-weight: 100;
 }
-
+.title-top {
+  font-family: 'lovely', Georgia, 'Times New Roman', Times, serif;
+  margin-bottom: 4.5rem;
+  font-size: 3rem;
+  font-weight: bold;
+  padding: 1rem;
+  margin: 0 auto;
+}
 .tab {
   overflow: hidden;
   background-color: #ffffff00;
@@ -157,7 +174,7 @@ span a {
   text-decoration: none;
 }
 span a:hover {
-  text-decoration: underline dashed white;
+  text-decoration: underline 1px dotted white;
   font-style: italic;
   cursor: url("../../assets/graphics/tiny-pointer.png"), pointer;
 }
@@ -194,7 +211,7 @@ li {
   list-style-image: url("../../assets/graphics/spinning-star.gif");
   font-size: 1rem;
   font-weight: bold;
-  text-decoration: underline;
+  text-decoration: 1px underline dashed darkred;
   line-height: 30px;
 }
 #notice {
@@ -207,7 +224,7 @@ a {
   font-weight: bold;
 }
 a:hover {
-  text-decoration: underline dashed white;
+  text-decoration: underline 1px dotted white;
   background-color: #482F28;
   color: white;
   cursor: url("../../assets/graphics/tiny-pointer.png"), pointer;
@@ -265,29 +282,26 @@ a:hover {
   </head>
   <body>
     <main>
-      <header>
-        <h3>
-          <span>
-            <a href="#">Back home?</a>
-          </span>
-        </h3>
-      </header>
       <nav class="tab">
         <button class="tablinks" onclick="openCity(event, 'webmaster')" id="defaultOpen">
           <img src="../../assets/graphics/spinning-star.gif"> Webmaster </button>
         <button class="tablinks" onclick="openCity(event, 'the-site')">
-          <img src="../../assets/graphics/spinning-star.gif"> About Site </button>
+          <img src="../../assets/graphics/spinning-star.gif"> About site </button>
         <button class="tablinks" onclick="openCity(event, 'credits')">
           <img src="../../assets/graphics/spinning-star.gif"> Credits </button>
+        <button class="tablinks" onclick="history.back()">
+          <img src="../../assets/graphics/spinning-star.gif"> Back home </button>
       </nav>
       <section class="wrapper">
         <section id="webmaster" class="tabcontent">
           <span class="topright" onclick="this.parentElement.style.display='none'">x</span>
-          <h3>About me</h3>
+          <h2>About me</h2>
           <article class="text">
             <section>
-              <div class="border"> Cheesecake pastry chocolate croissant jelly ice cream sweet oat cake. Ice cream cheesecake biscuit cupcake danish oat cake. Danish dessert candy canes gummies candy wafer. <br>
-                <br> Cheesecake pastry chocolate croissant jelly ice cream sweet oat cake. Ice cream cheesecake biscuit cupcake danish oat cake. Danish dessert candy canes gummies candy wafer. Cheesecake pastry chocolate croissant jelly ice cream sweet oat cake. Ice cream cheesecake biscuit cupcake danish oat cake. Danish dessert candy canes gummies candy wafer.
+              <div class="border"> 
+                <img src="../../assets/graphics/favicon-star.gif"> Cheesecake pastry chocolate croissant jelly ice cream sweet oat cake. Ice cream cheesecake biscuit cupcake danish oat cake. Danish dessert candy canes gummies candy wafer.  Cheesecake pastry chocolate croissant jelly ice cream sweet oat cake. Ice cream cheesecake biscuit cupcake danish oat cake. 
+                <br><br>
+                <img src="../../assets/graphics/favicon-star.gif"> Danish dessert candy canes gummies candy wafer. Cheesecake pastry chocolate croissant jelly ice cream sweet oat cake. Ice cream cheesecake biscuit cupcake danish oat cake. Danish dessert candy canes gummies candy wafer.
               </div>
               <div class="stamps">
               <img id="stamp" src="../../assets/graphics/stamp-leek.gif">
@@ -297,6 +311,7 @@ a:hover {
               <img id="stamp" src="../../assets/graphics/stamp-twin.png">
               <img id="stamp" src="../../assets/graphics/stamp-bandori.png">
               </div>
+              <h3><span class="title-top">– Name here</span></h3>
             </section>
             <section>
                 <img style="border:1px dotted brown;border-radius:5px;image-rendering:pixelated" id="pfp" src="../../assets/graphics/pink-me.png">
@@ -310,35 +325,38 @@ a:hover {
         </section>
         <section id="the-site" class="tabcontent">
           <span class="topright" onclick="this.parentElement.style.display='none'">x</span>
-          <h3>The site</h3>
+          <h2>The site</h2>
           <article class="text">
             <img src="../../assets/graphics/daisy.png">
-            <div class="border"> Apple pie cookie gummies cheesecake cupcake dessert. Marzipan pie caramels pastry caramels halvah tart. Jelly wafer lollipop toffee macaroon gummies. Cake ice cream jelly pudding icing liquorice. Powder donut icing fruitcake jujubes bear claw cupcake dessert. Brownie sesame snaps cupcake bear claw apple pie sesame snaps biscuit. Dragée pudding chocolate bar wafer pudding bonbon. Sweet gummi bears macaroon gummies lemon drops cake fruitcake tootsie roll lemon drops. <a href="#">Social link</a> or my <a href="#">Social link</a>
+            <div class="border"> 
+              <img src="../../assets/graphics/favicon-star.gif"> Apple pie cookie gummies cheesecake cupcake dessert. Marzipan pie caramels pastry caramels halvah tart. Jelly wafer lollipop toffee macaroon gummies. Cake ice cream jelly pudding icing liquorice. Powder donut icing fruitcake jujubes bear claw cupcake dessert. 
+              <br><br>
+              <img src="../../assets/graphics/favicon-star.gif"> Brownie sesame snaps cupcake bear claw apple pie sesame snaps biscuit. Dragée pudding chocolate bar wafer pudding bonbon. Sweet gummi bears macaroon gummies lemon drops cake fruitcake tootsie roll lemon drops. <a href="#">Social link</a> or my <a href="#">Social link</a>
             </div>
           </article>
+           <h3><span class="title-top">– Name here</span></h3>
           <br>
           <span id="notice">NOTICE: Candy lemon drops tootsie roll tiramisu fruitcake jujubes jelly. Candy wafer cotton candy apple pie liquorice. Candy canes candy canes brownie chocolate bar ice cream sugar plum jelly jelly beans gummies.</span>
         </section>
         <section id="credits" class="tabcontent">
           <span class="topright" onclick="this.parentElement.style.display='none'">x</span>
-          <h3>Credits</h3>
+          <h2>Credits</h2>
           <ul>
             <li>Graphics</li>
-            <a id="jump" name="jump" href="#">LINK HERE</a> | <a href="#">LINK HERE</a> | <a href="#">LINK HERE</a>
+            <a id="jump" name="jump" href="#">LINK HERE</a> ✿ <a href="#">LINK HERE</a> ✿ <a href="#">LINK HERE</a>
             <li>Fonts</li>
-            <a href="#">Cherry Bomb</a> | <a href="#">MS PGothic</a> | <a href="#">Honyaji-re</a>
+            <a href="#">Cherry Bomb</a> ✿ <a href="#">MS PGothic</a> ✿ <a href="#">Honyaji-re</a>
             <li>Code</li>
             <a href="https://www.w3schools.com/HOWTO/howto_js_tabs.asp">Tabs code</a> by W3wschools 
             <li>PNGs</li>
-            <a href="https://picrew.me/en/image_maker/2184168">Icons</a> from Picrew | <a href="https://www.deviantart.com/">Deviantart</a> for the F2U spinning star 
+            <a href="https://picrew.me/en/image_maker/2184168">Icons</a> from Picrew ✿ <a href="https://www.deviantart.com/">Deviantart</a> for the F2U spinning star 
             <li>Inspo</li>
             <a href="https://rice.place/">rice.place</a> for the inspiration of this page
           </ul>
           <span id="notice">NOTICE: Some of the graphics are F2U. Credentials to me is appreciated </span>
         </section>
       </section>
-      <footer>“I am free and that is why I am lost.” ― Franz Kafka <br> Thanks to <a href="https://rice.place/">
-          <b>Rice</b></a> for the idea of this page <br> Credit to <a href="https://floralchai.github.io/24/">Floralchai</a> for the template</footer>
+      <footer>“I am free and that is why I am lost.” ― Franz Kafka <br> Credit to <a href="https://floralchai.github.io/24/">Floralchai</a> for the template</footer>
     </main>
     <script>
       function openCity(evt, cityName) {
