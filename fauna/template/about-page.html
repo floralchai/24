@@ -123,6 +123,20 @@
     #nav {
         float: right;
     }
+
+/* responsive: narrow screens only */
+@media only screen and (max-width: 740px) {
+    body { width: auto; margin: 20px 16px; }
+    .speech, .more { width: auto; }
+}
+@media only screen and (max-width: 560px) {
+    .grid-column { grid-template-columns: minmax(0, 1fr); }
+    .name, .profile, .info { grid-column: 1; grid-row: auto; }
+    .profile { text-align: center; }
+    .border { margin: 0 auto; }
+    #nav { float: none; text-align: right; }
+    .speech.right::after { display: none; }
+}
 </style>
 </head>
 <body>

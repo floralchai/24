@@ -122,3 +122,44 @@ details[open] summary::marker {
   color: var(--color-white);
   background-color: darkorange;
 }
+
+.snippet {
+  border: 3px solid var(--color-orange);
+  border-radius: 8px;
+  padding: 0.25rem 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.snippet summary {
+  list-style: none;
+  cursor: pointer;
+  width: auto;
+  margin: 0;
+  border: 0;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+.snippet summary::marker { content: ""; }
+.snippet summary::-webkit-details-marker { display: none; }
+.snippet summary::before { content: "[+] "; color: darkorange; }
+.snippet[open] summary::before { content: "[\2212] "; }
+.snippet p { font-size: 0.75rem; margin: 0.25rem 0 0.5rem; }
+.snippet pre {
+  max-height: 16rem;
+  overflow: auto;
+  margin: 0.5rem 0 0.25rem;
+  padding: 0.5rem;
+  border: 1px dashed var(--color-brown);
+  background-color: oldlace;
+  font-size: 0.65rem;
+  line-height: 1.5;
+}
+.snippet-copy {
+  font: inherit;
+  font-size: 0.8rem;
+  color: darkorange;
+  background: transparent;
+  border: 1px solid darkorange;
+  border-radius: 5px;
+  padding: 2px 12px;
+}
+.snippet-copy:hover { color: var(--color-white); background-color: darkorange; }
