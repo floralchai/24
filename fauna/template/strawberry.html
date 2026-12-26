@@ -291,6 +291,24 @@ a:hover {
 #statuscafe-content {
   margin: 0 1em 0.5em 1em;
 }
+
+/* responsive: narrow screens only */
+@media only screen and (max-width: 790px) {
+  body { width: auto; margin: 8px; }
+  .nav { flex: none; width: 150px; }
+  .content { flex: 1; min-width: 0; }
+  #strawb { width: auto; max-width: 100%; }
+  img { max-width: 100%; }
+}
+@media only screen and (max-width: 520px) {
+  .flex-column { flex-direction: column; }
+  .nav { width: auto; float: none; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 6px; }
+  .nav .button { width: calc(50% - 3px); max-width: 150px; }
+  #statuscafe { width: 100%; box-sizing: border-box; }
+  .content { float: none; }
+  .updates { height: 90px; }
+  h1 { font-size: 1.6em; }
+}
 </style>
 </head>
 <body>

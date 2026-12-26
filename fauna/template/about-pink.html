@@ -250,6 +250,17 @@ a:hover {
     max-width: calc(100% - 20px);
   }
 }
+
+/* responsive: narrow screens only */
+@media only screen and (max-width: 600px) {
+  .wrapper { height: 70vh; min-height: 420px; padding: 12px; }
+  .text { flex-direction: column-reverse; align-items: center; }
+  .text section, .text .border { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .stamps { flex-wrap: wrap; }
+  .text > section:last-child { text-align: center; }
+  .text img { max-width: 100%; }
+  ul { padding-left: 20px; overflow-wrap: anywhere; }
+}
 </style>
   </head>
   <body>

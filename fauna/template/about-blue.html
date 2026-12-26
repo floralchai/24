@@ -130,7 +130,21 @@
    .misc {
     grid-area: misc;
    }
-  </style>
+  
+   /* responsive: narrow screens only */
+   @media only screen and (max-width: 870px) {
+    body { width: auto; margin: 0; padding: 8px; }
+   }
+   @media only screen and (max-width: 620px) {
+    .container { width: 100%; max-width: 420px; display: flex; flex-direction: column; }
+    .profile, .about, .socials, .misc { gap: 14px; align-items: flex-start; }
+    .profile, .socials { justify-content: flex-start; }
+    .about, .misc { justify-content: flex-end; }
+    .speech { width: auto; flex: 0 1 200px; min-width: 0; overflow-wrap: anywhere; }
+    .icon { flex: none; width: 90px; height: 90px; object-fit: cover; }
+    .backimage { max-width: 100%; }
+   }
+</style>
  </head>
  <body>
   <center>

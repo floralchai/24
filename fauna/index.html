@@ -86,6 +86,44 @@
         target.style.setProperty('--scale', target.clientWidth / 900)));
       document.querySelectorAll('.template-thumb').forEach(t => fit.observe(t));
     </script>
+    <!-----------SNIPPETS----------->
+    <h2>Snippets <span class="orange">★</span></h2>
+    <div class="snippets">
+        <details class="snippet" data-src="./snippets/cursor-trail.js">
+            <summary>Cursor sparkle trail</summary>
+            <p>Save as cursor-trail.js and add &lt;script src="cursor-trail.js"&gt;&lt;/script&gt; before &lt;/body&gt;.</p>
+            <button type="button" class="snippet-copy" disabled>copy</button>
+            <pre tabindex="0"><code>loading...</code></pre>
+        </details>
+        <details class="snippet" data-src="./snippets/rainbow-hover.css">
+            <summary>Rainbow hover links</summary>
+            <p>Paste into your CSS, then add class="rainbow" to a link.</p>
+            <button type="button" class="snippet-copy" disabled>copy</button>
+            <pre tabindex="0"><code>loading...</code></pre>
+        </details>
+        <details class="snippet" data-src="./snippets/tooltips.txt">
+            <summary>Cute tooltips</summary>
+            <p>Paste before &lt;/head&gt;, then add title="..." to anything.</p>
+            <button type="button" class="snippet-copy" disabled>copy</button>
+            <pre tabindex="0"><code>loading...</code></pre>
+        </details>
+    </div>
+    <script>
+      document.querySelectorAll('.snippet').forEach(box => {
+        const code = box.querySelector('code');
+        const button = box.querySelector('.snippet-copy');
+        fetch(box.dataset.src)
+          .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+          .then(text => { code.textContent = text; button.disabled = false; })
+          .catch(() => { code.textContent = 'Could not load this snippet: ' + box.dataset.src; });
+        button.addEventListener('click', () => {
+          navigator.clipboard.writeText(code.textContent)
+            .then(() => { button.textContent = 'copied!'; })
+            .catch(() => { button.textContent = 'select and copy'; })
+            .finally(() => setTimeout(() => { button.textContent = 'copy'; }, 1500));
+        });
+      });
+    </script>
     <hr class="dashed">
       <footer class="align-right">
         <span class="orange">✷</span> 2022-2026 <span class="green">★</span> Flora, <a href="./credits.html">credentials</a>
