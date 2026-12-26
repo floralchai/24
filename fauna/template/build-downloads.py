@@ -14,7 +14,7 @@ OUT.mkdir(exist_ok=True)
 for page in sorted(HERE.glob("*.html")):
     html = page.read_text(encoding="utf-8")
     files = {}
-    for kind, name in REF.findall(html):
+    for kind, name in REF.findall(re.sub(r"<!--.*?-->", "", html, flags=re.S)):
         folder = "images" if kind == "graphics" else "fonts"
         files[f"{folder}/{name}"] = ASSETS / kind / name
     html = REF.sub(lambda m: ("images/" if m[1] == "graphics" else "fonts/") + m[2], html)
@@ -29,6 +29,11 @@ for page in sorted(HERE.glob("*.html")):
             info.external_attr = 0o644 << 16
             z.writestr(info, data)
         add("index.html", html)
+        count = 1
         for name, src in sorted(files.items()):
+            if not src.is_file():
+                print(f"  warning: {page.name} uses {src.name}, which is missing")
+                continue
             add(name, src.read_bytes())
-    print(f"{page.stem}.zip: {len(files) + 1} files")
+            count += 1
+    print(f"{page.stem}.zip: {count} files")
