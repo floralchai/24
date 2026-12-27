@@ -22,13 +22,13 @@
   --text-size: 0.86rem;
   --bg: url("../../assets/graphics/dotbg.gif");
   --bg-2: url("../../assets/graphics/dotbg2.gif");
-  --bg-3: url(../../assets/graphics/bg.jpg);
+  --bg-3: url("../../assets/graphics/bg.jpg");
   --cursor-auto: url("../../assets/graphics/tiny-auto.png");
   --cursor-pointer: url("../../assets/graphics/tiny-pointer.png");
 }
 @font-face {
   font-family: BalsamiqSans;
-  src: url("https://web.archive.org/web/20250704125339im_/https://file.garden/ZTeNOnlIhS-zrdb1/fonts/BalsamiqSans-Regular.ttf");
+  src: url("../../assets/fonts/BalsamiqSans.ttf");
 }
 * {
   cursor: var(--cursor-auto), auto;
@@ -68,6 +68,7 @@ body {
   text-align: left;
   color: var(--brown-color);
   font-family: "Times New Roman", Times, serif;
+  font-size: var(--text-size);
 }
 .warning {
   color: var(--red);
@@ -84,6 +85,7 @@ body {
   max-width: 120px;
   height: auto;
   display: inline-block;
+  border: 1px dashed var(--brown-color);
 }
 .x-axis {
   overflow-x: scroll;
@@ -122,7 +124,7 @@ p a {
   color: var(--pink-color);
 }
 p a:hover {
-  text-decoration: underline dashed white;
+  text-decoration: underline 1px dotted white;
   background-color: var(--brown-color);
   color: white;
   cursor: var(--cursor-pointer), pointer;
@@ -467,15 +469,13 @@ iframe {
   background: rgba(255, 255, 255, 0.88);
 }
 .album-section {
-  margin: 14px 0;
-  padding: 10px;
-  border: 1px dashed var(--light-pink-2);
-  background: rgba(255, 255, 255, 0.85);
-  scroll-margin-top: 1rem;
-}
-.album-section h1,
-.album-section h2 {
-  margin-top: 0;
+  max-width: 100%;
+  width: 600px;
+  height: auto;
+  background: url("../../assets/graphics/sakura-pattern.png");
+  border: 1px dashed var(--brown-color);
+  padding: 1rem;
+  margin-bottom: 10px;
 }
   </style>
 </head>
@@ -579,7 +579,10 @@ iframe {
               Welcome to name's site!
             </h1>
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. <a href="../index.html">⟵ back to fauna</a>
+            </p>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. <a href="https://github.com/floralchai/24/blob/main/fauna/template/homepage-pink.html">Source code is here</a>
             </p>
           </section>
 
@@ -718,7 +721,7 @@ iframe {
         <!-- BLOG / OVERSHARE -->
         <div class="page" id="page-blog" hidden>
           <section class="box">
-            <h1>Blog posts</h1>
+            <h1>Blog posts ♡</h1>
             <p class="border center">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris.
               <br/>
@@ -770,7 +773,6 @@ iframe {
         <div class="page" id="page-gallery" hidden>
           <section class="box">
             <h1>
-              <img alt="" src="../../assets/graphics/strawb.gif"/>
               Gallery ♡
             </h1>
             <p class="border center">
@@ -801,20 +803,8 @@ iframe {
             </ul>
           </section>
 
-          <section class="box album-section" id="internet-images">
-            <h1>Internet Images</h1>
-            <p class="border center">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio.
-            </p>
-            <div class="x-axis">
-              <img alt="internet find" class="chars" src="../../assets/graphics/chiikawa-1.png"/>
-              <img alt="internet find" class="chars" src="../../assets/graphics/chiikawa-2.png"/>
-              <img alt="internet find" class="chars" src="../../assets/graphics/shortcake.png"/>
-              <img alt="internet find" class="chars" src="../../assets/graphics/placeholder.png"/>
-            </div>
-          </section>
-
-          <section class="box album-section" id="irl-images">
+          <section class="box">
+          <section class="album-section" id="irl-images">
             <h1>IRL Images</h1>
             <p class="border center">
               Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.
@@ -826,7 +816,7 @@ iframe {
             </div>
           </section>
 
-          <section class="box album-section" id="my-art">
+          <section class="album-section" id="my-art">
             <h1>My Art</h1>
             <p class="border center">
               Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu.
@@ -837,7 +827,7 @@ iframe {
             </div>
           </section>
 
-          <section class="box album-section" id="my-images">
+          <section class="album-section" id="my-images">
             <h1>My Images</h1>
             <p class="border center">
               Curabitur sodales ligula in libero. Sed dignissim lacinia nunc.
@@ -847,6 +837,7 @@ iframe {
               <img alt="personal image" class="chars" src="../../assets/graphics/placeholder.png"/>
               <img alt="personal image" class="chars" src="../../assets/graphics/placeholder.png"/>
             </div>
+          </section>
           </section>
 
           <section class="box">
@@ -892,7 +883,7 @@ iframe {
         <!-- DRAWBOX -->
         <div class="page" id="page-drawbox" hidden>
           <section class="box">
-            <h1>Drawbox ✎</h1>
+            <h1>Drawbox ♡</h1>
             <p class="border center">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit.
             </p>
