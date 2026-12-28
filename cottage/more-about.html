@@ -137,7 +137,7 @@
       }
 
       .qa-card {
-        border: 1px solid gray;
+        border: 2px solid var(--color-brown);
         border-radius: 8px;
         padding: 1rem;
         margin-bottom: 1rem;
@@ -157,8 +157,16 @@
       .qa-answer {
         margin: 0;
         padding-left: 0.8rem;
-        border-left: 3px solid var(--color-brown);
+        border-left: 6px solid var(--color-pink);
         ;
+      }
+
+      .hp-field {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
       }
     </style>
   </head>
@@ -221,19 +229,28 @@
         </tbody>
       </table>
       <section class="qa-container">
-        <h2><span class="orange">★</span> Ask me anything</h2>
+        <h2>
+          <span class="orange">★</span> Ask me anything
+        </h2>
         <!-- Custom In-Site Form -->
         <form id="ask-form" class="qa-form">
-          <label for="sender-name"><span class="blue">✿</span> Name (optional)</label>
+          <label for="sender-name">
+            <span class="blue">✿</span> Name (optional) </label>
           <input type="text" id="sender-name" placeholder="Anonymous">
-          <label for="sender-question"><span class="pink">✿</span> Your Question</label>
+          <label for="sender-question">
+            <span class="pink">✿</span> Your Question </label>
           <textarea id="sender-question" rows="3" required placeholder="Type your question here..."></textarea>
+          <!-- Honeypot field: hidden from humans, visible to bots -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="website-url">Website</label>
+            <input type="text" id="website-url" name="website" tabindex="-1" autocomplete="off">
+          </div>
           <button type="submit" id="submit-btn">Send Question</button>
           <p id="form-status" class="status-msg"></p>
         </form>
         <hr class="dashed">
         <!-- Approved Q&A Feed -->
-        <h3>Answered Questions</h3>
+        <h3>Answered questions</h3>
         <div id="qa-feed">Loading questions...</div>
       </section>
       <ul class="paragraph">
@@ -242,7 +259,7 @@
         </li>
       </ul>
       <p class="paragraph">If you want to be my penpal or friends, consider email me at <a target="_blank" href="mailto:tsubasamoomin@gmail.com">tsubasamoomin@gmail.com</a>. Also, further notice that I'm always open to new connections and conversations! </p>
-      <p class="paragraph">Edited: 09 November 2025</p>
+      <p class="paragraph">Edited: 28th December 2026</p>
       <!-- Scroll to top fixed button -->
       <button onclick="topFunction()" id="scrollbtn" title="Go to top">Scroll to top ⤴</button>
     </main>
@@ -259,6 +276,13 @@
       const submitBtn = document.getElementById("submit-btn");
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
+        // Block submission if the honeypot field was filled out
+        const honeypot = document.getElementById("website-url").value;
+        if (honeypot) {
+          form.reset();
+          statusMsg.textContent = "Thanks! Your question was sent."; // Fake success so bots don't retry
+          return;
+        }
         submitBtn.disabled = true;
         statusMsg.textContent = "Sending...";
         const formData = new URLSearchParams();
