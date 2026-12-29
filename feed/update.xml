@@ -9,6 +9,14 @@
   <atom:link href="https://github.io" rel="self" type="application/rss+xml" />
 
   <item>
+    <title>New Q&A in about me + changes to site template</title>
+    <link>https://floralchai.github.io/24/fauna/index.html</link>
+    <guid isPermaLink="false">floralchai-2026-12-29</guid>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0700</pubDate>
+    <description>Check out my new update for template, it should be more consistent. Sorry if there are any inconveniences</description>
+  </item>
+
+  <item>
     <title>Templates and snippets are here</title>
     <link>https://floralchai.github.io/24/fauna/index.html</link>
     <guid isPermaLink="false">floralchai-2026-12-26</guid>
