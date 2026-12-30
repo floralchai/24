@@ -137,6 +137,15 @@
   .name { font-size: 1.25rem; font-weight: 800; margin-top: 8px; }
   .handle { color: var(--gray); font-size: .92rem; }
   .bio { margin: 8px 0 0; }
+  .details, .counts { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: .92rem; }
+  .details { color: var(--gray); }
+  .details > * { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+  .details .ic { width: 16px; height: 16px; }
+  .details a, .counts a { text-decoration: none; }
+  .details a { color: #c0557a; overflow-wrap: anywhere; }
+  .details a:hover, .counts a:hover { text-decoration: underline; }
+  .counts span { color: var(--gray); }
+  .at { color: #c0557a; font-weight: 700; }
 
   /* ---------- feed ---------- */
   .tabs {
@@ -234,6 +243,27 @@
     <div class="name" id="p-name">Floralchai</div>
     <div class="handle" id="p-handle">@floralchai</div>
     <p class="bio" id="p-bio">A scented flower of life.</p>
+    <div class="details">
+      <span>
+        <!-- Lucide: map-pin -->
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span id="p-location">The cottage</span>
+      </span>
+      <span>
+        <!-- Lucide: link -->
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <a id="p-link" href="https://floralchai.github.io/24/">floralchai.github.io/24</a>
+      </span>
+      <span>
+        <!-- Lucide: calendar -->
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+        <span id="p-joined">Joined 2022</span>
+      </span>
+    </div>
+    <div class="counts">
+      <a href="#"><b id="p-following">0</b> <span>Following</span></a>
+      <a href="#"><b id="p-followers">0</b> <span>Followers</span></a>
+    </div>
   </div>
 
   <div class="tabs"><div>Posts</div></div>
@@ -253,7 +283,37 @@
   var AUTHOR     = "Flora";
   var HANDLE     = "@floralchai";
   var AVATAR_URL = "../assets/graphics/meeeeeeee-2.png";
+  var LOCATION   = "The cottage";
+  var LINK_URL   = "https://floralchai.github.io/24/";
+  var JOINED     = "2022";
+  var FOLLOWING  = 0;
+  var FOLLOWERS  = 0;
   /* ================================== */
+
+  document.getElementById("p-handle").textContent = HANDLE;
+  document.getElementById("p-location").textContent = LOCATION;
+  document.getElementById("p-link").href = LINK_URL;
+  document.getElementById("p-link").textContent = LINK_URL.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  document.getElementById("p-joined").textContent = "Joined " + JOINED;
+  document.getElementById("p-following").textContent = FOLLOWING;
+  document.getElementById("p-followers").textContent = FOLLOWERS;
+
+  // Colour any @name written in a post (email addresses are left alone).
+  function tagMentions(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      if (node.parentNode.closest("a, code, pre")) return;
+      var parts = node.textContent.split(/(^|[^\w.@\/])(@\w+)/);
+      if (parts.length < 2) return;
+      var frag = document.createDocumentFragment();
+      parts.forEach(function (part, i) {
+        frag.appendChild(i % 3 === 2 ? el("span", "at", part) : document.createTextNode(part));
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
 
   var feedEl = document.getElementById("feed");
 
@@ -366,6 +426,7 @@
 
       var text = el("div", "text");
       text.innerHTML = clean(it.html || "");
+      tagMentions(text);
       body.appendChild(text);
 
       if (it.link) {
