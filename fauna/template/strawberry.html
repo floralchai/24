@@ -188,7 +188,8 @@ h1 {
     drop-shadow(0px 0px 1px white) drop-shadow(0px 0px 0px white)
     drop-shadow(0px 0px 1px white) drop-shadow(0px 0px 1px white)
     drop-shadow(0px 1px 0px #00000032);
-  padding-bottom: 10px;
+  font-size: 2.5rem;
+  margin-block-start: 0;
 }
 h3 {
   font-family: "Times New Roman", Times, serif;
@@ -292,58 +293,129 @@ a:hover {
   margin: 0 1em 0.5em 1em;
 }
 
+.page-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.strawberry {
+  flex-shrink: 0;
+  align-self: stretch;
+  height: auto;
+  object-fit: cover;
+  z-index: 999;
+  position: relative;
+}
+
+.main-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
+  flex: 1;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  width: 150px;
+  flex-shrink: 0;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#strawb {
+  border: 1px dotted red;
+  background: url("../../assets/graphics/cats.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  min-height: 350px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: auto; /* keeps bottom aligned with #statuscafe */
+}
+
+#statuscafe {
+  padding: 0.5em;
+  background-color: white;
+  border: 1px dashed red;
+  min-height: 165px;
+  flex: 1; /* stretches to match #strawb's bottom edge */
+  overflow: auto;
+  box-sizing: border-box;
+}
+
 /* responsive: narrow screens only */
 @media only screen and (max-width: 790px) {
   body { width: auto; margin: 8px; }
-  .nav { flex: none; width: 150px; }
-  .content { flex: 1; min-width: 0; }
-  #strawb { width: auto; max-width: 100%; }
   img { max-width: 100%; }
 }
 @media only screen and (max-width: 520px) {
+  .page-wrapper { flex-direction: column; }
+  .strawberry { width: auto; max-height: 180px; object-fit: contain; }
   .flex-column { flex-direction: column; }
-  .nav { width: auto; float: none; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 6px; }
+  .nav { width: auto; flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 6px; }
   .nav .button { width: calc(50% - 3px); max-width: 150px; }
-  #statuscafe { width: 100%; box-sizing: border-box; }
-  .content { float: none; }
+  #statuscafe { width: 100%; flex: none; height: 165px; }
   .updates { height: 90px; }
   h1 { font-size: 1.6em; }
 }
 </style>
 </head>
 <body>
-        <img class="strawberry hoverable" src="../../assets/graphics/strawberry-hangerlong.gif">
-        <h1>sitename <img width="35" src="../../assets/graphics/strawberry_1f353.png"> my humble abode</h1>
-        <hr>
-        <div class="flex-column">
+  <div class="page-wrapper">
+    <img class="strawberry hoverable" src="../../assets/graphics/strawberry-hangerlong.gif">
+    <div class="main-area">
+      <h1>sitename <img width="35" src="../../assets/graphics/strawberry_1f353.png"> my humble abode</h1>
+      <hr style="width: 100%;">
+      <div class="flex-column">
         <div class="nav hoverable">
-            <button onclick="location.href = '#';" class="button">sitemap</button>
-            <button onclick="location.href = '#';" class="button">about</button>
-            <button onclick="location.href = '#';" class="button">links</button>
-            <button onclick="location.href = '#';" class="button">gallery</button>
-            <button onclick="location.href = '#';" class="button">blog</button>
-            <button onclick="location.href = '#';" class="button">quotes</button>
-            <button onclick="location.href = '#';" class="button">guestbook</button>
-            <!-- Status.cafe: change name= if your status.cafe username is different -->
-            <div id="statuscafe"><div id="statuscafe-username"></div><div id="statuscafe-content"></div></div><script src="https://status.cafe/current-status.js?name=tsukinio" defer></script>
+          <button onclick="location.href = '#';" class="button">sitemap</button>
+          <button onclick="location.href = '#';" class="button">about</button>
+          <button onclick="location.href = '#';" class="button">links</button>
+          <button onclick="location.href = '#';" class="button">gallery</button>
+          <button onclick="location.href = '#';" class="button">blog</button>
+          <button onclick="location.href = '#';" class="button">quotes</button>
+          <button onclick="location.href = '#';" class="button">guestbook</button>
+          <!-- Status.cafe: change name= if your status.cafe username is different -->
+          <div id="statuscafe">
+            <div id="statuscafe-username"></div>
+            <div id="statuscafe-content"></div>
+          </div>
+          <script src="https://status.cafe/current-status.js?name=tsukinio" defer></script>
         </div>
         <div class="content">
-        <p><b style="color: red; font-weight: bold;"> ♡  ♡  ♡ </b> ⎯ current theme: strawberry and pink color<br><br> + welcome to <b style="color: red;">site's name</b>!! <a href="https://github.com/floralchai/24/blob/main/fauna/template/strawberry.html">source code is here for copy and paste</a>. Candy liquorice cake chocolate cake lemon drops. Marshmallow sesame snaps soufflé tiramisu pastry caramels croissant chupa chups.Cheesecake pastry chocolate croissant jelly ice cream sweet oat cake. Ice cream cheesecake biscuit cupcake danish oat cake. <a href="../index.html">⟵ back to fauna</a> <img src="../../assets/graphics/hello-kitty.gif"></p>
-        <div id="strawb" class="hoverable">
+          <p><b style="color: red; font-weight: bold;"> ♡ ♡ ♡ </b> ⎯ current theme: strawberry and pink color<br><br> + welcome to <b style="color: red;">site's name</b>!! <a href="https://github.com/floralchai/24/blob/main/fauna/template/strawberry.html">source code is here for copy and paste</a>. Candy liquorice cake chocolate cake lemon drops. Marshmallow sesame snaps soufflé tiramisu pastry caramels croissant chupa chups. Cheesecake pastry chocolate croissant jelly ice cream sweet oat cake. Ice cream cheesecake biscuit cupcake danish oat cake. <a href="../index.html">⟵ back to fauna</a> <img src="../../assets/graphics/hello-kitty.gif"></p>
+          <div id="strawb" class="hoverable">
             <h3><img src="../../assets/graphics/alert.gif"> site updates</h3>
             <div class="updates">
-            <b>♡ nov 05th</b> - new <a href="#">links</a> page<br>
-            <b>♡ oct 08th</b> - new <a href="#">sitemap</a> page released!!<br>
-            <b>♡ aug 24th</b> - new <a href="#">gallery</a> page released!!<br>
-            <b>♡ aug 23rd</b> - added <a href="#">guestbook.html</a> and new blog post<br>
-            <b>♡ aug 22th</b> - <a href="#">blog</a> released! i also added old posts there<br>
-            <b>♡ aug 20th</b> - new <a href="#">404.html</a> page!! and <a href="#">links.html</a> page!<br>
-            <b>♡ aug 19th</b> - site being published and created!! + <a href="#">about.html</a> page created
+              <b>♡ nov 05th</b> - new <a href="#">links</a> page<br>
+              <b>♡ oct 08th</b> - new <a href="#">sitemap</a> page released!!<br>
+              <b>♡ aug 24th</b> - new <a href="#">gallery</a> page released!!<br>
+              <b>♡ aug 23rd</b> - added <a href="#">guestbook.html</a> and new blog post<br>
+              <b>♡ aug 22th</b> - <a href="#">blog</a> released! i also added old posts there<br>
+              <b>♡ aug 20th</b> - new <a href="#">404.html</a> page!! and <a href="#">links.html</a> page!<br>
+              <b>♡ aug 19th</b> - site being published and created!! + <a href="#">about.html</a> page created
             </div>
+          </div>
         </div>
-    </div>
-    </div>
-    <div class="marquee">
+      </div>
+      <div class="marquee">
         <div class="marquee__item">
           <img src="../../assets/graphics/emu.png">
           <img src="../../assets/graphics/bunny.png">
@@ -359,7 +431,9 @@ a:hover {
           <img src="../../assets/graphics/teto2.gif">
           <img src="../../assets/graphics/siinamota.png">
           <img src="../../assets/graphics/siinamota2.png">
-        </div>  
+        </div>
       </div>
-    </body>
+    </div>
+  </div>
+</body>
 </html>
