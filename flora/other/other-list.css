@@ -12,8 +12,8 @@
         margin-left: auto;
         margin-right: auto;
         padding: 1rem;
-        border-left: 24px solid orange;
-        border-right: 24px solid orange;
+        border-left: 25px solid orange;
+        border-right: 25px solid orange;
     }
     .container {
         display: flex;
@@ -47,6 +47,9 @@
         margin-top: -16px;
         margin-left: -9px;
     }
+    p {
+        font-size: 0.8rem;
+    }
     .me {
         max-width: 100%;
         margin: 0;
@@ -59,21 +62,22 @@
         gap: 10px;
     }
     .gallery img {
-        width: 180px;
-        height: 240px;
+        width: 120px;
+        height: 170px;
         vertical-align: middle;
         object-fit: cover;
         object-position: center;
         border: 1px dashed var(--color-black);
     }
     .img-section {
-        width: 200px;
+        width: 140px;
         display: flex;
         flex-direction: column;
         align-items: center;
         border: 1px solid black;
         padding: 10px;
         text-align: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
     }
     .luv {
         display: flex;
@@ -83,7 +87,7 @@
     }
     .beloved-name {
         font-weight: bold;
-        font-size: 1.15rem;
+        font-size: 1rem;
     }
     .beloved {
         max-width: 100%;
