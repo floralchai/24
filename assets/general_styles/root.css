@@ -38,7 +38,6 @@ html {
 body {
     color: var(--color-brown); 
     font-family: "SourceSerif4", 'Times New Roman', Times, serif;
-
     background-attachment: fixed;
     background-repeat: repeat;
     background-position: 0 0, 7.5px 7.5px, center;
