@@ -266,7 +266,7 @@ a.special > img:hover {
   justify-content: center;
   align-items: center;
 }
-@import url(https://fonts.bunny.net/css?family=patrick-hand:400|caveat:700);
+
 #statuscafe {
   position: relative;
   box-sizing: border-box;
@@ -274,7 +274,7 @@ a.special > img:hover {
   margin: 30px auto;
   padding: 28px 20px 16px 52px;
   color: #3b3a4a;
-  font: 18px/26px "Patrick Hand", cursive;
+  font: 18px/26px "Fredoka", cursive;
   text-align: left;
   border-radius: 4px 10px 10px 4px;
   box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.22);
@@ -325,7 +325,7 @@ a.special > img:hover {
   transform: rotate(14deg);
 }
 #statuscafe-username {
-  font: 700 21px/26px "Caveat", cursive;
+  font: 700 21px/26px "Fredoka", cursive;
   color: #3857a6;
   margin-bottom: 26px;
 }
