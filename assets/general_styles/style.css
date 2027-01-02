@@ -20,6 +20,47 @@ form.gsc-search-box {
 body::before {
     background: url("../graphics/chime-green.png") no-repeat center/contain;
 }
+.image-wrapper {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Main image */
+.main-image {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.main-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Top-right overlapping image */
+.corner-image {
+  position: absolute;
+  top: 0;
+  right: 60px;
+  overflow: hidden;
+  z-index: 2;
+  box-shadow: 0 0 0 transparent;
+  transition: box-shadow 0.2s ease;
+}
+
+.corner-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Soft shadow on hover */
+.corner-image:hover {
+  filter:
+    drop-shadow(0 0 4px var(--color-white));
+}
 .base {
     border-color: var(--color-green);
 }
