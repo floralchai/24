@@ -549,17 +549,11 @@ td img {
 }
 
 @media only screen and (max-width: 650px) {
-    .content-wrapper {
-        background: url("");
-    }
+    
     .content-wrapper > section.id-wrapper {
-        display: flex;
         justify-content: center;
         align-items: center;
         margin: 0 auto;
-        background: url("../../assets/graphics/bg-butterfly.gif");
-        background-repeat: repeat-y;
-        background-position: left top;
     }
 
     /* 1/3 width: sets the height from the unstretched image */

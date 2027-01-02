@@ -193,6 +193,8 @@ a.special > img:hover {
   justify-content: start;
   gap: 2rem;
   align-items: flex-start;
+  background: url("../graphics/bg_note.webp");
+  image-rendering: pixelated;
 }
 .content-wrapper > .paragraph {
   flex: 1 1 0;
