@@ -193,7 +193,16 @@ a.special > img:hover {
   justify-content: start;
   gap: 2rem;
   align-items: flex-start;
-  background: url("../graphics/bg_note.webp");
+  position: relative;
+  isolation: isolate; /* Keeps the pseudo-element behind the text */
+}
+.content-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0; /* Stretches to cover top, right, bottom, left: 0 */
+  background: url("../graphics/bg_note.webp") center / auto repeat;
+  opacity: 0.8; /* Adjust image opacity here */
+  z-index: -1;
   image-rendering: pixelated;
 }
 .content-wrapper > .paragraph {
@@ -279,7 +288,7 @@ a.special > img:hover {
   font: 18px/26px "Fredoka", cursive;
   text-align: left;
   border-radius: 4px 10px 10px 4px;
-  box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.22);
+  box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.20);
   background-color: #fffdf6;
   background-image: radial-gradient(
       circle at 14px 50%,
@@ -336,7 +345,7 @@ a.special > img:hover {
 }
 #statuscafe a {
   color: #3857a6;
-  text-decoration: underline wavy #f7b6c8;
+  text-decoration: underline dashed #f7b6c8;
 }
 #statuscafe .sc-more {
   display: block;
