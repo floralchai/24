@@ -1,24 +1,22 @@
 body {
-  background-image:
-    radial-gradient(white 1px, transparent 1px),
-    radial-gradient(white 1px, transparent 1px),
-    url("../graphics/bg-green.gif");
+  background-image: radial-gradient(white 1px, transparent 1px),
+    radial-gradient(white 1px, transparent 1px), url("../graphics/bg-green.gif");
 }
 .table.gsc-search-box td {
-    display: flex;
-    align-items: flex-start;
+  display: flex;
+  align-items: flex-start;
 }
 form.gsc-search-box {
-    margin: 0 !important;
-    max-width: none !important;
+  margin: 0 !important;
+  max-width: none !important;
 }
 form.gsc-search-box {
-    max-width: none !important;
-    font-size: 12px !important;
-    margin: 0 !important;
+  max-width: none !important;
+  font-size: 12px !important;
+  margin: 0 !important;
 }
 body::before {
-    background: url("../graphics/chime-green.png") no-repeat center/contain;
+  background: url("../graphics/chime-green.png") no-repeat center/contain;
 }
 .image-wrapper {
   position: relative;
@@ -58,23 +56,23 @@ body::before {
 
 /* Soft shadow on hover */
 .corner-image:hover {
-  filter:
-    drop-shadow(0 0 4px var(--color-white));
+  filter: drop-shadow(0 0 4px var(--color-white));
 }
 .base {
-    border-color: var(--color-green);
+  border-color: var(--color-green);
 }
 .code {
-    background-color: var(--color-brown);
-    color: var(--color-brown)
+  background-color: var(--color-brown);
+  color: var(--color-brown);
 }
-.code:hover, .code:focus {
-    color: var(--color-brown);
-    background-color: var(--color-white);
+.code:hover,
+.code:focus {
+  color: var(--color-brown);
+  background-color: var(--color-white);
 }
 .bushes {
-    border: 10px solid;
-    border-image: url("../graphics/strip30.gif") 10 repeat;
+  border: 10px solid;
+  border-image: url("../graphics/strip30.gif") 10 repeat;
 }
 .imgtxt {
   position: relative;
@@ -92,18 +90,19 @@ body::before {
   transform: translate(-50%, -50%) scale(1.2);
   z-index: 99;
   font-size: 1.5rem;
-  color: #FFF;
-  filter: drop-shadow(1px 1px 0 var(--color-brown)) 
+  color: #fff;
+  filter: drop-shadow(1px 1px 0 var(--color-brown))
     drop-shadow(-1px 1px 0 var(--color-brown))
     drop-shadow(1px -1px 0 var(--color-brown))
     drop-shadow(-1px -1px 0 var(--color-brown));
   border: unset;
 }
 .updatebox {
-    height: 120px;
-    overflow-y: scroll;
+  height: 120px;
+  overflow-y: scroll;
 }
-.imgtxt:hover span, .imgtxt:focus span{
+.imgtxt:hover span,
+.imgtxt:focus span {
   opacity: 1;
   font-style: normal;
   font-weight: bolder;
@@ -111,178 +110,276 @@ body::before {
 }
 
 a.special > img:hover {
-    background: var(--color-white);
+  background: var(--color-white);
 }
 .imgtxt.special:hover {
-    background: url("../graphics/dot40.gif");
+  background: url("../graphics/dot40.gif");
 }
 
 .float-right {
-    float: right;
-    margin-left: 1rem;
+  float: right;
+  margin-left: 1rem;
 }
 .float-left {
-    float: left;
-    margin-right: 1rem;
+  float: left;
+  margin-right: 1rem;
 }
 .profile {
-    max-width: 100%;
-    width: 250px;
-    border: 1.5px dashed orange;
-    border-bottom: none;
-    align-self: flex-start;
+  max-width: 100%;
+  width: 250px;
+  border: 1.5px dashed orange;
+  border-bottom: none;
+  align-self: flex-start;
 }
 .clover {
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  image-rendering: pixelated;
+  margin: auto;
+  display: block;
+}
+.clover:hover {
+  transform: rotate(30deg);
+}
+.flex-wrapper {
+  display: flex;
+  gap: 15px;
+}
+.box_about {
+  border: 2px dotted palevioletred;
+  max-width: 100%;
+  width: 250px;
+  text-align: justify;
+  text-indent: 10px;
+  font-size: 0.9rem;
+  background-image: url("../graphics/strip_pink.gif");
+}
+.box_chars {
+  border: 2px dotted palevioletred;
+  margin-bottom: 20px;
+  text-indent: 10px;
+  font-size: 0.9rem;
+}
+.header_three {
+  margin-block: 0;
+  border-bottom: 1px dashed var(--color-brown);
+  color: var(--color-white);
+  text-shadow: -1px 0 var(--color-brown), 0 1px var(--color-brown),
+    1px 0 var(--color-brown), 0 -1px var(--color-brown);
+}
+.header_three-orange {
+  background: linear-gradient(
+    90deg,
+    #ffc75e 0%,
+    rgba(255, 232, 147, 1) 70%,
+    rgba(255, 255, 255, 1) 100%
+  );
+}
+.header_three-pink {
+  background: linear-gradient(
+    90deg,
+    #fcc5da 0%,
+    rgba(255, 214, 232, 1) 60%,
+    rgba(255, 255, 255, 1) 100%
+  );
+}
+.table_profile {
+  border-spacing: 8px 4px;
+  overflow-x: auto;
+}
+.content-wrapper {
+  display: flex;
+  justify-content: start;
+  gap: 2rem;
+  align-items: flex-start;
+}
+.content-wrapper > .paragraph {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.content-wrapper > section {
+  flex: 0 1 250px;
+  min-width: 0;
+}
+.nekochime {
+  max-width: 100%;
+  width: 560px;
+  height: auto;
+  background: url("../graphics/dot40.gif");
+  border-radius: 10px;
+  box-sizing: border-box;
+  padding: 15px;
+  background-color: snow;
+}
+.box-inner {
+  background: #ebdab2;
+  background-image: url("../graphics/ice-creamdivider.gif");
+  background-repeat: repeat-x;
+  border-radius: 10px;
+  padding: 10px;
+  height: fit-content;
+  overflow-y: auto;
+}
+.chiikawa-link {
+  text-decoration: none;
+  font-family: "Nunito", Arial, Helvetica, sans-serif;
+  font-weight: bolder;
+}
+.chiikawa-link:hover {
+  font-style: normal;
+  text-decoration: underline 3px gray;
+  text-underline-offset: 5px;
+}
+#statuscafe,
+.paragraph_transparent {
+  padding: 0.25rem;
+  background-color: #fffefca2;
+  border-right: 6px solid var(--color-brown);
+  font-size: 0.9rem;
+  max-width: 100%;
+}
+#statuscafe-username {
+  margin-bottom: 0.5em;
+}
+#statuscafe-content {
+  margin: 0.2rem;
+  margin-right: 0;
+}
+.header_sub {
+  color: var(--color-white);
+  text-shadow: -1px 0 var(--color-brown), 0 1px var(--color-brown),
+    1px 0 var(--color-brown), 0 -1px var(--color-brown);
+  margin-block-end: 0;
+}
+.link {
+  text-decoration: none;
+}
+.link:hover {
+  background-color: aliceblue !important;
+  text-decoration: underline solid 3px skyblue;
+  color: gray !important;
+}
+.featured-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+@import url(https://fonts.bunny.net/css?family=patrick-hand:400|caveat:700);
+#statuscafe {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 28px 20px 16px 52px;
+  color: #3b3a4a;
+  font: 18px/26px "Patrick Hand", cursive;
+  text-align: left;
+  border-radius: 4px 10px 10px 4px;
+  box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.22);
+  transform: rotate(-1deg);
+  background-color: #fffdf6;
+  background-image: radial-gradient(
+      circle at 14px 50%,
+      #d9c3a5 5px,
+      transparent 6px
+    ),
+    linear-gradient(
+      90deg,
+      transparent 38px,
+      #ef9a9a 38px,
+      #ef9a9a 40px,
+      transparent 40px
+    ),
+    repeating-linear-gradient(transparent 0 25px, #b9d7ee 25px 26px);
+  background-size: 100% 52px, 100% 100%, 100% 26px;
+}
+/* tape */
+#statuscafe::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 110px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(247, 182, 200, 0.85) 0 8px,
+    rgba(255, 225, 233, 0.85) 8px 16px
+  );
+}
+/* sticker */
+#statuscafe::after {
+  content: url("../graphics/strawb.gif");
+  position: absolute;
+  top: -16px;
+  right: -12px;
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  font-size: 24px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.25);
+  transform: rotate(14deg);
+}
+#statuscafe-username {
+  font: 700 21px/26px "Caveat", cursive;
+  color: #3857a6;
+  margin-bottom: 26px;
+}
+#statuscafe-content {
+  overflow-wrap: anywhere;
+}
+#statuscafe a {
+  color: #3857a6;
+  text-decoration: underline wavy #f7b6c8;
+}
+#statuscafe .sc-more {
+  display: block;
+  margin-top: 26px;
+  font-size: 15px;
+  text-align: right;
+}
+#statuscafe .sc-more::before {
+  content: "🖊️ ";
+}
+#statuscafe a:hover {
+  background: var(--color-yellow);
+}
+
+@media only screen and (max-width: 820px) {
+  .bushes {
+    max-width: calc(100% - 20px);
+    width: 500px;
+    margin: 0 auto;
+    display: block;
+  }
+  .nekochime {
+    max-width: 100%;
+    width: 480px;
+  }
+}
+@media only screen and (max-width: 480px) {
+  .table_profile {
+    overflow-x: auto;
+  }
+  .profile,
+  .box_about {
+    max-width: 80%;
+    display: block;
+    margin: auto;
+  }
+  .box-right {
+    max-width: calc(100% - 20px);
+    width: 200px;
+  }
+  .nekochime {
     max-width: 100%;
     width: auto;
     height: auto;
-    image-rendering: pixelated;
-    margin: auto;
-    display: block;
+  }
 }
-.clover:hover {
-    transform: rotate(30deg);
-}
-.flex-wrapper {
-    display: flex;
-    gap: 15px;
-}
-.box_about {
-    border: 2px dotted palevioletred;
-    max-width: 100%;
-    width: 250px;
-    text-align: justify;
-    text-indent: 10px;
-    font-size: 0.9rem;
-    background-image: url("../graphics/strip_pink.gif");
-}
-.box_chars {
-    border: 2px dotted palevioletred;
-    margin-bottom: 20px;
-    text-indent: 10px;
-    font-size: 0.9rem;
-}
-.header_three {
-    margin-block: 0;
-    border-bottom: 1px dashed var(--color-brown);
-    color: var(--color-white);
-    text-shadow: -1px 0 var(--color-brown), 0 1px var(--color-brown), 1px 0 var(--color-brown), 0 -1px var(--color-brown);
-}
-.header_three-orange {
-    background: linear-gradient(90deg, #ffc75e 0%, rgba(255, 232, 147, 1) 70%, rgba(255, 255, 255, 1) 100%);
-}
-.header_three-pink {
-    background: linear-gradient(90deg, #fcc5da 0%, rgba(255, 214, 232, 1) 60%, rgba(255, 255, 255, 1) 100%);
-}
-.table_profile {
-    border-spacing: 8px 4px;
-    overflow-x: auto;
-}
-.content-wrapper {
-    display: flex;
-    justify-content: start;
-    gap: 2rem;
-    align-items: flex-start;
-}
-.content-wrapper > .paragraph {
-    flex: 1 1 0;
-    min-width: 0;
-}
-.content-wrapper > section {
-    flex: 0 1 250px;
-    min-width: 0;
-}
-.nekochime {
-    max-width: 100%;
-    width: 560px;
-    height: auto;
-    background: url("../graphics/dot40.gif");
-    border-radius: 10px; 
-    box-sizing: border-box; 
-    padding: 15px;
-    background-color: snow;
-}
-.box-inner { 
-    background: #ebdab2;
-    background-image: url("../graphics/ice-creamdivider.gif");
-    background-repeat: repeat-x;
-    border-radius: 10px;
-    padding: 10px;
-    height: fit-content;
-    overflow-y: auto;
-}  
-.chiikawa-link {
-    text-decoration: none;
-    font-family: "Nunito", Arial, Helvetica, sans-serif;
-    font-weight: bolder;
-}
-.chiikawa-link:hover {
-    font-style: normal;
-    text-decoration: underline 3px gray;
-    text-underline-offset: 5px;
-}
-#statuscafe, .paragraph_transparent {
-    padding: 0.25rem;
-    background-color: #fffefca2;
-    border-right: 6px solid var(--color-brown);
-    font-size: 0.9rem;
-    max-width: 100%;
-}
-#statuscafe-username {
-    margin-bottom: .5em;
-}
-#statuscafe-content {
-    margin: 0.2rem;
-    margin-right: 0;
-}
-.header_sub {
-    color: var(--color-white);
-    text-shadow: -1px 0 var(--color-brown), 0 1px var(--color-brown), 1px 0 var(--color-brown), 0 -1px var(--color-brown);
-    margin-block-end: 0;
-}
-.link {
-    text-decoration: none;
-}
-.link:hover {
-    background-color: aliceblue !important;
-    text-decoration: underline solid 3px skyblue;
-    color: gray !important;
-}
-.featured-page {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-@media only screen and (max-width: 820px) {
-    .bushes {
-        max-width: calc(100% - 20px);
-        width: 500px;
-        margin: 0 auto;
-        display: block;
-    }
-    .nekochime {
-        max-width: 100%;
-        width: 480px;
-    }
-}
-@media only screen and (max-width: 480px) {
-    .table_profile {
-        overflow-x: auto;
-    }
-    .profile, .box_about {
-        max-width: 80%;
-        display: block;
-        margin: auto;
-    }
-    .box-right {
-        max-width: calc(100% - 20px);
-        width: 200px;
-    }
-    .nekochime {
-        max-width: 100%;
-        width: auto;
-        height: auto;
-    }
-}
-	
